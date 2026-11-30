@@ -86,11 +86,15 @@ export function orderPushDetail(items, max = 160) {
 
 // Record the paid order into ops v2 (online_orders) so it can be fulfilled from
 // the /orders page (display-first WAT decrement, ops-v2 27 Nov 2026). Idempotent on stripe_session_id.
+export const INSERT_TIMEOUT_MS = 8000;
+
 export async function recordOrder(s, { stripeClient = stripe } = {}) {
   const base = process.env.OPS_SUPABASE_URL, key = process.env.OPS_SUPABASE_SERVICE_KEY;
   if (!base || !key) {
-    console.warn('[stripe-webhook] recordOrder skipped: OPS_SUPABASE_URL or OPS_SUPABASE_SERVICE_KEY not set');
-    return null;
+    // Port of PR #28 (30 Nov 2026): a paid order must never be lost silently. Throw, so the handler answers 500 and
+    // Stripe retries the event (up to 3 days) once the config is fixed.
+    console.error('[stripe-webhook] recordOrder: OPS_SUPABASE_URL or OPS_SUPABASE_SERVICE_KEY not set');
+    throw new Error('ops config missing: order not recorded');
   }
 
   // Pull line items to get the per-barcode breakdown + exact line revenue.
@@ -160,6 +164,8 @@ export async function recordOrder(s, { stripeClient = stripe } = {}) {
         Prefer: 'resolution=ignore-duplicates,return=minimal',
       },
       body: JSON.stringify(body),
+      // PR #28 port: a hung ops DB must not hold the function until Vercel kills it (then nothing is logged)
+      signal: AbortSignal.timeout(INSERT_TIMEOUT_MS),
     });
     let resp = await post(row);
     // The attribution columns come from ops-v2 migrations 20261124110500 (5 columns) and 20261130130000 (utm_content,
@@ -191,6 +197,9 @@ export async function recordOrder(s, { stripeClient = stripe } = {}) {
     if (!resp.ok) {
       insertBody = await resp.text().catch(() => '(unreadable)');
       console.error('[stripe-webhook] recordOrder ops insert FAILED', insertStatus, insertBody);
+      // PR #28 port: before, a failed insert was only logged and Stripe got 200, so the order was lost. Now the
+      // handler answers 500 and Stripe retries; the insert is idempotent (ignore-duplicates on stripe_session_id).
+      throw Object.assign(new Error(`ops insert failed: ${insertStatus}`), { opsInsertFailed: true });
     } else {
       console.log('[stripe-webhook] recordOrder ops insert OK', insertStatus);
     }
@@ -429,8 +438,14 @@ return async function handler(req, res) {
     // Best effort, never blocks.
     await holdCall(complete, s, s.id);
 
-    // Record order → ops v2 (stock decrement happens on manual fulfilment)
-    await recordOrder(s, { stripeClient });
+    // Record order → ops v2 (stock decrement happens on manual fulfilment). If it is not recorded, answer 500 so
+    // Stripe retries this event (PR #28 port, 30 Nov 2026); the side steps below run on the retry that records it.
+    try {
+      await recordOrder(s, { stripeClient });
+    } catch (e) {
+      console.error('[stripe-webhook] order NOT recorded, asking Stripe to retry:', e.message);
+      return res.status(500).json({ error: 'order not recorded, retry' });
+    }
 
     // Late Christmas order (e.g. paid through a recovery link issued before 13 Dec): flag for manual handling.
     await flagLateOrder(s);
