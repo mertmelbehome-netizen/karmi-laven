@@ -7,30 +7,33 @@
    "tab": "bracelets",
    "family": "Stretch Charm",
    "line": "Stretch Charm Bracelet",
-   "name": "Blue No. 2025",
+   "name": "Aqua Clover",
    "swatch": "#a9c3e3",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/2025.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "2003",
    "tab": "bracelets",
    "family": "Stretch Charm",
    "line": "Stretch Charm Bracelet",
-   "name": "Lilac No. 2003",
+   "name": "Lilac Maple Leaf",
    "swatch": "#c9b6de",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/2003.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "2007",
    "tab": "bracelets",
    "family": "Stretch Charm",
    "line": "Stretch Charm Bracelet",
-   "name": "Lilac No. 2007",
+   "name": "Lilac & Pink Starfish",
    "swatch": "#c9b6de",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/2007.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "2023",
@@ -64,10 +67,11 @@
    "tab": "bracelets",
    "family": "Stretch Charm",
    "line": "Stretch Charm Bracelet",
-   "name": "Mint No. 2026",
+   "name": "Mint Butterfly",
    "swatch": "#a9d6c0",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/2026.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "2040",
@@ -79,6 +83,7 @@
    "photo": "/img/fam/2040.jpg",
    "photo_qc": true,
    "ai_image": true,
+   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/2040.jpg",
@@ -100,10 +105,11 @@
    "tab": "bracelets",
    "family": "Stretch Charm",
    "line": "Stretch Charm Bracelet",
-   "name": "Mint No. 2030",
+   "name": "Mint Leaf",
    "swatch": "#a9d6c0",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/2030.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1133",
@@ -163,20 +169,22 @@
    "tab": "bracelets",
    "family": "Stretch Double",
    "line": "Stretch Double Bracelet",
-   "name": "Marble-effect Green No. 0562",
+   "name": "Marble Green",
    "swatch": "#a9d6c0",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/0562.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1369",
    "tab": "bracelets",
    "family": "Stretch Double",
    "line": "Stretch Double Bracelet",
-   "name": "Marble-effect Green No. 1369",
+   "name": "Marble Green & Amber",
    "swatch": "#a9d6c0",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1369.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "0649",
@@ -358,7 +366,6 @@
    "photo": "/img/fam/1468.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/1468.jpg",
@@ -397,6 +404,7 @@
    "photo": "/img/fam/1472.jpg",
    "photo_qc": true,
    "ai_image": true,
+   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/1472.jpg",
@@ -434,7 +442,6 @@
    "photo": "/img/fam/1477.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/1477.jpg",
@@ -498,7 +505,6 @@
    "photo": "/img/fam/6002.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/6002.jpg",
