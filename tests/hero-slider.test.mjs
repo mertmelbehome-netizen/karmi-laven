@@ -35,9 +35,9 @@ test('slide 1 = the 10+ offer from the table (m1Texts().bar) + singles + deliver
   const s1 = SLIDES[0].body
   const T = pageFns(HTML, { ladders: publicLadders(LADDERS) }).m1Texts()
   assert.ok(s1.includes(`<p class="kl-hs-offer" data-kl-m1="bar">${T.bar}</p>`), 'static first paint = m1Texts().bar')
-  assert.equal(text(T.bar), 'Instant 70% off when you buy any 10+ items From £1.50 each No code needed. Applied instantly.')
+  assert.equal(text(T.bar), 'Instant 70% off when you buy any 10+ items From £1.50 each No code needed.')
   const t = text(s1)
-  for (const must of ['70% off', 'when you buy any 10+ items', 'From £1.50 each', 'No code needed. Applied instantly.', 'Single pieces £5 / £8 / £13', '£3.99 UK delivery, free on orders of £30 or more']) assert.ok(t.includes(must), must)
+  for (const must of ['70% off', 'when you buy any 10+ items', 'From £1.50 each', 'No code needed.', 'Single pieces £5 / £8 / £13', '£3.99 UK delivery, free on orders of £30 or more']) assert.ok(t.includes(must), must)
   assert.doesNotMatch(s1, /<(s|del|strike)\b|line-through|\bwas\b|\bsave\b|instead of|\bRRP\b/i)
   // K-125 (Mert, 30 Nov): 'Instant' is allowed, but only inside the standard sentence (condition on the same line)
   assert.ok(!/\bInstant\b(?! 70% off)/.test(t), "'Instant' only as 'Instant 70% off' (K-125 standard sentence)")
@@ -122,7 +122,7 @@ test('text over the photo: AA on the panel even over a black pixel (96% paper), 
   const hs = [...CSS.matchAll(/\.kl-hs \.kl-track\{height:(\d+)px/g)].map((x) => +x[1])
   assert.deepEqual(hs, [380, 300, 296])   // desktop, tablet, phone
   assert.ok(hs[0] <= 420 && hs[2] <= 0.37 * 812 && hs[2] >= 240)
-  // Komuta 27 Nov (a): 'No code needed. Applied instantly.' shows on phones too (only the old strip hid it)
+  // Komuta 27 Nov (a): 'No code needed.' shows on phones too (only the old strip hid it)
   assert.doesNotMatch(ph,/bm-how\{[^}]*display:none/)
   assert.doesNotMatch(CSS, /\.kl-hs(?!-mini)[^{]*\.bm-how\{[^}]*display:none/)
 })
