@@ -565,6 +565,18 @@
       var n = b.querySelector('.n'); if (n) n.textContent = x ? String(x.n) : '';
     });
   }
+  /* Category mini photos (Mert 30 Nov: category mini images): a real product photo on the block / group chips of Bracelets and
+   * Necklaces; one tile per chip, names, order, counts and links unchanged. Shape = one CSS variable (--kl-mini-r). A key with no
+   * photo (All, a group that has none) keeps its text-only chip. Idempotent: adds the span once. */
+  var SF_MINI = { bracelets: { 'stretch-all': 1, colour: 1, 'bangle-sparkle': 1 }, necklaces: { drop: 1, chip: 1 } };
+  function sfMini() {
+    $$('.kl-sub[data-subtab]').forEach(function (b) {
+      var m = SF_MINI[b.dataset.subtab], k = b.dataset.sub; if (!m || !m[k] || b.querySelector('.kl-mini')) return;
+      var sp = document.createElement('span'); sp.className = 'kl-mini'; sp.setAttribute('aria-hidden', 'true');
+      var im = document.createElement('img'); im.src = '/img/mini/' + k + '.jpg'; im.alt = ''; im.width = 64; im.height = 64; im.loading = 'lazy'; im.decoding = 'async';
+      sp.appendChild(im); b.insertBefore(sp, b.firstChild); b.classList.add('kl-hasmini');
+    });
+  }
   function renderTabs() {
     document.documentElement.setAttribute('data-kl-tab', tab);   // phone CSS: family tabs use a one-line hero price (V-01)
     var gn = sfGiftCount(giftRows()), vis = sfVisibleTabs(FAM, famState, gn), seen = {};
@@ -602,6 +614,7 @@
     // hero price block: the lowest 10+ price + singles of the groups on sale (index.html klHeroPriceApply)
     try { if (typeof window.klHeroPriceApply === 'function') window.klHeroPriceApply(); } catch (e) {}
     sfMetaCats(document, vis.indexOf('hair') >= 0);
+    sfMini();
     tabScroll(true); syncSticky(); syncHero();
     // only the open tab's cards are in the page (no hidden duplicate buttons / texts)
     if (isG) {
