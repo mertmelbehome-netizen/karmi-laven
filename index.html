@@ -2190,7 +2190,7 @@ var SHOW_REVIEWS = false;
 })();
 function openCookieSettings(){
   var b=document.getElementById('cookie-banner'); if(!b) return;
-  b.style.display=''; requestAnimationFrame(function(){ b.classList.add('visible'); });
+  b.style.display=''; void b.offsetWidth; b.classList.add('visible');   // reflow first so the slide-in runs; no rAF (paused in hidden tabs)
 }
 function cookieChoice(accepted){
   var b=document.getElementById('cookie-banner');

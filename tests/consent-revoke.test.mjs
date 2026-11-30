@@ -79,7 +79,7 @@ test('Reject while /api/analytics-config is in flight: GA4 never loads; no conse
 
 test('static wiring: footer "Cookie settings" re-opens the banner; Reject revokes; Accept after Reject grants again; privacy link', () => {
   assert.ok(html.includes('<a href="#cookie-settings" onclick="openCookieSettings();return false;">Cookie settings</a>'))
-  assert.ok(fnSrc('openCookieSettings').includes("classList.add('visible')"))
+  assert.ok(fnSrc('openCookieSettings').includes("void b.offsetWidth; b.classList.add('visible')"))
   assert.ok(html.includes("else if(location.hash==='#cookie-settings'){ setTimeout(openCookieSettings, 300); }"))
   assert.ok(fnSrc('cookieChoice').includes("if(typeof klRevokeAnalytics==='function') klRevokeAnalytics();"))
   assert.ok(fnSrc('initConsentedAnalytics').includes('if(window.__consentedAnalytics){ klGrantAgain(); return; }'))
