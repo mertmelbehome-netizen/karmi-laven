@@ -485,8 +485,9 @@ return async function handler(req, res) {
       ).catch((e) => console.warn('[stripe-webhook] Meta CAPI failed (non-fatal):', e.message));
     }
 
-    // GA4 Measurement Protocol (server-side)
-    if (process.env.GA4_MEASUREMENT_ID && process.env.GA4_API_SECRET) {
+    // GA4 Measurement Protocol (server-side). Only with cookie consent, like Meta CAPI (PECR; K&D 30 Nov 2026: this gate
+    // must be live BEFORE GA4_API_SECRET is set). Without consent no purchase hit goes to Google.
+    if (hasConsent(s) && process.env.GA4_MEASUREMENT_ID && process.env.GA4_API_SECRET) {
       await fetch(
         `https://www.google-analytics.com/mp/collect?measurement_id=${process.env.GA4_MEASUREMENT_ID}&api_secret=${process.env.GA4_API_SECRET}`,
         {
