@@ -1,7 +1,8 @@
 // api/_attribution.js — where an order came from (Komuta 24 Nov 2026). Server-side cleaning shared by checkout.js
 // (browser body -> Stripe session metadata) and stripe-webhook.js (metadata -> online_orders columns).
 //
-// The storefront sends { utm_source, utm_medium, utm_campaign, landing, referrer }:
+// The storefront sends { utm_source, utm_medium, utm_campaign, utm_content, landing, referrer }
+// (utm_content added 30 Nov 2026, G0: one link per creator / post = utm_content):
 //   - with cookie consent: the FIRST touch of the visit (kept in sessionStorage);
 //   - without consent: nothing is stored on the device, only the checkout page's own URL params and document.referrer.
 // Cleaning (mirrors the ops-v2 CHECK online_orders_utm_shape, migration 20261124110500):
@@ -11,9 +12,9 @@
 // No personal data is kept: no full URL, no query string of the referrer, no email.
 
 const OWN_HOSTS = new Set(['karmilaven.com', 'www.karmilaven.com']);
-const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'landing_path', 'referrer_host'];
+const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'landing_path', 'referrer_host'];
 // Stripe metadata keys (short, under Stripe's 40-char key limit)
-const META = { utm_source: 'a_src', utm_medium: 'a_med', utm_campaign: 'a_cmp', landing_path: 'a_land', referrer_host: 'a_ref' };
+const META = { utm_source: 'a_src', utm_medium: 'a_med', utm_campaign: 'a_cmp', utm_content: 'a_cnt', landing_path: 'a_land', referrer_host: 'a_ref' };
 
 function str(v, max = 2000) {
   return typeof v === 'string' ? v.slice(0, max) : '';
@@ -50,6 +51,7 @@ export function fromBody(a) {
     utm_source: cleanUtm(o.utm_source),
     utm_medium: cleanUtm(o.utm_medium),
     utm_campaign: cleanUtm(o.utm_campaign),
+    utm_content: cleanUtm(o.utm_content),
     landing_path: cleanPath(o.landing),
     referrer_host: cleanHost(o.referrer),
   };
@@ -69,6 +71,7 @@ export function fromSession(s) {
     utm_source: cleanUtm(md[META.utm_source]),
     utm_medium: cleanUtm(md[META.utm_medium]),
     utm_campaign: cleanUtm(md[META.utm_campaign]),
+    utm_content: cleanUtm(md[META.utm_content]),
     landing_path: cleanPath(md[META.landing_path]),
     referrer_host: cleanHost(md[META.referrer_host]),
   };

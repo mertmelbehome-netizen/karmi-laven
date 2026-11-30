@@ -162,11 +162,22 @@ export async function recordOrder(s, { stripeClient = stripe } = {}) {
       body: JSON.stringify(body),
     });
     let resp = await post(row);
-    // The attribution columns come from ops-v2 migration 20261124110500. If they are not there yet (PGRST204 /
-    // 42703 'column ... does not exist'), the ORDER must still be recorded: retry once without them.
+    // The attribution columns come from ops-v2 migrations 20261124110500 (5 columns) and 20261130130000 (utm_content,
+    // 30 Nov 2026). If one is not there yet (PGRST204 / 42703 'column ... does not exist'), the ORDER must still be
+    // recorded: first retry without utm_content only (the newest column, so the other fields are kept), then once
+    // more without every attribution field.
     if (!resp.ok && ATTRIBUTION_KEYS.some((k) => k in row)) {
-      const t = await resp.text().catch(() => '');
-      if (/PGRST204|42703|utm_|landing_path|referrer_host/.test(t)) {
+      let t = await resp.text().catch(() => '');
+      if ('utm_content' in row && /utm_content/.test(t)) {
+        console.warn('[stripe-webhook] utm_content column missing, order recorded without it');
+        const lessRow = { ...row };
+        delete lessRow.utm_content;
+        resp = await post(lessRow);
+        t = resp.ok ? '' : await resp.text().catch(() => '');
+      }
+      if (resp.ok) {
+        // recorded (without utm_content)
+      } else if (/PGRST204|42703|utm_|landing_path|referrer_host/.test(t)) {
         console.warn('[stripe-webhook] attribution columns missing, order recorded without them');
         const plain = { ...row };
         for (const k of ATTRIBUTION_KEYS) delete plain[k];
