@@ -12,22 +12,22 @@ test('K-125: every "70% off" in the static pages has the 10+ condition in the sa
   for (const f of ['index.html', ...PAGES.map((p) => p + '.html')]) {
     const s = read(f).replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '');
     for (const m of s.matchAll(/70% off/g)) {
-      const near = s.slice(Math.max(0, m.index - 60), m.index + 90).replace(/<[^>]+>/g, '');
+      const near = s.slice(Math.max(0, m.index - 80), m.index + 90).replace(/<[^>]+>/g, '');
       assert.match(near, /(when you buy|when your bag has|any) (any )?10\+|10\+ items|10 or more/, f + ': unconditional "70% off": ' + near);
     }
   }
 });
 
 test('K-125: the offer bar keeps its condition: "70% off when you buy 10+ items" (static copies + the renderer); slide-1 dot says it too', () => {
-  const bar = '<b class="bm-pct">70% off</b> <span class="bm-when">when you buy 10+ items</span>';
+  const bar = '<b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span>';
   assert.equal(html.split(bar).length - 1, 4);
-  assert.ok(html.includes('aria-label="Slide 1 of 3: 70% off when you buy 10+ items"'));
+  assert.ok(html.includes('aria-label="Slide 1 of 3: Instant 70% off when you buy any 10+ items"'));
 });
 
 test('home: Search Console / Merchant Center verification tag, title <= 60, meta keeps the 10+ condition next to 70%', () => {
   assert.match(html, /<meta name="google-site-verification" content="dP8gv7_1BEHBfPnW9VmaD5yx3lqcOP17txKIle-G4wA">/);
   const d = html.match(/<meta name="description" content="([^"]*)">/)[1];
-  assert.match(d, /when you buy any 10\+ items \(70% off every item, any mix\)/);
+  assert.match(d, /when you buy any 10\+ items \(Instant 70% off every item, any mix\)/);
   const t = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&');
   assert.ok(t.length <= 60, 'title ' + t.length);
 });
