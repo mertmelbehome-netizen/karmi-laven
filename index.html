@@ -960,6 +960,7 @@ try{ if(window.__klSfPre&&window.klSfL){ klSfL.sfLayout(document, null, klSfL.vi
     <a href="#palette">Shop by colour</a>
     <a href="/shipping-returns.html">Shipping &amp; returns</a>
     <a href="/privacy.html">Privacy &amp; Cookies</a>
+    <a href="#cookie-settings" onclick="openCookieSettings();return false;">Cookie settings</a>
     <a href="/contact.html">Contact</a>
     <a href="https://www.instagram.com/karmilaven/" target="_blank" rel="noopener">Instagram</a>
   </div>
@@ -1059,7 +1060,7 @@ function initPixel(){
 // Every third-party tracker loads ONLY after the visitor pressed Accept (UK GDPR / PECR, privacy.html).
 // GA4 id comes from Vercel env GA4_MEASUREMENT_ID via /api/analytics-config (21 Nov 2026).
 function initGA4(id){
-  if(!id || window.__ga4Loaded) return;
+  if(!id || window.__ga4Loaded || klConsent()!=='accepted') return;
   window.__ga4Loaded=true; ANALYTICS.ga4=id;
   window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
@@ -1067,7 +1068,7 @@ function initGA4(id){
   const s=document.createElement('script'); s.async=1; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id); document.head.appendChild(s);
 }
 function initConsentedAnalytics(){
-  if(window.__consentedAnalytics) return; window.__consentedAnalytics=true;
+  if(window.__consentedAnalytics){ klGrantAgain(); return; } window.__consentedAnalytics=true;
   initPixel();
   try{ fetch('/api/analytics-config').then(r=>r.ok?r.json():{}).then(c=>initGA4(c&&c.ga4)).catch(()=>{}); }catch(e){}
   if(ANALYTICS.klaviyo){
@@ -1082,16 +1083,43 @@ function initConsentedAnalytics(){
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',ANALYTICS.clarity);
   }
 }
+// Consent withdrawn mid-visit (Reject after an earlier Accept, via "Cookie settings"): stop at once, no reload
+// needed (PECR: withdrawing must be as easy as giving consent; 30 Nov 2026). Scripts already on the page cannot
+// be unloaded, so: GA4 consent update to denied + the official ga-disable-<id> switch (gtag sends no more hits),
+// Meta Pixel consent revoke, Clarity consent off, every own track()/kl() call is gated on consent, and the
+// analytics cookies are deleted.
+var KL_DENIED={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+function klRevokeAnalytics(){
+  try{ if(window.gtag) gtag('consent','update',KL_DENIED); }catch(e){}
+  try{ if(ANALYTICS.ga4) window['ga-disable-'+ANALYTICS.ga4]=true; }catch(e){}
+  try{ if(window.fbq) fbq('consent','revoke'); }catch(e){}
+  try{ if(typeof window.clarity==='function') clarity('consent',false); }catch(e){}
+  try{
+    var host=location.hostname, doms=['', host, '.'+host.replace(/^www\./,'')];
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(/^(_ga|_ga_.*|_gid|_gat.*|_fbp|_fbc|_clck|_clsk|__kla_id)$/.test(n))
+        doms.forEach(function(d){ document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:''); });
+    });
+  }catch(e){}
+}
+function klGrantAgain(){
+  try{ if(ANALYTICS.ga4) window['ga-disable-'+ANALYTICS.ga4]=false; }catch(e){}
+  try{ if(window.gtag) gtag('consent','update',{analytics_storage:'granted'}); }catch(e){}   // ads keys stay denied
+  try{ if(window.fbq) fbq('consent','grant'); }catch(e){}
+  try{ if(typeof window.clarity==='function') clarity('consent'); }catch(e){}
+}
 (function initAnalytics(){
   try{ if(localStorage.getItem('kl_cookie_consent')==='accepted') initConsentedAnalytics(); }catch(e){}
 })();
 function track(fb, ga, params, opts){
+  if(klConsent()!=='accepted') return;
   try{ if(window.fbq && fb) fbq('track', fb, params, opts||{}); }catch(e){}
   try{ if(window.gtag && ga) gtag('event', ga, params); }catch(e){}
 }
 // Klaviyo onsite events (power abandoned-cart + personalisation). No-op until ANALYTICS.klaviyo set.
-function kl(metric, props){ try{ if(ANALYTICS.klaviyo){ (window.klaviyo=window.klaviyo||[]).push(['track', metric, props||{}]); } }catch(e){} }
-function klId(email){ try{ if(ANALYTICS.klaviyo && email){ (window.klaviyo=window.klaviyo||[]).push(['identify', {'$email':email}]); } }catch(e){} }
+function kl(metric, props){ try{ if(ANALYTICS.klaviyo && klConsent()==='accepted'){ (window.klaviyo=window.klaviyo||[]).push(['track', metric, props||{}]); } }catch(e){} }
+function klId(email){ try{ if(ANALYTICS.klaviyo && email && klConsent()==='accepted'){ (window.klaviyo=window.klaviyo||[]).push(['identify', {'$email':email}]); } }catch(e){} }
 // First-party funnel beacon → ops-v2 (owner-visible add-to-cart / begin-checkout funnel).
 // Fire-and-forget; fully try/catch-wrapped so it can NEVER break the page. Purely additive —
 // separate from the Meta Pixel / GA track() above. Persists a random session_id in localStorage.
@@ -2158,13 +2186,18 @@ var SHOW_REVIEWS = false;
   if(!b) return;
   var c=localStorage.getItem('kl_cookie_consent');
   if(!c){ setTimeout(function(){ b.classList.add('visible'); }, 800); }
+  else if(location.hash==='#cookie-settings'){ setTimeout(openCookieSettings, 300); }   // link from privacy.html
 })();
+function openCookieSettings(){
+  var b=document.getElementById('cookie-banner'); if(!b) return;
+  b.style.display=''; void b.offsetWidth; b.classList.add('visible');   // reflow first so the slide-in runs; no rAF (paused in hidden tabs)
+}
 function cookieChoice(accepted){
   var b=document.getElementById('cookie-banner');
   if(b){ b.classList.remove('visible'); setTimeout(function(){ b.style.display='none'; },450); }
   localStorage.setItem('kl_cookie_consent', accepted ? 'accepted' : 'rejected');
   if(accepted){ initConsentedAnalytics(); klRememberFirstTouch(); }
-  else { try{ localStorage.removeItem('kl_sid'); sessionStorage.removeItem('kl_ft'); }catch(e){} }
+  else { try{ localStorage.removeItem('kl_sid'); sessionStorage.removeItem('kl_ft'); }catch(e){} if(typeof klRevokeAnalytics==='function') klRevokeAnalytics(); }
   try{ if(accepted){ if(typeof klViewStart==='function') klViewStart(); } else if(typeof klViewStop==='function') klViewStop(); }catch(e){}   // view funnel: Accept starts, Reject stops (KL-VIEW below)
 }
 </script>
