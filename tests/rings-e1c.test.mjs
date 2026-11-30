@@ -135,8 +135,10 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // and record(null) against origin/master 3e2a6fa: the ONLY change is out.hero (the price block left the H1 header for
 // slide 1: no own 'from' line any more, singles of every group 'Single pieces £5 / £8 / £13' instead of the landing
 // group's 'Single piece £8'); every text, price, bag line, total and hint byte-identical
-const PIN_OFF = '44d3a5809e7179b452a99ae292057645da43a0055b3641cab139e03026556154'
-const PIN_FALLBACK = '44d3a5809e7179b452a99ae292057645da43a0055b3641cab139e03026556154'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned 30 Nov 2026 ON PURPOSE (feat/seo-small-1130, SEO audit: Organization + WebSite JSON-LD): diffed record(OFF) with the new
+// @graph block removed = the old pin; the ONLY change is out.meta gaining that JSON-LD block; every text, price, bag line and hint byte-identical
+const PIN_OFF = '20635cb7e6c74c1cd1953ffc6b4ad23a0d9ef9082d81a5035802cbde0de0aeb7'
+const PIN_FALLBACK = '20635cb7e6c74c1cd1953ffc6b4ad23a0d9ef9082d81a5035802cbde0de0aeb7'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)

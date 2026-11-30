@@ -11,6 +11,20 @@
     }
   },
   "rewrites": [
-    { "source": "/review", "destination": "/review.html" }
+    {
+      "source": "/review",
+      "destination": "/review.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }
