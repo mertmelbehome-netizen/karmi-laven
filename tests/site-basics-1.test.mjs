@@ -161,5 +161,5 @@ test('Beaded tab: no Gradient render (grid card, product view, hero) carries an 
   const DATA = JSON.parse(HTML.match(/const DATA=(\[[\s\S]*?\]), PRICE=/)[1])
   for (const d of DATA) assert.ok(/^\/img\/(gradient|tone)\//.test(d.img), d.barcode + ': image is a render or a colour tile')
   const tile = DATA.filter((d) => d.img.startsWith('/img/tone/')).map((d) => d.barcode).sort()
-  assert.deepEqual(tile, ['1266', '1267', '1269', '1271', '1272', '1302', '1310'], 'the 7 renders that failed the referees are colour tiles')
+  assert.deepEqual(tile, ['1267', '1271'], '30 Nov 2026: 1266 1269 1272 1302 1310 got ops-photo renders (Mert); 1267 1271 stay colour tiles')
 })

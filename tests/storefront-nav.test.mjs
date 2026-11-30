@@ -391,23 +391,27 @@ test('pre-paint css: nodes waiting to move out of the hero are never painted the
   assert.match(SF, /localStorage\.setItem\('kl_sf_tabs', JSON\.stringify\(\{ v: vis, n: seen,/)
 })
 
-test('unfaithful Gradient renders withdrawn: 1266 1267 1269 1271 1272 1302 1310 show a colour tile, never the render', () => {
+test('unfaithful Gradient renders withdrawn: 1267 1271 show a colour tile, never the render (30 Nov: 1266 1269 1272 1302 1310 re-rendered from the ops photo, Mert)', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
-  for (const bc of ['1266', '1267', '1269', '1271', '1272', '1302', '1310']) {
+  for (const bc of ['1267', '1271']) {
     assert.match(html, new RegExp(`\{"barcode": "${bc}"[^}]*"img": "/img/tone/${bc}\.svg"`), bc)
     assert.ok(!existsSync(new URL(`../img/gradient/${bc}.jpg`, import.meta.url)), 'render file removed ' + bc)
+  }
+  for (const bc of ['1266', '1269', '1272', '1302', '1310']) {
+    assert.match(html, new RegExp(`\{"barcode": "${bc}"[^}]*"img": "/img/gradient/${bc}\.jpg"`), bc)
+    assert.ok(existsSync(new URL(`../img/gradient/${bc}.jpg`, import.meta.url)) && existsSync(new URL(`../img/gradient/w480/${bc}.jpg`, import.meta.url)), bc)
   }
   assert.match(html, /colour tile, not a photo/)
 })
 
-test('render audit 2 (23 Nov): hero = 1268 (2-referee PASS; 1074 unverifiable), 1470 render withdrawn (flower charm differs)', () => {
+test('render audit 2 (23 Nov): hero = 1268 (2-referee PASS; 1074 unverifiable); 1470 re-rendered 30 Nov from the ops photo (K&D re-check)', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   assert.match(html, /<img id="heroImg" src="\/img\/gradient\/1268\.jpg"/)
   assert.match(html, /const hero=DATA\.find\(d=>d\.barcode==='1268'\)\|\|DATA\[0\];/)
   const cards = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8')).cards
   const c = cards.find((x) => x.barcode === '1470')
-  assert.equal(c.photo, null); assert.equal(c.photo_qc, false)
-  assert.ok(!existsSync(new URL('../img/fam/1470.jpg', import.meta.url)))
+  assert.equal(c.photo, '/img/fam/1470.jpg'); assert.equal(c.photo_qc, true); assert.equal(c.ai_image, true)
+  assert.ok(existsSync(new URL('../img/fam/1470.jpg', import.meta.url)))
 })
 
 test('G9 exception: 1470 stays sellable as a colour tile; modal + bag thumbnail alt follow the product (K&D #64 N2/N3)', () => {

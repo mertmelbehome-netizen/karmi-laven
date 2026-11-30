@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 // orchestrator/outputs/2026-11-26_photo_mix_lead). A new card is NOT in this list, so it counts as worn until added.
 // Bangle + Sparkle Line 13 (26 Nov 2026, morning_review/47_bangle_sparkle_final): flat shots (no wrist) 80030 80028 80034
 // 80011 80016 80022 80024 81049; the wrist shots 80047 81056 81038 81025 81026 stay worn (not listed).
-export const PRODUCT_ONLY_MAIN = ['2000', '6008', '80012', '80043', '80030', '80028', '80034', '80011', '80016', '80022', '80024', '81049'];
+export const PRODUCT_ONLY_MAIN = ['2000', '6008', '80012', '80043', '80030', '80028', '80034', '80011', '80016', '80022', '80024', '81049', '1470', '1133', '1480', '2003', '2007', '2025', '2026', '2030', '0562', '0649', '1369'];
 export const COLS = 2;
 export const FIRST = 8;
 export const MIN_NON_WORN = 0.6;
@@ -105,6 +105,7 @@ export function swapNeeded(order, seq, k) {
   const rev = seq.slice(); rev[k] = sceneAt(order[k], 0);
   const a = checkSeq(seq), b = checkSeq(rev);
   if (b.pairs.length > a.pairs.length) return 'neighbour';
+  if (b.plainRuns.length > a.plainRuns.length) return 'plain run';   // 30 Nov: reverting would split a plain run that solve() keeps joined (it scores the run count)
   if (k < FIRST && a.firstShare + 1e-9 >= MIN_NON_WORN && b.firstShare + 1e-9 < MIN_NON_WORN) return 'first screen';
   return '';
 }
@@ -147,7 +148,7 @@ export function solve(cards, tab, forced = []) {
     cand.forEach((x, b) => { if (m >> b & 1) { seq[x.k] = 'plain'; swaps++; } });
     const r = checkSeq(seq);
     const score = [r.pairs.length, r.plainRuns.length, r.firstShare + 1e-9 >= MIN_NON_WORN ? 0 : 1, swaps];
-    if (!best || score < best.score || score.join() !== best.score.join() && cmp(score, best.score) < 0) best = { score, m, seq };
+    if (!best || cmp(score, best.score) < 0) best = { score, m, seq };
   }
   const lead = {}; cand.forEach((x, b) => { if (best.m >> b & 1) lead[x.c.barcode] = x.idx; });
   return { tab, lead, seq: best.seq, pairs: checkSeq(best.seq).pairs.map(([i, j]) => [order[i].barcode, order[j].barcode]), score: best.score };
