@@ -589,7 +589,7 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
     <button class="cb-btn accept" onclick="cookieChoice(true)">Accept</button>
   </div>
 </div>
-<div class="m1bar" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed. Applied instantly.</span></div>
+<div class="m1bar" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed.</span></div>
 <div class="announce"><span class="an-ship">Ships within 1–2 business days · </span><span data-kl="bar">£3.99 UK delivery · free on orders of £30 or more</span></div>
 
 <nav>
@@ -611,18 +611,18 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
     <div class="kl-slide kl-hs-s1" role="group" aria-roledescription="slide" aria-label="1 of 3">
       <img src="/img/gradient/1268.jpg" width="900" height="794" loading="eager" fetchpriority="high" decoding="async" alt="Karmi Laven bracelet, worn">
       <div class="kl-hs-panel">
-        <p class="kl-hs-offer" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed. Applied instantly.</span></p>
+        <p class="kl-hs-offer" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed.</span></p>
         <div class="kl-hp" id="klHeroPrice"><div class="kl-hp-single">Single pieces £5 / £8 / £13</div><div class="kl-hp-dlv" data-kl="ship">£3.99 UK delivery, free on orders of £30 or more</div></div>
         <a class="kl-hs-a kl-hs-a-s1" href="#bracelets">Shop bracelets</a>
       </div>
     </div>
     <div class="kl-slide kl-hs-s2" role="group" aria-roledescription="slide" aria-label="2 of 3">
       <img src="/img/fam/81004.jpg" width="806" height="1000" loading="lazy" decoding="async" alt="Gold-tone Swan, Sparkle Line bracelet, worn">
-      <div class="kl-hs-panel"><p class="kl-hs-k">Bracelets</p><p class="kl-hs-t">Sparkle Line</p><p class="kl-hs-offer kl-hs-mini" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed. Applied instantly.</span></p><a class="kl-hs-a" href="#bracelets-sparkle">Shop Sparkle Line</a></div>
+      <div class="kl-hs-panel"><p class="kl-hs-k">Bracelets</p><p class="kl-hs-t">Sparkle Line</p><p class="kl-hs-offer kl-hs-mini" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed.</span></p><a class="kl-hs-a" href="#bracelets-sparkle">Shop Sparkle Line</a></div>
     </div>
     <div class="kl-slide kl-hs-s3" role="group" aria-roledescription="slide" aria-label="3 of 3">
       <img src="/img/fam/6180.jpg" width="806" height="1000" loading="lazy" decoding="async" alt="Rose, starfish charm, Charm Necklace, worn">
-      <div class="kl-hs-panel"><p class="kl-hs-k">Necklaces</p><p class="kl-hs-t">Charm Necklace</p><p class="kl-hs-offer kl-hs-mini" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed. Applied instantly.</span></p><a class="kl-hs-a" href="#necklaces">Shop necklaces</a></div>
+      <div class="kl-hs-panel"><p class="kl-hs-k">Necklaces</p><p class="kl-hs-t">Charm Necklace</p><p class="kl-hs-offer kl-hs-mini" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed.</span></p><a class="kl-hs-a" href="#necklaces">Shop necklaces</a></div>
     </div>
   </div>
   <div class="kl-hs-ctl">
@@ -1656,7 +1656,7 @@ function m1Texts(){
     hero: m1DealHtml(gr),   // deal-first (24 Nov): the 10+ price leads, its condition + the single price in the same block
     meta: m1DealText(gr),   // og/twitter title, meta + JSON-LD description (m1ApplyMeta)
     ad,
-    bar: pp!==null ? '<b class="bm-pct">Instant '+pp+'% off</b> <span class="bm-when">when you buy any '+from+'+'+N+' items</span> <span class="bm-from">From '+gbpP(Math.min(...ag.map(g=>g.tier_each)))+' each</span> <span class="bm-how">No code needed. Applied instantly.</span>' : null,   // 27 Nov (Mert): the strongest message leads the page; 'From' = the lowest 10+ price in the whole table; null = the static line stays
+    bar: pp!==null ? '<b class="bm-pct">Instant '+pp+'% off</b> <span class="bm-when">when you buy any '+from+'+'+N+' items</span> <span class="bm-from">From '+gbpP(Math.min(...ag.map(g=>g.tier_each)))+' each</span> <span class="bm-how">No code needed.</span>' : null,   // 27 Nov (Mert): the strongest message leads the page; 'From' = the lowest 10+ price in the whole table; null = the static line stays
     madd: 'Add to bag',   // the open modal sets 'Add to bag — £8.00' (openModal); closed, no price without its delivery fee
     // K-08 (K&D wording list): no 'hand-strung on' in M1 copy
     herop: 'Faceted beads on a gold-tone chain with a single charm. Wear one, or stack a few.',

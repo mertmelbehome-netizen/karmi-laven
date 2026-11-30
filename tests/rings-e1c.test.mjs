@@ -137,9 +137,9 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // group's 'Single piece £8'); every text, price, bag line, total and hint byte-identical
 // re-pinned 30 Nov 2026 ON PURPOSE (feat/seo-small-1130, SEO audit: Organization + WebSite JSON-LD): diffed record(OFF) with the new
 // @graph block removed = the old pin; the ONLY change is out.meta gaining that JSON-LD block; every text, price, bag line and hint byte-identical
-// re-pinned 30 Nov 2026 (K-125 'Instant 70% off' standard sentence): computed on LF-normalised index.html (Windows CRLF checkouts differ; CI/Linux = LF)
-const PIN_OFF = 'e3ebfd3027fdc4eba6c391c5052ffb8fc2384435fffa13a39d17e9a0ce375f52'
-const PIN_FALLBACK = 'e3ebfd3027fdc4eba6c391c5052ffb8fc2384435fffa13a39d17e9a0ce375f52'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned again 30 Nov 2026 (banner 'No code needed.' only, K&D nit; K-125 'Instant 70% off' standard sentence): computed on LF-normalised index.html (Windows CRLF checkouts differ; CI/Linux = LF)
+const PIN_OFF = 'bc8194582541afebc9f64da98615839d5a2211b6a03d4e50e93e59f8f26c73ee'
+const PIN_FALLBACK = 'bc8194582541afebc9f64da98615839d5a2211b6a03d4e50e93e59f8f26c73ee'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)
