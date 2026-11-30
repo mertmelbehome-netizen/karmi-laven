@@ -42,6 +42,7 @@
    "photo": "/img/fam/2023.jpg",
    "photo_qc": true,
    "ai_image": true,
+   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/2023.jpg",
@@ -78,7 +79,6 @@
    "photo": "/img/fam/2040.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/2040.jpg",
@@ -112,8 +112,9 @@
    "line": "Stretch Charm Bracelet",
    "name": "Marble-effect Pink & Baby Pink",
    "swatch": "#e9b9c6",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1133.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1480",
@@ -122,8 +123,9 @@
    "line": "Stretch Charm Bracelet",
    "name": "Pink Daisy",
    "swatch": "#e9b9c6",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1480.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "7114",
@@ -183,8 +185,9 @@
    "line": "Stretch Double Bracelet",
    "name": "Dark Grey",
    "swatch": "#8e8a86",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/0649.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "6180",
@@ -220,8 +223,9 @@
    "line": "Flower Hair Clip",
    "name": "White",
    "swatch": "#e8ecee",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1860.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1859",
@@ -230,8 +234,9 @@
    "line": "Butterfly Hair Clip",
    "name": "Brown",
    "swatch": "#c9a882",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1859.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1849",
@@ -240,8 +245,9 @@
    "line": "Butterfly Hair Clip",
    "name": "Blue & Pink",
    "swatch": "#d2c4d8",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1849.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1863",
@@ -250,8 +256,9 @@
    "line": "Flower Hair Clip",
    "name": "Pink",
    "swatch": "#e9b9c6",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1863.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1865",
@@ -260,8 +267,9 @@
    "line": "Flower Hair Clip",
    "name": "Brown",
    "swatch": "#c9a882",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1865.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1864",
@@ -270,8 +278,9 @@
    "line": "Flower Hair Clip",
    "name": "Gold-tone",
    "swatch": "#d9c08a",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1864.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1848",
@@ -280,8 +289,9 @@
    "line": "Butterfly Hair Clip",
    "name": "Pink & Purple",
    "swatch": "#d2c4d8",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1848.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1850",
@@ -290,8 +300,9 @@
    "line": "Butterfly Hair Clip",
    "name": "Yellow & Blue",
    "swatch": "#d2c4d8",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1850.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1852",
@@ -300,8 +311,9 @@
    "line": "Butterfly Hair Clip",
    "name": "Orange & Yellow",
    "swatch": "#d2c4d8",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1852.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1854",
@@ -310,8 +322,9 @@
    "line": "Butterfly Hair Clip",
    "name": "White",
    "swatch": "#e8ecee",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1854.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1858",
@@ -320,8 +333,9 @@
    "line": "Butterfly Hair Clip",
    "name": "Green",
    "swatch": "#a9d6c0",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1858.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1851",
@@ -330,8 +344,9 @@
    "line": "Butterfly Hair Clip",
    "name": "Brown & Yellow",
    "swatch": "#d2c4d8",
-   "photo": null,
-   "photo_qc": false
+   "photo": "/img/fam/1851.jpg",
+   "photo_qc": true,
+   "ai_image": true
   },
   {
    "barcode": "1468",
@@ -367,8 +382,9 @@
    "line": "Stretch Charm Bracelet",
    "name": "Pink Blossom",
    "swatch": "#e9b9c6",
-   "photo": null,
-   "photo_qc": false,
+   "photo": "/img/fam/1470.jpg",
+   "photo_qc": true,
+   "ai_image": true,
    "tile_sellable": true
   },
   {

@@ -110,6 +110,8 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   const SHOW = '2023 2040 1468 1472 1474 1477 6159 6170 6180 2000 6008 80012 80043 7058 7056 6095 6091 81004 81006 81009 81013 81014 6002 6009 6011 6017 6042 6058'.split(' ')
   // Bangle + Sparkle Line 13 (owner go-ahead 26 Nov 2026, morning_review/47_bangle_sparkle_final; one AI-styled image each)
   SHOW.push(...'80030 80028 80047 80034 80011 80016 80022 80024 81026 81056 81049 81038 81025'.split(' '))
+  // 30 Nov 2026 (Mert: no store shoot for 'photo coming'; render from the ops photo, content-studio site_renders_2026-11-30, 35 PASS): Stretch Charm, Stretch Double, Hair Clips (2025 2003 2007 2026 2030 0562 1369 held: placeholder 'Colour No. nnnn' names until Mert/Komuta names them)
+  SHOW.push(...'1470 1133 1480 0649 1848 1849 1850 1851 1852 1858 1859 1860 1863 1865 1864 1854'.split(' '))
   assert.ok(!CARDS.some((c) => c.barcode === '6093'), '6093 failed the referees')
   assert.deepEqual(CARDS.filter((c) => c.photo_qc).map((c) => c.barcode).sort(), [...SHOW].sort())
   for (const c of CARDS.filter((x) => x.photo_qc)) {
