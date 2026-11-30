@@ -112,7 +112,7 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   SHOW.push(...'80030 80028 80047 80034 80011 80016 80022 80024 81026 81056 81049 81038 81025'.split(' '))
   // 30 Nov 2026 (Mert: no store shoot for 'photo coming'; render from the ops photo, content-studio site_renders_2026-11-30, 35 PASS): Stretch Charm, Stretch Double, Hair Clips (2025 2003 2007 2026 2030 0562 1369 held: placeholder 'Colour No. nnnn' names until Mert/Komuta names them)
   SHOW.push(...'1470 1133 1480 0649 1848 1849 1850 1851 1852 1858 1859 1860 1863 1865 1864 1854'.split(' '))
-  // 30 Nov 2026 (Komuta: names decided by Komuta, K&D-checked): the 7 former placeholder-named cards, now real names (Aqua Clover, Lilac Maple Leaf, Lilac & Pink Starfish, Mint Butterfly, Mint Leaf, Marble Green, Marble Green & Amber)
+  // 30 Nov 2026 (Komuta: names decided by Komuta, K&D-checked): the 7 former placeholder-named cards, now real names (Aqua Clover, Lilac Maple Leaf, Lilac & Pink Starfish, Ice Blue Butterfly, Mint Leaf, Marble Green, Marble Green & Amber)
   SHOW.push(...'2025 2003 2007 2026 2030 0562 1369'.split(' '))
   assert.ok(!CARDS.some((c) => c.barcode === '6093'), '6093 failed the referees')
   assert.deepEqual(CARDS.filter((c) => c.photo_qc).map((c) => c.barcode).sort(), [...SHOW].sort())
