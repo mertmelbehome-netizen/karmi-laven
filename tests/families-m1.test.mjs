@@ -41,7 +41,7 @@ test('family card M1 price line = m1PriceText of the same group; add button = gr
     const h = card(bc, w)
     assert.equal(prText(h), w.m1PriceText(bc), bc)
     // deal-first (owner 24 Nov 2026, re-pinned on purpose): the 10+ price leads with its condition, the single price follows
-    assert.match(prText(h), /^£\d+\.\d\d each when you buy any 10\+ items \(70% off\) · £\d+ each for 1–9 items$/, bc)
+    assert.match(prText(h), /^£\d+\.\d\d each when you buy any 10\+ items \(Instant 70% off\) · £\d+ each for 1–9 items$/, bc)
     assert.match(h, /<b class="m1big">£\d+\.\d\d<\/b> each <span class="m1c">when you buy any 10\+ items/, bc)
     assert.equal(addText(h), 'Add to bag — ' + single, bc)
     assert.equal(core.sfPriceLine(bc, w).p, Math.round(w.unitPrice(bc) * 100), 'price = what the M1 bag charges, not the till price')
@@ -58,7 +58,7 @@ test('70% only when the table is exact: B tier £2.50 -> no % on a B family card
   const w = W(load(raw))
   assert.equal(prText(card('SB', w)), '£2.50 each when you buy any 10+ items · £8 each for 1–9 items')   // deal-first re-pin (24 Nov)
   assert.doesNotMatch(card('SB', w), /%/)
-  assert.equal(prText(card('SA', w)), '£1.50 each when you buy any 10+ items (70% off) · £5 each for 1–9 items')   // deal-first re-pin (24 Nov)
+  assert.equal(prText(card('SA', w)), '£1.50 each when you buy any 10+ items (Instant 70% off) · £5 each for 1–9 items')   // deal-first re-pin (24 Nov)
   // no percent_claim in the table: no % anywhere
   const w0 = W(load({ ...RAW, ui: { ...RAW.ui, percent_claim: null } }))
   for (const bc of ['SA', 'SB', 'SC']) assert.doesNotMatch(card(bc, w0), /%/, bc)
@@ -85,8 +85,8 @@ test('mobile sticky bar per tab (empty bag)', () => {
   const w = W(LADDERS)
   // family tabs: with deal parts the lowest 10+ price of the tab leads, its condition next to it, the single price stays on the bar
   const dA = core.sfDeal(['SA', 'SB'], w)
-  assert.deepEqual(dA, { from: true, big: '£1.50', cond: 'when you buy any 10+ items (70% off)', cond0: 'when you buy any 10+ items', short: 'for any 10+ items', one: 'Single pieces from £5.00' })
-  assert.deepEqual(core.sfDeal(['SB'], w), { from: false, big: '£2.40', cond: 'when you buy any 10+ items (70% off)', cond0: 'when you buy any 10+ items', short: 'for any 10+ items', one: '£8 each for 1–9 items' })
+  assert.deepEqual(dA, { from: true, big: '£1.50', cond: 'when you buy any 10+ items (Instant 70% off)', cond0: 'when you buy any 10+ items', short: 'for any 10+ items', one: 'Single pieces from £5.00' })
+  assert.deepEqual(core.sfDeal(['SB'], w), { from: false, big: '£2.40', cond: 'when you buy any 10+ items (Instant 70% off)', cond0: 'when you buy any 10+ items', short: 'for any 10+ items', one: '£8 each for 1–9 items' })
   assert.equal(core.sfDeal(['NG'], w), null, 'no online group: no deal claim')
   assert.equal(core.sfSticky('bracelets', 500, 149, null, dA).info, 'From <b>£1.50</b> each for any 10+ items<span class="dl" data-kl="fee1">+ £1.49 UK delivery</span>')
   assert.equal(core.sfSticky('bracelets', null, 149, null, dA).info, '<span class="dl" data-kl="fee1">+ £1.49 UK delivery</span>', 'no sellable card: no price claim')

@@ -35,11 +35,12 @@ test('slide 1 = the 10+ offer from the table (m1Texts().bar) + singles + deliver
   const s1 = SLIDES[0].body
   const T = pageFns(HTML, { ladders: publicLadders(LADDERS) }).m1Texts()
   assert.ok(s1.includes(`<p class="kl-hs-offer" data-kl-m1="bar">${T.bar}</p>`), 'static first paint = m1Texts().bar')
-  assert.equal(text(T.bar), '70% off when you buy 10+ items From £1.50 each No code needed. Applied instantly.')
+  assert.equal(text(T.bar), 'Instant 70% off when you buy any 10+ items From £1.50 each No code needed. Applied instantly.')
   const t = text(s1)
-  for (const must of ['70% off', 'when you buy 10+ items', 'From £1.50 each', 'No code needed. Applied instantly.', 'Single pieces £5 / £8 / £13', '£3.99 UK delivery, free on orders of £30 or more']) assert.ok(t.includes(must), must)
+  for (const must of ['70% off', 'when you buy any 10+ items', 'From £1.50 each', 'No code needed. Applied instantly.', 'Single pieces £5 / £8 / £13', '£3.99 UK delivery, free on orders of £30 or more']) assert.ok(t.includes(must), must)
   assert.doesNotMatch(s1, /<(s|del|strike)\b|line-through|\bwas\b|\bsave\b|instead of|\bRRP\b/i)
-  assert.doesNotMatch(t, /\bInstant\b/, "Marketing's final text: 'Applied instantly', never 'Instant 70%'")
+  // K-125 (Mert, 30 Nov): 'Instant' is allowed, but only inside the standard sentence (condition on the same line)
+  assert.ok(!/\bInstant\b(?! 70% off)/.test(t), "'Instant' only as 'Instant 70% off' (K-125 standard sentence)")
   // one offer on the page: the old first-screen price lines are gone from the families view
   assert.equal((HTML.match(/id="klHeroPrice"/g) || []).length, 1)
   assert.doesNotMatch(HTML.replace(/<script[\s\S]*?<\/script>/g, ''), /class="kl-hp-(l1|big|cond)"/)

@@ -20,9 +20,9 @@ const DBGROUP = { [A]: 'A', [A2]: 'A', [C]: 'C', [C2]: 'C' }   // online_group o
 const GRP = (bc) => (bc === B || bc === B2 ? 'B' : DBGROUP[bc])   // Gradient Edit = gradient_group B
 const NAME = { [A]: 'Stretch Bracelet — Blush Daisy', [A2]: 'Stretch Bracelet — Sky', [C]: 'Sparkle Line — Gold-tone Swan', [C2]: 'Sparkle Line — Silver Star' }
 const HINT = {
-  A: '£5 each for 1–9 items · 70% off every item when your bag has 10+ items (£1.50 each)',
-  B: '£8 each for 1–9 items · 70% off every item when your bag has 10+ items (£2.40 each)',
-  C: '£13 each for 1–9 items · 70% off every item when your bag has 10+ items (£3.90 each)',
+  A: '£5 each for 1–9 items · Instant 70% off every item when your bag has 10+ items (£1.50 each)',
+  B: '£8 each for 1–9 items · Instant 70% off every item when your bag has 10+ items (£2.40 each)',
+  C: '£13 each for 1–9 items · Instant 70% off every item when your bag has 10+ items (£3.90 each)',
 }
 const SINGLE = { A: '£5', B: '£8', C: '£13' }, TIER = { A: '£1.50', B: '£2.40', C: '£3.90' }
 const ALL = ['A', 'B', 'C']

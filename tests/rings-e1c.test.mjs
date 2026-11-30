@@ -137,8 +137,9 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // group's 'Single piece £8'); every text, price, bag line, total and hint byte-identical
 // re-pinned 30 Nov 2026 ON PURPOSE (feat/seo-small-1130, SEO audit: Organization + WebSite JSON-LD): diffed record(OFF) with the new
 // @graph block removed = the old pin; the ONLY change is out.meta gaining that JSON-LD block; every text, price, bag line and hint byte-identical
-const PIN_OFF = '20635cb7e6c74c1cd1953ffc6b4ad23a0d9ef9082d81a5035802cbde0de0aeb7'
-const PIN_FALLBACK = '20635cb7e6c74c1cd1953ffc6b4ad23a0d9ef9082d81a5035802cbde0de0aeb7'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned 30 Nov 2026 (K-125 'Instant 70% off' standard sentence): computed on LF-normalised index.html (Windows CRLF checkouts differ; CI/Linux = LF)
+const PIN_OFF = 'e3ebfd3027fdc4eba6c391c5052ffb8fc2384435fffa13a39d17e9a0ce375f52'
+const PIN_FALLBACK = 'e3ebfd3027fdc4eba6c391c5052ffb8fc2384435fffa13a39d17e9a0ce375f52'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)
@@ -177,23 +178,23 @@ test('rings ON: every 10+ / 10 or more / any mix claim says "non-ring items" (pr
   // the places the reviewer listed, explicitly
   const T = r.texts
   // deal-first re-pin (owner 24 Nov 2026): the 10+ price leads; the single price says '1–9 non-ring items' (same count as the 10+ claim)
-  assert.equal(T.cta.replace(/<[^>]*>/g, ''), 'Mix any shades · £2.40 each when you buy any 10+ non-ring items (70% off) · £8 each for 1–9 non-ring items · £1.49 UK delivery · free with any 10+ items (rings included)')
-  assert.equal(T.faqq, 'How does 70% off when you buy any 10+ non-ring items work?')
+  assert.equal(T.cta.replace(/<[^>]*>/g, ''), 'Mix any shades · £2.40 each when you buy any 10+ non-ring items (Instant 70% off) · £8 each for 1–9 non-ring items · £1.49 UK delivery · free with any 10+ items (rings included)')
+  assert.equal(T.faqq, 'How does Instant 70% off when you buy any 10+ non-ring items work?')
   assert.match(T.faqa, /Put <b>any 10 or more non-ring items<\/b> in your bag \(any mix\)/)
   assert.match(T.faqa, /Under 10 items \(rings included\), UK delivery is £1\.49\./)
-  assert.equal(T.count[1], '8 shades · £2.40 each when you buy any 10+ non-ring items (70% off) · £8 each for 1–9 non-ring items')
-  assert.equal(r.price[0][0], '£1.50 each when you buy any 10+ non-ring items (70% off) · £5 each for 1–9 non-ring items')
+  assert.equal(T.count[1], '8 shades · £2.40 each when you buy any 10+ non-ring items (Instant 70% off) · £8 each for 1–9 non-ring items')
+  assert.equal(r.price[0][0], '£1.50 each when you buy any 10+ non-ring items (Instant 70% off) · £5 each for 1–9 non-ring items')
   assert.equal(r.ship[0], '£1.49 UK delivery · free with any 10+ items (rings included)')   // announce bar, hero, FAQ, footer (data-kl="ship")
   assert.equal(r.ship[1], '+ £1.49 UK delivery · free with any 10+ items (rings included)')
   // hero slide 1 (27 Nov 2026): the 10+ condition is the bar line (m1Texts().bar); the price block carries the singles only
-  assert.match(T.bar, /<span class="bm-when">when you buy 10\+ non-ring items<\/span>/)
+  assert.match(T.bar, /<span class="bm-when">when you buy any 10\+ non-ring items<\/span>/)
   assert.equal(r.hero[1], 'Single pieces £5 / £8 / £13')
   const nine = r.bags[3].foot   // 9 B, no ring in the bag: the bag still says rings don't count
   assert.equal(nine[1][1], '<span class="note">£1.49 UK delivery · free with any 10+ items (rings included)</span>')
-  assert.equal(nine[4][0], '£8 each for 1–9 items · 70% off every non-ring item when your bag has 10+ non-ring items (£2.40 each)')
+  assert.equal(nine[4][0], '£8 each for 1–9 items · Instant 70% off every non-ring item when your bag has 10+ non-ring items (£2.40 each)')
   assert.match(r.bags[10].lines.progress, /^Add 1 more non-ring item for 70% off every non-ring item/)
   assert.match(r.bags[11].lines.progress, /^Add 4 more non-ring items /)
-  assert.match(r.meta[0], /£3\.90 each when you buy any 10\+ non-ring items \(70% off every item, any mix\); £5, £8 or £13 each for 1–9 non-ring items\. .* £3\.99 UK delivery, free on orders of £30 or more\.$/)   // static meta sentence (owner 25 Nov 2026)
+  assert.match(r.meta[0], /£3\.90 each when you buy any 10\+ non-ring items \((Instant 70% off every item, any mix)\); £5, £8 or £13 each for 1–9 non-ring items\. .* £3\.99 UK delivery, free on orders of £30 or more\.$/)   // static meta sentence (owner 25 Nov 2026)
   // 5 rings + 3 items: counted rings, delivery line of its own; 9 B + 3 rings = 12 items: delivery free
   assert.equal(r.bags[10].foot[1][1], '<span class="free">FREE ✓</span>')
 })
