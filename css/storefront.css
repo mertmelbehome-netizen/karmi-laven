@@ -422,3 +422,11 @@ html.kl-v2 #grid .card .cbody .add, html.kl-v2 .kl-card .cbody .add{margin-top:a
 html.kl-v2 #grid .card .cbody .fee, html.kl-v2 .kl-card .cbody .fee{margin-bottom:11px}
 /* T-10: buttons inherit Jost (five close/skip buttons fell back to Arial) */
 html.kl-v2 button{font-family:inherit}
+/* ---- category mini photos (30 Nov 2026). Shape = --kl-mini-r on html (round 50% | soft 24%); tiles >= 44 px ---- */
+html.kl-v2{--kl-mini-r:50%}
+.kl-sub.kl-hasmini{flex-direction:column; justify-content:flex-start; align-items:center; gap:5px; padding:6px 8px; border-color:transparent; text-align:center}
+.kl-sub.kl-hasmini .kl-mini{display:block; flex:0 0 auto; width:64px; height:64px; border-radius:var(--kl-mini-r); overflow:hidden; background:#efe9e1; border:2px solid transparent; box-sizing:border-box}
+.kl-sub.kl-hasmini .kl-mini img{display:block; width:100%; height:100%; object-fit:cover}
+.kl-sub.kl-hasmini[aria-selected=true]{border-color:transparent; box-shadow:none; text-decoration:underline; text-underline-offset:3px}
+.kl-sub.kl-hasmini[aria-selected=true] .kl-mini{border-color:var(--ink)}
+@media(max-width:620px){html.kl-v2 #klBSubs .kl-sub.kl-hasmini, html.kl-v2 #klNSubs .kl-sub.kl-hasmini{padding:4px 2px; justify-content:flex-start}}
