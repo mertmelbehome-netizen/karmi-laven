@@ -40,20 +40,20 @@ test('cleanHost: host only (never the URL / query), lower-case, own site -> null
 })
 
 test('fromBody -> toMetadata -> fromSession: round trip, only non-empty keys, metadata re-cleaned', () => {
-  const a = fromBody({ utm_source: 'Facebook', utm_medium: 'Paid Social', utm_campaign: 'BF-2026', landing: '/gifts?utm_source=facebook', referrer: 'https://l.facebook.com/l.php?u=x' })
-  assert.deepEqual(a, { utm_source: 'facebook', utm_medium: 'paid-social', utm_campaign: 'bf-2026', landing_path: '/gifts', referrer_host: 'l.facebook.com' })
+  const a = fromBody({ utm_source: 'Facebook', utm_medium: 'Paid Social', utm_campaign: 'BF-2026', utm_content: 'Creator 07/Reel', landing: '/gifts?utm_source=facebook', referrer: 'https://l.facebook.com/l.php?u=x' })
+  assert.deepEqual(a, { utm_source: 'facebook', utm_medium: 'paid-social', utm_campaign: 'bf-2026', utm_content: 'creator-07reel', landing_path: '/gifts', referrer_host: 'l.facebook.com' })
   const md = toMetadata(a)
-  assert.deepEqual(md, { a_src: 'facebook', a_med: 'paid-social', a_cmp: 'bf-2026', a_land: '/gifts', a_ref: 'l.facebook.com' })
+  assert.deepEqual(md, { a_src: 'facebook', a_med: 'paid-social', a_cmp: 'bf-2026', a_cnt: 'creator-07reel', a_land: '/gifts', a_ref: 'l.facebook.com' })
   for (const [k, v] of Object.entries(md)) { assert.ok(k.length <= 40); assert.ok(v.length <= 500) }   // Stripe metadata limits
   assert.deepEqual(fromSession({ metadata: md }), a)
   // a direct visit: nothing at all
   assert.deepEqual(toMetadata(fromBody({ landing: '/', referrer: '' })), { a_land: '/' })
-  assert.deepEqual(fromBody(null), { utm_source: null, utm_medium: null, utm_campaign: null, landing_path: null, referrer_host: null })
+  assert.deepEqual(fromBody(null), { utm_source: null, utm_medium: null, utm_campaign: null, utm_content: null, landing_path: null, referrer_host: null })
   assert.deepEqual(fromBody(['x']), fromBody(null))
   // the webhook does not trust metadata: a tampered value is cleaned again, an empty one is left out
   assert.deepEqual(fromSession({ metadata: { a_src: 'EVIL Value!', a_ref: 'https://karmilaven.com/x', a_land: 'no-slash' } }), { utm_source: 'evil-value' })
   assert.deepEqual(fromSession({}), {})
-  assert.deepEqual(ATTRIBUTION_KEYS, ['utm_source', 'utm_medium', 'utm_campaign', 'landing_path', 'referrer_host'])
+  assert.deepEqual(ATTRIBUTION_KEYS, ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'landing_path', 'referrer_host'])
 })
 
 test('checkout.js puts the cleaned attribution into the Stripe session metadata', () => {
@@ -87,4 +87,49 @@ test('index.html: first touch kept only with consent; without consent only this 
 
 test('no import.meta in api/_attribution.js (Vercel CJS rule)', () => {
   assert.ok(!read('api/_attribution.js').includes('import.meta'))
+})
+
+// G0 (30 Nov 2026): utm_content (one link per creator / post). Until ops-v2 migration 20261130130000 is applied the
+// column does not exist: the order must still be recorded WITH the other 5 fields (only utm_content is dropped).
+test('G0: storefront sends utm_content; webhook drops only utm_content when that column is missing', async () => {
+  assert.ok(read('index.html').includes("utm_content:u.get('utm_content')||''"))
+  const wh = await import('../api/stripe-webhook.js')
+  const saved = { ...process.env }, realFetch = globalThis.fetch
+  const realWarn = console.warn, realLog = console.log, realErr = console.error
+  console.warn = console.log = console.error = () => {}
+  const posts = []
+  try {
+    process.env.OPS_SUPABASE_URL = 'https://db.test'
+    process.env.OPS_SUPABASE_SERVICE_KEY = 'k'
+    delete process.env.OPS_APP_URL
+    for (const hasColumn of [false, true]) {
+      posts.length = 0
+      globalThis.fetch = async (url, opts = {}) => {
+        if (String(url).startsWith('https://db.test/rest/v1/online_orders') && opts.method === 'POST') {
+          const body = JSON.parse(opts.body)
+          posts.push(body)
+          if (!hasColumn && 'utm_content' in body) return new Response(JSON.stringify({ code: 'PGRST204', message: "Could not find the 'utm_content' column of 'online_orders' in the schema cache" }), { status: 400 })
+          return new Response('', { status: 201 })
+        }
+        return new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } })
+      }
+      const stripeClient = { checkout: { sessions: { listLineItems: async () => { throw new Error('offline') } } } }
+      await wh.recordOrder({ id: 'cs_g0', customer_details: {}, metadata: { items: '6101x1', a_src: 'tiktok', a_med: 'creator', a_cmp: 'pilot-dec', a_cnt: 'c07', a_land: '/' } }, { stripeClient })
+      if (hasColumn) {
+        assert.equal(posts.length, 1)
+        assert.equal(posts[0].utm_content, 'c07')
+      } else {
+        assert.equal(posts.length, 2, 'one retry, without utm_content only')
+        assert.equal('utm_content' in posts[1], false)
+        assert.equal(posts[1].utm_source, 'tiktok')
+        assert.equal(posts[1].utm_campaign, 'pilot-dec')
+        assert.equal(posts[1].landing_path, '/')
+      }
+    }
+  } finally {
+    globalThis.fetch = realFetch
+    console.warn = realWarn; console.log = realLog; console.error = realErr
+    for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k]
+    Object.assign(process.env, saved)
+  }
 })
