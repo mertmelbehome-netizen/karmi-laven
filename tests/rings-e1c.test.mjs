@@ -140,8 +140,9 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // re-pinned again 30 Nov 2026 (banner 'No code needed.' only, K&D nit; K-125 'Instant 70% off' standard sentence): computed on LF-normalised index.html (Windows CRLF checkouts differ; CI/Linux = LF)
 // re-pinned 1 Dec 2026 ON PURPOSE (feat/merchant-return-policy, Google Merchant): the only change in record(OFF) is the JSON-LD block
 // (hasMerchantReturnPolicy + shipping deliveryTime added to the AggregateOffer); every visible text unchanged (index.html diff = +15/-1 lines inside the ld+json script)
-const PIN_OFF = '52236649ab34de3eba276a461f60e19363025f36523e415fd4651c215a6fedca'
-const PIN_FALLBACK = '52236649ab34de3eba276a461f60e19363025f36523e415fd4651c215a6fedca'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned 1 Dec 2026 ON PURPOSE again (feat/jsonld-org-policy, K&D N1): hasMerchantReturnPolicy also on the Organization node; JSON-LD only, no visible text change
+const PIN_OFF = 'addd98917e1a27431ba1cbaed32f9eaadd28c43396100d096804e2fb6b88c061'
+const PIN_FALLBACK = 'addd98917e1a27431ba1cbaed32f9eaadd28c43396100d096804e2fb6b88c061'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)
