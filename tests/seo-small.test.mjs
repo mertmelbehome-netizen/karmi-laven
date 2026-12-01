@@ -43,8 +43,11 @@ test('legal pages: canonical (www) + meta description; en-GB everywhere', () => 
   }
 });
 
-test('sitemap: every url has lastmod, no changefreq/priority', () => {
-  const s = read('sitemap.xml');
+// 1 Dec 2026 (feat/product-pages): sitemap.xml is served by api/sitemap.js (static pages + product pages); same checks on its output
+test('sitemap: every url has lastmod, no changefreq/priority', async () => {
+  const { sitemapXml } = await import('../api/_product-page.js');
+  const { loadCatalog } = await import('../api/_catalog.js');
+  const s = sitemapXml(loadCatalog(), null, '2026-12-01');
   const n = (s.match(/<url>/g) || []).length;
   assert.equal((s.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, n);
   assert.ok(!/changefreq|priority/.test(s));

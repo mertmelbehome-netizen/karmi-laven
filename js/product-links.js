@@ -1,0 +1,56 @@
+/* Product page links on the home grid (1 Dec 2026). Every card whose product has a page (/p/<slug>-<barcode>, api/_catalog.js)
+ * gets its name turned into a link to that page. The card itself (photo -> product view, Add to bag) is unchanged.
+ * Catalogue = index.html DATA (window.DATA) + /data/cards.json with the same rules as api/_catalog.js buildCatalog
+ * (tests/product-pages.test.mjs runs this file and compares every path with the server's). Plain ES5 (old-Safari guard). */
+(function () {
+  var EXCLUDED = { hair: 1, rings: 1 };
+  function klSlug(s) {
+    s = String(s == null ? '' : s);
+    if (s.normalize) s = s.normalize('NFKD');
+    return s.replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function klPath(name, bc) { var s = klSlug(name), b = klSlug(bc); return '/p/' + (s ? s + '-' : '') + b; }
+  /** barcode -> path, same membership as the server catalogue. */
+  function klPaths(data, cards) {
+    var out = {};
+    (data || []).forEach(function (d) { if (d && d.barcode && !out[d.barcode]) out[String(d.barcode)] = klPath(d.color_en + ' ' + d.type, d.barcode); });
+    (cards || []).forEach(function (c) {
+      if (!c || !c.barcode || out[c.barcode] || EXCLUDED[c.tab]) return;
+      if (!c.photo && !c.tile_sellable) return;
+      out[String(c.barcode)] = klPath(c.name + ' ' + c.line, c.barcode);
+    });
+    return out;
+  }
+  var root = typeof window !== 'undefined' ? window : this;
+  root.klProductPaths = klPaths; root.klProductSlug = klSlug;
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+
+  var PATHS = null;
+  function linkify() {
+    if (!PATHS) return;
+    var cards = document.querySelectorAll('[data-kl-card][data-bc]');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], nm = c.querySelector('.nm'), p = PATHS[c.getAttribute('data-bc')];
+      if (!nm || !p || nm.querySelector('a')) continue;
+      var a = document.createElement('a');
+      a.href = p; a.className = 'kl-plink'; a.textContent = nm.textContent;
+      nm.textContent = ''; nm.appendChild(a);
+    }
+  }
+  function start(cards) {
+    PATHS = klPaths(root.DATA, cards);
+    linkify();
+    if (typeof MutationObserver === 'function') {
+      var t = null;
+      new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; linkify(); }, 50); })
+        .observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  function load() {
+    fetch('/data/cards.json').then(function (r) { return r.ok ? r.json() : { cards: [] }; })
+      .then(function (j) { start((j && j.cards) || []); }, function () { start([]); });
+  }
+  if (typeof fetch !== 'function') return;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+})();
