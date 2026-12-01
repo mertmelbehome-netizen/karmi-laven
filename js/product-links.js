@@ -4,6 +4,10 @@
  * (tests/product-pages.test.mjs runs this file and compares every path with the server's). Plain ES5 (old-Safari guard). */
 (function () {
   var EXCLUDED = { hair: 1, rings: 1 };
+  // same as api/_catalog.js LINE_PAGE_NAME / NAME_FIX (page names, 1 Dec 2026)
+  var LINE_PAGE_NAME = { 'Sparkle Line': 'Sparkle Line Bracelet' };
+  var NAME_FIX = { '6180': 'Rose Starfish Charm Necklace' };
+  function klPageName(c) { return NAME_FIX[String(c.barcode)] || (c.name + ' ' + (LINE_PAGE_NAME[c.line] || c.line)); }
   function klSlug(s) {
     s = String(s == null ? '' : s);
     if (s.normalize) s = s.normalize('NFKD');
@@ -18,7 +22,7 @@
     (cards || []).forEach(function (c) {
       if (!c || !c.barcode || out[c.barcode] || EXCLUDED[c.tab]) return;
       if (!c.photo && !c.tile_sellable) return;
-      out[String(c.barcode)] = klPath(c.name + ' ' + c.line, c.barcode);
+      out[String(c.barcode)] = klPath(klPageName(c), c.barcode);
     });
     return out;
   }

@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
-import { slugify, productPath, buildCatalog, loadCatalog, parseGradientData, resolveSlug } from '../api/_catalog.js'
+import { slugify, productPath, buildCatalog, loadCatalog, parseGradientData, resolveSlug, familyPageName } from '../api/_catalog.js'
 import { offerFor, productJsonLd, renderProductPage, sitemapXml, describe } from '../api/_product-page.js'
 import { liveStock } from '../api/_live.js'
 import productHandler, { _setDeps as setProductDeps } from '../api/product.js'
@@ -180,4 +180,28 @@ test('vercel.json: /p/:slug and /sitemap.xml rewrites; no static sitemap.xml lef
   assert.ok(v.rewrites.some((r) => r.source === '/sitemap.xml' && r.destination === '/api/sitemap'))
   assert.throws(() => read('sitemap.xml'))
   assert.match(read('robots.txt'), /Sitemap: https:\/\/www\.karmilaven\.com\/sitemap\.xml/)
+})
+
+test('page names (O&W / K&D D1-D2, 1 Dec 2026): Sparkle Line says Bracelet, 6180 has no double "charm"; line key unchanged; old URL -> 301', () => {
+  const by = Object.fromEntries(CAT.map((x) => [x.barcode, x]))
+  const sparkle = CAT.filter((x) => x.line === 'Sparkle Line')
+  assert.ok(sparkle.length >= 10)
+  for (const x of sparkle) {
+    assert.match(x.name, / Sparkle Line Bracelet$/, x.name)
+    assert.equal(x.line, 'Sparkle Line')   // the home grouping key stays
+  }
+  assert.equal(by['81004'].name, 'Gold-tone Swan Sparkle Line Bracelet')
+  assert.equal(by['81004'].path, '/p/gold-tone-swan-sparkle-line-bracelet-81004')
+  assert.equal(by['6180'].name, 'Rose Starfish Charm Necklace')
+  assert.equal(by['6180'].path, '/p/rose-starfish-charm-necklace-6180')
+  assert.equal(by['6180'].line, 'Charm Necklace')
+  // other cards keep "<name> <line>"
+  const other = CARDS.find((c) => c.line === 'Bangle' && by[String(c.barcode)])
+  assert.equal(familyPageName(other), `${other.name} Bangle`)
+  // the old URLs still resolve to the item and redirect to the new canonical path
+  for (const [old, bc] of [['gold-tone-swan-sparkle-line-81004', '81004'], ['rose-starfish-charm-charm-necklace-6180', '6180']]) {
+    const r = resolveSlug(old, CAT)
+    assert.equal(r.item.barcode, bc)
+    assert.equal(r.canonical, false)
+  }
 })
