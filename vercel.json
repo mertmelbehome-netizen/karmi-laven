@@ -8,12 +8,26 @@
     },
     "api/stock.js": {
       "includeFiles": "{ladders.json,ladders-preview/*.json}"
+    },
+    "api/product.js": {
+      "includeFiles": "{ladders.json,ladders-preview/*.json,index.html,data/cards.json}"
+    },
+    "api/sitemap.js": {
+      "includeFiles": "{ladders.json,ladders-preview/*.json,index.html,data/cards.json}"
     }
   },
   "rewrites": [
     {
       "source": "/review",
       "destination": "/review.html"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/p/:slug",
+      "destination": "/api/product?slug=:slug"
     }
   ],
   "headers": [
