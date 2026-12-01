@@ -49,7 +49,7 @@
 
   if (!W || !W.document) return;
   var doc = W.document;
-  var CSS = '.kl-xmas{font-size:12px;line-height:1.55;color:#5c554a;font-weight:400;letter-spacing:.01em}'
+  var CSS = '.kl-xmas{font-size:13px;line-height:1.55;color:#5c554a;font-weight:400;letter-spacing:.01em}'
     + '.hero .kl-xmas-hero,#klInfo .kl-xmas-hero{margin-top:6px;max-width:440px}'
     + '.kl-xmas-bag{margin:-6px 0 14px}'
     + '.kl-xmas-faq .faq-a{color:#5c554a}';

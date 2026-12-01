@@ -2,8 +2,10 @@
    Display, CSS and ARIA only. Linked LAST in <head> (after the inline <style> and css/storefront.css), so it wins on equal
    specificity. It applies with the families flag OFF and ON. Pinned by tests/a11y.test.mjs; measured by
    scripts/dev/a11y_measure.py (numbers in docs/A11Y_25NOV.md).
-   1 text size: >= 12 px everywhere (the sub-12 font-size declarations were raised in place in index.html and
-     css/storefront.css); the card price line is >= 14 px (below).
+   1 text size: >= 13 px everywhere since T-06 (Dec 2026; was >= 12 px). The sub-13 rules of css/storefront.css were
+     raised in place; the inline <style> of index.html is overridden by the T-06/T-09 block at the end of this file
+     (index.html content unchanged). 12 px stays ONLY on uppercase letter-spaced kickers (T-06 exception, >= 4.5:1).
+     The card price line is >= 14 px (below).
    2 contrast: text >= 4.5:1 (large >= 3:1); borders of controls >= 3:1.
    3 tap targets >= 44 x 44 CSS px.
    5 prefers-reduced-motion: no transition, animation or smooth scroll.
@@ -18,7 +20,7 @@
 .cart-ship, .cart-m1 .m1on, .cart-m1 .m1promo{ color:#7d4f48 }
 .hero .launchfee, .cbody .fee, .modal .mprice .fee, .bundle-foot .bbag, .cart-shipline .note, .m1t, .flinks a{ opacity:1 }
 
-/* ---- 1 card price >= 14 px (K&D V-11; was 13 px on the old page). Every other price / delivery / small-print line is >= 12 px
+/* ---- 1 card price >= 14 px (K&D V-11; was 13 px on the old page). Every other price / delivery / small-print line is >= 13 px (T-06; was 12)
    (K&D K-04 and the 70 % checklist floor), raised in place. The sticky bar and the first-screen budget stay as measured. ---- */
 .cbody .pr, .cbody .pr s{ font-size:14px }
 
@@ -47,7 +49,7 @@
 .ci-q{ gap:6px }
 .ci-q button{ width:44px; height:44px; font-size:18px }
 .ci-q input{ width:56px; height:44px }
-.ci-q .ci-x{ width:auto; height:44px; min-width:44px; padding:0 8px; font-size:12px }
+.ci-q .ci-x{ width:auto; height:44px; min-width:44px; padding:0 8px; font-size:13px }
 .nudge-add{ display:flex; align-items:center; justify-content:center; width:fit-content; min-height:44px; min-width:44px; padding:0 18px; margin:8px 0 2px }
 .flinks a{ display:inline-flex; align-items:center; min-height:44px; padding:0 6px }
 .kl-dots{ height:44px; bottom:0 }
@@ -65,3 +67,44 @@
   html, html *, html *::before, html *::after{ animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important;
     transition-duration:.01ms !important; transition-delay:0s !important; scroll-behavior:auto !important }
 }
+
+/* ---- T-06 / T-09 type scale (Dec 2026; rules: morning_review/52_designer_review/DESIGN_TOKEN_RULES.md, K&D gate item 1
+   met for these two rules 1 Dec 2026). Pinned by tests/type-scale.test.mjs; measured at 390 px (PR body).
+   T-06: smallest visible text >= 13 px on phones. 12 px stays ONLY on the uppercase letter-spaced kickers that are NOT
+   listed here (.cbody .sub, .kl-hs-k, .submark, .hero-copy .k, .hero-img .cap .s, .sbl, .col-head .c, .imgwrap .new,
+   .imgwrap .zoom, .story .row .it, .reviews .reyebrow, .rcard .rc-meta, .rcard.brand .bc-tag, .gtknow-kicker,
+   .modal .meyebrow, .bundle-h .e, .tier .ql, .slot .sn), each >= 4.5:1 (measured).
+   T-09: uppercase only on kickers, buttons and tabs. Sentence-like lines (dispatch / delivery / payment / checkout
+   notes and status messages) and any line that carries a price set in sentence case.
+   Price / deal / delivery TEXT, colour and position are untouched (T-12): typography only. ---- */
+/* header, hero (old page) and trust strip */
+.bagbtn, .announce, .stars, .btn, .hero .launch, .hero .launchfee, .m1bar .bm-how, .tb-txt, .tb-txt small, .tb-legal,
+  .bundletrust, .sw, .bundlecta .s{ font-size:13px }
+@media(max-width:560px){ .bagbtn{ font-size:13px } }
+/* T-09: the announce strip carries the delivery price line (phones were already sentence case) */
+.announce{ text-transform:none; letter-spacing:.04em }
+.hero .launch .lbl{ font-size:13px; letter-spacing:.04em; text-transform:none }
+/* product cards: delivery line + Add button (the type kicker .cbody .sub stays 12 px) */
+.cbody .fee, .cbody .add, .lim, .imgwrap .stk, .sold-out-badge, .kl-ai-s{ font-size:13px }
+.cbody .add{ letter-spacing:.06em }
+.cbody .ship24{ font-size:13px; letter-spacing:.02em; text-transform:none }
+/* product view (modal) */
+.modal .mbag, .modal .mbundle{ font-size:13px }
+.modal .mstock{ font-size:13px; letter-spacing:.02em; text-transform:none }
+/* bundle builder (old page) */
+.bundle-h .sub, .tier .qp, .tierhint, .bundle-foot .each, .bundle-foot .b-add, .bundle-foot .bbag{ font-size:13px }
+@media(max-width:560px){ .tiers .tier .qp{ font-size:13px } }
+/* bag + checkout area */
+.ci-p, .cart-m1, .cart-m1 .m1promo, .cart-ship, .cart-shipline .note, .cart-checkout, .nudge-add, .cart-trustline,
+  .cart-storeproof{ font-size:13px }
+.cart-pre, .cart-wallet{ font-size:13px; letter-spacing:.02em; text-transform:none }
+/* sticky bar, toast, add bar */
+.stickybar .sbtn, .stickybar .sp .dl, .addbar .ab{ font-size:13px }
+.toast{ font-size:13px; letter-spacing:.02em; text-transform:none }
+/* footer */
+footer .ai-note, .ftag, .paybar .pi, .flinks a, .legal, .gtknow-trust{ font-size:13px }
+.secure, .fbot{ font-size:13px; letter-spacing:.04em; text-transform:none }
+/* email popup + cookie banner (the consent line is an inline style attribute, hence !important) */
+.klpop-submit, .klpop-skip, .cb-btn{ font-size:13px }
+.klpop-consent{ font-size:13px !important }
+@media(max-width:600px){ #cookie-banner, #cookie-banner .cb-btn{ font-size:13px } }

@@ -130,7 +130,7 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   assert.doesNotMatch(core.sfFamCard(c0, 'single', o), /AI-styled|kl-ai/)
   assert.doesNotMatch(core.sfFamCard({ ...c0, ai_image: false }, 'single', o), /AI-styled|kl-ai/)
   assert.match(core.sfFamCard(c0, 'single', o), /loading="lazy"/)
-  assert.match(read('../css/storefront.css'), /\.kl-ai\{font-size:12px;[^}]*color:#6b6457/)
+  assert.match(read('../css/storefront.css'), /\.kl-ai\{font-size:13px;[^}]*color:#6b6457/)
 })
 
 // Komuta 24 Nov 2026 (CMA: a 'from' price must be available on what is shown): the hero block and the sticky bar use the

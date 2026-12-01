@@ -8,7 +8,7 @@
 <!-- families view BEFORE first paint (CLS fix, morning_review/18_cls_prepaint): storefront.css is scoped to html.kl-v2 /
      kl-* elements, so it does nothing on the old page; the class is set here (default ON, production runs families ON;
      the last /api/stock answer is remembered) and removed again by the boot switch if the server says OFF or fails. -->
-<link href="/css/storefront.css?v=pr4" rel="stylesheet">
+<link href="/css/storefront.css?v=t06" rel="stylesheet">
 <script>/*KL-SF-PRE-START*/(function(){var on=true;try{on=localStorage.getItem('kl_sf_fam')!=='0';}catch(e){}
 if(on){document.documentElement.classList.add('kl-v2');window.__klSfPre=true;}})();/*KL-SF-PRE-END*/</script>
 <style>
@@ -563,7 +563,7 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
 .sw.sold-out{display:none !important}
 .hide{display:none}
 </style>
-<link href="/css/a11y.css?v=a11y1" rel="stylesheet">
+<link href="/css/a11y.css?v=a11y2" rel="stylesheet">
 <meta name="description" content="Karmi Laven bracelets and necklaces — £1.50, £2.40 or £3.90 each when you buy any 10+ items (Instant 70% off every item, any mix); £5, £8 or £13 each for 1–9 items. Ships within 1–2 business days; UK delivery usually 2–5 business days after dispatch. £3.99 UK delivery, free on orders of £30 or more.">
 <meta name="google-site-verification" content="dP8gv7_1BEHBfPnW9VmaD5yx3lqcOP17txKIle-G4wA">
 <link rel="canonical" href="https://www.karmilaven.com/">
@@ -2342,7 +2342,7 @@ klViewStart();
   window.__klSfBooted=true;
   window.klSF={families:fam, progress:prog, sold_out:sf.sold_out==='last'?'last':'hide', refresh_s:Number(sf.refresh_s)||60};
   // css/storefront.css is linked statically in <head> (pre-paint layout); added here only if that link is missing
-  if(fam&&!(document.querySelector&&document.querySelector('link[href^="/css/storefront.css"]'))){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='/css/storefront.css?v=pr4'; document.head.appendChild(l); }
+  if(fam&&!(document.querySelector&&document.querySelector('link[href^="/css/storefront.css"]'))){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='/css/storefront.css?v=t06'; document.head.appendChild(l); }
   var s=document.createElement('script'); s.src='/js/storefront.js?v=pr4'; s.async=true; document.body.appendChild(s);
 };
 /* families OFF (or /api/stock failed) after the pre-paint families layout: back to today's old page, once */
@@ -2354,7 +2354,7 @@ window.klSfUndo=function(){
 };/*KL-SF-BOOT-END*/
 </script>
 
-<script src="/js/christmas.js?v=1"></script>
+<script src="/js/christmas.js?v=2"></script>
 <script>
 /* ---- LIVE STOCK — same-origin /api/stock (WAT, holds-aware), matched by BARCODE ---- */
 (function(){

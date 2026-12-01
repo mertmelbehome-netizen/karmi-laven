@@ -261,7 +261,7 @@ test('N1: phone cookie banner is compact (does not cover the first card price + 
 test('375x812 + 390x844: first card ends above the sticky bar (compact announce + logo row on phones)', () => {
   const css = readFileSync(new URL('../css/storefront.css', import.meta.url), 'utf8')
   assert.match(css, /html\.kl-v2 body > nav:not\(\.kl-tabbar\)\{padding:10px 0 8px\}/)
-  assert.match(css, /html\.kl-v2 \.announce\{padding:5px 10px; font-size:12px; letter-spacing:\.06em; line-height:1\.4\}/)
+  assert.match(css, /html\.kl-v2 \.announce\{padding:5px 10px; font-size:13px; letter-spacing:\.06em; line-height:1\.4\}/)
 })
 
 test('no false scarcity: "Only N left" comes from LIVE stock only (API down -> none; live q>6 -> cleared)', () => {
@@ -294,7 +294,7 @@ test('strict scarcity: a failed refresh or an answer older than one refresh peri
 // ---------- CLS fix (morning_review/18_cls_prepaint): the families layout exists BEFORE the first paint ----------
 test('pre-paint: <head> sets html.kl-v2 (default ON, remembered answer) and links storefront.css statically', () => {
   const head = HTML.slice(0, HTML.indexOf('</head>'))
-  assert.match(head, /<link href="\/css\/storefront\.css\?v=pr4" rel="stylesheet">/)
+  assert.match(head, /<link href="\/css\/storefront\.css\?v=t06" rel="stylesheet">/)
   const pre = head.match(/\/\*KL-SF-PRE-START\*\/([\s\S]*?)\/\*KL-SF-PRE-END\*\//)[1]
   const run = (stored) => {
     const cls = new Set(), window = {}
