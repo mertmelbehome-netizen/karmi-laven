@@ -147,12 +147,12 @@ test('never a promise: no "%", no "was", no "guarantee delivery before Christmas
 
 test('wiring: index.html loads js/christmas.js and passes data.christmas; shipping page fetches it itself', () => {
   const html = read('../index.html')
-  assert.match(html, /<script src="\/js\/christmas\.js\?v=1"><\/script>\s*<script>\s*\/\* ---- LIVE STOCK/)
+  assert.match(html, /<script src="\/js\/christmas\.js\?v=2"><\/script>\s*<script>\s*\/\* ---- LIVE STOCK/)
   assert.match(html, /if\(data && data\.christmas && typeof window\.klXmasApply==='function'\) window\.klXmasApply\(data\.christmas\);/)
   const sr = read('../shipping-returns.html')
   assert.match(sr, /<ul data-kl-xmas-anchor>/)
-  assert.match(sr, /<script src="\/js\/christmas\.js\?v=1" data-kl-xmas-fetch><\/script>/)
+  assert.match(sr, /<script src="\/js\/christmas\.js\?v=2" data-kl-xmas-fetch><\/script>/)
   assert.doesNotThrow(() => new Function(JS))
-  // contrast >= 4.5:1 and >= 12px for the small lines (#5c554a on the page / bag backgrounds)
-  assert.match(JS, /\.kl-xmas\{font-size:12px;[^}]*color:#5c554a/)
+  // contrast >= 4.5:1 and >= 13px (T-06) for the small lines (#5c554a on the page / bag backgrounds)
+  assert.match(JS, /\.kl-xmas\{font-size:13px;[^}]*color:#5c554a/)
 })
