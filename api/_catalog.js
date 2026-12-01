@@ -38,6 +38,21 @@ export function parseGradientData(html) {
   return JSON.parse(m[1]);
 }
 
+// Product page names (title, h1, JSON-LD name, slug) that differ from "<card name> <line>" (Online & Wholesale, K&D D1/D2,
+// 1 Dec 2026; the Merchant feed takes its titles from the live page). The card's `line` (home page grouping key) is NOT
+// changed. A changed slug is safe: the old URL ends in the same barcode and gets a 301 to the new one.
+//   LINE_PAGE_NAME: a line whose name does not say the product type gets it on the page ("Sparkle Line" -> "... Bracelet").
+//   NAME_FIX: one-off names keyed by barcode (6180: "Rose, starfish charm Charm Necklace" said "charm" twice).
+export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet' });
+export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace' });
+
+/** The product page name of a family card. */
+export function familyPageName(c) {
+  const bc = String(c.barcode);
+  if (NAME_FIX[bc]) return NAME_FIX[bc];
+  return `${c.name} ${LINE_PAGE_NAME[c.line] || c.line}`;
+}
+
 /** Catalogue entries from the two sources (pure; tests pass fixtures). */
 export function buildCatalog(gradientRows, cards) {
   const out = [];
@@ -54,7 +69,7 @@ export function buildCatalog(gradientRows, cards) {
     if (!c || !c.barcode || seen.has(String(c.barcode))) continue;
     if (EXCLUDED_TABS.indexOf(c.tab) >= 0) continue;
     if (!c.photo && !c.tile_sellable) continue;   // "Photo coming" and not sellable: no page (same as the card)
-    const bc = String(c.barcode), name = `${c.name} ${c.line}`;
+    const bc = String(c.barcode), name = familyPageName(c);
     seen.add(bc);
     out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, colour: c.name, swatch: c.swatch || null,
       image: c.photo || null, ai_image: !!c.ai_image, path: productPath(name, bc) });
