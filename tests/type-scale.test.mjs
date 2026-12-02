@@ -48,5 +48,5 @@ test('christmas.js pill is 13 px and its cache key is bumped', () => {
   assert.match(xmas, /\.kl-xmas\{font-size:13px;/)
   assert.ok(html.includes('/js/christmas.js?v=2'))
   assert.ok(html.includes('/css/a11y.css?v=a11y2'))
-  assert.ok(html.includes('/css/storefront.css?v=t06'))
+  assert.ok(html.includes('/css/storefront.css?v=cat2'))
 })
