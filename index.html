@@ -2343,7 +2343,7 @@ klViewStart();
   window.klSF={families:fam, progress:prog, sold_out:sf.sold_out==='last'?'last':'hide', refresh_s:Number(sf.refresh_s)||60};
   // css/storefront.css is linked statically in <head> (pre-paint layout); added here only if that link is missing
   if(fam&&!(document.querySelector&&document.querySelector('link[href^="/css/storefront.css"]'))){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='/css/storefront.css?v=chips1'; document.head.appendChild(l); }
-  var s=document.createElement('script'); s.src='/js/storefront.js?v=chips1'; s.async=true; document.body.appendChild(s);
+  var s=document.createElement('script'); s.src='/js/storefront.js?v=chips2'; s.async=true; document.body.appendChild(s);
 };
 /* families OFF (or /api/stock failed) after the pre-paint families layout: back to today's old page, once */
 window.klSfUndo=function(){

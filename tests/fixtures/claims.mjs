@@ -11,8 +11,8 @@ import { GRADIENT_PAGE_TYPE, GLASS_CRYSTAL_LINES, NATURAL_STONE_SKUS } from '../
 
 // 2 Dec 2026 (owner + Komuta): the Gradient Edit's Classic + Cobra are ONE group 'Glass Crystal Bracelets' (the retired
 // 'Crystal Colour-Fade Bracelets' / 'Crystal Cobra Bracelets' are no longer labels anywhere)
-export const CRYSTAL_LABELS = Object.freeze(['Glass Crystal Bracelets', 'Crystal Bead Necklaces'])
-export const CRYSTAL_SHORTS = Object.freeze(['Crystal'])   // the phone chip of Crystal Bead Necklaces and of Glass Crystal Bracelets
+export const CRYSTAL_LABELS = Object.freeze(['Glass Crystal Bracelets', 'Glass Crystal Bead Necklaces'])
+export const CRYSTAL_SHORTS = Object.freeze(['Crystal'])   // the phone chip of Glass Crystal Bead Necklaces and of Glass Crystal Bracelets
 // the SF_SUBS keys allowed to carry a Crystal label (tab -> keys)
 export const CRYSTAL_KEYS = Object.freeze({ bracelets: ['colour'], necklaces: ['drop'] })
 export const NEVER = /\blux\b|diamond/i
