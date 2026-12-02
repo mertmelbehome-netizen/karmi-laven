@@ -27,8 +27,9 @@ test('one constant: Crystal Bead Necklaces | Bead Chokers | Charm Necklaces | Ch
   assert.equal(core.SF_GROUPED.necklaces, true)
   assert.ok(!core.SF_BLOCKS.necklaces, 'groups are SF_SUBS (the Rings row pattern), no second block system')
   for (const l of N.flatMap((x) => [x.label, x.short])) {
-    // 'Charm' is also the Rings 'Charm' style label (another constant, not a copy of the chip)
-    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 2 : 1, l + ' written once (SF_SUBS.necklaces)')
+    // 'Charm' is also the Rings 'Charm' style label and the Bracelets Charm block label + short; 'Crystal' is also the phone
+    // chip of the Bracelets glass-crystal group (2 Dec 2026): other constants, not copies of the chip
+    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 4 : l === 'Crystal' ? 2 : 1, l + ' written once (SF_SUBS.necklaces)')
     assert.ok(!HTML.includes("'" + l + "'"), l + ' not repeated in index.html')
   }
   // customer wording (K&D 27 Nov + 2 Dec): no Lux / diamond / Gradient / Steel / stone ('stone' = a material claim, no
@@ -121,8 +122,10 @@ test('grid: Necklaces > All groups cards under .kl-gh headings (first one hidden
   const phone = CSS.match(/@media\(max-width:620px\)\{([\s\S]*?)\n\}/)[1]
   assert.match(phone, /\.kl-fam \.grid > \.kl-gh\.kl-gh0\{display:none\}/)
   // panel title: the group name alone ('Crystal Bead Necklaces', not 'Necklaces · Crystal Bead Necklaces'); a Bracelets line
-  // too (2 Dec: 'Charm Bracelets' already says the category); a Bracelets block keeps 'Bracelets · Stretch'
-  assert.match(SF, /\$\('#klFamTitle'\)\.textContent = sl && \(SF_GROUPED\[tab\] \|\| SF_NAMED\[tab\] && !sfBlock\(tab, sk\)\) \? sl\.label : SF_TITLE\[tab\] \+ \(sl \? ' · ' \+ sl\.label : ''\);/)
+  // too (2 Dec: 'Charm Bracelets' already says the category, also when the one-line Charm block shares its key); a
+  // multi-line Bracelets block keeps 'Bracelets · Stretch'
+  assert.match(SF, /var isLine = \(SF_SUBS\[tab\] \|\| \[\]\)\.some\(function \(x\) \{ return x\.k === sk; \}\);/)
+  assert.match(SF, /\$\('#klFamTitle'\)\.textContent = sl && \(SF_GROUPED\[tab\] \|\| SF_NAMED\[tab\] && isLine\) \? sl\.label : SF_TITLE\[tab\] \+ \(sl \? ' · ' \+ sl\.label : ''\);/)
   assert.match(SF, /var SF_NAMED = \{ bracelets: true \};/)
 })
 

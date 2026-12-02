@@ -105,10 +105,11 @@
     bracelets: [{ k: 'stretch', label: 'Stretch Bracelets', re: /\bstretch bracelet$/i }, { k: 'charm', label: 'Charm Bracelets', re: /^stretch charm bracelet$/i },
       { k: 'bangle', label: 'Bangles', re: /^bangle$/i }, { k: 'double', label: 'Double Stretch Bracelets', re: /^stretch double bracelet$/i },
       { k: 'sparkle', label: 'Sparkle Bracelets', re: /^sparkle line$/i },
-      // the Gradient Edit inside Bracelets (26 Nov 2026): never matched by a line (these re match nothing); the Gradient
-      // items carry their subs themselves (storefront famItems: ['colour', 'colour-<style>']), so no family line lands here
-      { k: 'colour', label: 'Colour, worn softly', re: /[^\s\S]/ }, { k: 'colour-classic', label: 'Crystal Colour-Fade Bracelets', re: /[^\s\S]/ },
-      { k: 'colour-cobra', label: 'Crystal Cobra Bracelets', re: /[^\s\S]/ }],
+      // the Gradient Edit inside Bracelets (26 Nov 2026): never matched by a line (this re matches nothing); the Gradient
+      // items carry their sub themselves (storefront famItems: ['colour']), so no family line lands here. 2 Dec 2026 (owner):
+      // Classic + Cobra are ONE group 'Glass Crystal Bracelets' (phone chip: Crystal); the old style hashes
+      // '#bracelets-colour-classic' / '-cobra' land on the whole group (sfParseHash). No 'gradient' in the label (D-002).
+      { k: 'colour', label: 'Glass Crystal Bracelets', re: /[^\s\S]/ }],
     // Rings (K-069, 31_rings_ui_spec): one generic barcode per ring style ('we pick, designs vary'). Labels make no
     // unverified material claim (no stainless / zircon / gemstone / natural; 'Steel-look' until K&D + owner confirm).
     // Keys may hold a hyphen ('#rings-steel-chunky'): sfParseHash splits at the FIRST hyphen only.
@@ -144,11 +145,28 @@
    * except 'colour' (the Colour block IS the Gradient Edit view, '#bracelets-colour', unchanged). Old line hashes keep
    * their meaning ('#bracelets-stretch' = the Stretch Bracelet line only, '#bracelets-bangle', ...): their block chip
    * shows selected and the grid holds that line. Desktop (>= 621 px): the open block's lines in a 2nd row (wrap). */
+  /* 2 Dec 2026 (owner): every visible category its own round photo chip: All, Stretch (Stretch + Double lines), Charm,
+   * Crystal (= the merged Gradient Edit), Bangle, Sparkle; Stretch and Charm are separate lists. A one-line block may share
+   * its key with its line ('charm', 'colour', 'bangle', 'sparkle': sfInSub never recurses into itself). Old block hashes:
+   * SF_ALIAS ('#bracelets-bangle-sparkle' -> All, which holds both). */
   var SF_BLOCKS = {
-    bracelets: [{ k: 'stretch-all', label: 'Stretch', short: 'Stretch', subs: ['stretch', 'charm', 'double'] },
-      { k: 'colour', label: 'Colour, worn softly', short: 'Colour', subs: ['colour-classic', 'colour-cobra'] },
-      { k: 'bangle-sparkle', label: 'Bangle & Sparkle', short: 'Bangle & Sparkle', subs: ['bangle', 'sparkle'] }]
+    bracelets: [{ k: 'stretch-all', label: 'Stretch', short: 'Stretch', subs: ['stretch', 'double'] },
+      { k: 'charm', label: 'Charm', short: 'Charm', subs: ['charm'] },
+      { k: 'colour', label: 'Glass Crystal Bracelets', short: 'Crystal', subs: ['colour'] },
+      { k: 'bangle', label: 'Bangle', short: 'Bangle', subs: ['bangle'] },
+      { k: 'sparkle', label: 'Sparkle', short: 'Sparkle', subs: ['sparkle'] }]
   };
+  /** retired hash keys -> the view they land on now (old links / ads keep working; setTab rewrites the URL) */
+  var SF_ALIAS = { bracelets: { 'bangle-sparkle': 'all' } };
+  /** Gradient Edit pieces shown at most (owner 2 Dec 2026: up to 20 in-stock pieces in the Crystal group) */
+  var SF_GRAD_MAX = 20;
+  /** the Gradient list to render: pieces on sale first (page order kept), at most max of them, then the rest (sold out =
+   *  hidden or a sold-out card, as before). ok(d) = on sale now. No cap while stock is unknown (ready false). */
+  function sfGradCap(list, ok, ready, max) {
+    if (!ready || !Array.isArray(list)) return list;
+    var on = list.filter(function (d) { return ok(d); }), off = list.filter(function (d) { return !ok(d); });
+    return on.slice(0, max || SF_GRAD_MAX).concat(off);
+  }
   /** the block with key k; null = not a block key */
   function sfBlock(tab, k) { return (SF_BLOCKS[tab] || []).filter(function (b) { return b.k === k; })[0] || null; }
   /** the block a sub key belongs to (the block key itself or one of its lines); null = All / a line in no block */
@@ -168,16 +186,16 @@
     if (t === 'gifts' && !SF_GIFTS_OPEN) return { tab: 'bracelets', sub: 'all' };   // closed 27 Nov 2026: an old #gifts link or ad lands on Bracelets (setTab rewrites the hash)
     if (SF_TABS.indexOf(t) < 0) return null;
     if (t === 'bracelets' && sfIsGradSub(s)) return { tab: 'gradient', sub: sfGradSub(s) };
+    if (t === 'gradient') return { tab: 'gradient', sub: 'all' };   // old '#gradient-cobra' / '-classic': the merged Crystal group (2 Dec 2026)
+    if (SF_ALIAS[t] && Object.prototype.hasOwnProperty.call(SF_ALIAS[t], s)) return { tab: t, sub: SF_ALIAS[t][s] };
     var ok = (SF_SUBS[t] || []).some(function (x) { return x.k === s; }) || !!sfBlock(t, s);   // a line or a block (SF_BLOCKS)
     return { tab: t, sub: ok ? s : 'all' };
   }
   /** a Bracelets sub key that means the Gradient Edit view: 'colour(-<style>)', old 'beaded', old 'gradient(-<style>)' */
   function sfIsGradSub(s) { s = String(s || ''); return s === 'beaded' || /^(colour|gradient)(-|$)/.test(s); }
-  /** 'colour-cobra' / 'gradient-cobra' / 'colour' / 'beaded' -> the Gradient Edit sub ('cobra' / 'all') */
-  function sfGradSub(s) {
-    var m = /^(?:colour|gradient)-(.+)$/.exec(String(s || '')), g = m ? m[1] : '';
-    return SF_SUBS.gradient.some(function (x) { return x.k === g; }) ? g : 'all';
-  }
+  /** 'colour-cobra' / 'gradient-cobra' / 'colour' / 'beaded' -> the Gradient Edit sub: always 'all' since Classic + Cobra
+   *  are one group (owner 2 Dec 2026); the old style links land on the whole Crystal group */
+  function sfGradSub(s) { return 'all'; }
   /** URL of a tab + sub-chip; the Gradient Edit view = '#bracelets-colour', its styles '#bracelets-colour-<style>' */
   function sfHash(tab, sub) {
     var has = function (t) { return sub && sub !== 'all' && ((SF_SUBS[t] || []).some(function (x) { return x.k === sub; }) || !!sfBlock(t, sub)); };
@@ -189,7 +207,7 @@
    *  Gradient Edit inside Bracelets; a list = every sub it belongs to). Fewer than 2 sub-categories = no row ([]). */
   function sfInSub(tab, it, k) {
     var b = sfBlock(tab, k);   // a block = the union of its lines (each piece sits in one line, so counts add up)
-    if (b && b.subs.some(function (x) { return sfInSub(tab, it, x); })) return true;
+    if (b && b.subs.some(function (x) { return x !== k && sfInSub(tab, it, x); })) return true;   // a one-line block = its own line key (below)
     var s = it.sub || sfSubOf(tab, it.line); return Array.isArray(s) ? s.indexOf(k) >= 0 : s === k;
   }
   /** Block chips of a tab: [{k,label,short,n,subs:[{k,label,n}]}], All first; a block only with >= 1 sellable item (K-01),
@@ -529,9 +547,11 @@
     else if (!push && location.hash && location.hash !== h) history.replaceState(null, '', url);   // deep link to a hidden sub-tab
   }
   /* Gradient Edit pieces on sale now (same rule as decorateGradient: not sold out) */
-  /** the Bracelets subs of a Gradient piece: 'colour' (all of them) + its style chip ('colour-classic' / '-cobra') */
-  function gradSubs(type) { var k = sfSubOf('gradient', type); return k ? ['colour', 'colour-' + k] : ['colour']; }
+  /** the Bracelets sub of a Gradient piece: 'colour' (the Crystal group; Classic + Cobra merged, owner 2 Dec 2026) */
+  function gradSubs(type) { return ['colour']; }
   function gradOk(bc) { return !(typeof window.klIsSold === 'function' && window.klStockReady && window.klStockReady() && window.klIsSold(bc)); }
+  /** the Gradient grid shows more pieces on sale than SF_GRAD_MAX (painted before live stock was known) */
+  function sfGradOver() { return $$('#grid [data-kl-card]').filter(function (c) { return !c.classList.contains('sold-out'); }).length > SF_GRAD_MAX; }
   function gradItems() {
     return (window.DATA || []).filter(function (d) { return isGrad(d.barcode); }).map(function (d) { return { line: d.type, ok: gradOk(d.barcode) }; });
   }
@@ -579,12 +599,15 @@
   /* Category mini photos (Mert 30 Nov: category mini images): a real product photo on the block / group chips of Bracelets and
    * Necklaces; one tile per chip, names, order, counts and links unchanged. Shape = one CSS variable (--kl-mini-r). A key with no
    * photo (All, a group that has none) keeps its text-only chip. Idempotent: adds the span once. */
-  var SF_MINI = { bracelets: { 'stretch-all': 1, colour: 1, 'bangle-sparkle': 1 }, necklaces: { drop: 1, charm: 1, chip: 1 } };   // 2 Dec: charm = the old chip tile (6180), chip = 6159
+  // key -> /img/mini/<file>.jpg (2 Dec 2026: every Bracelets block its own photo; the bracelet files carry a 'bracelets-' prefix
+  // because 'charm' is a key on both rows). Necklaces: charm = 6180, chip = 6159.
+  var SF_MINI = { bracelets: { 'stretch-all': 'bracelets-stretch', charm: 'bracelets-charm', colour: 'bracelets-colour', bangle: 'bracelets-bangle', sparkle: 'bracelets-sparkle' },
+    necklaces: { drop: 'drop', charm: 'charm', chip: 'chip' } };
   function sfMini() {
     $$('.kl-sub[data-subtab]').forEach(function (b) {
-      var m = SF_MINI[b.dataset.subtab], k = b.dataset.sub; if (!m || !m[k] || b.querySelector('.kl-mini')) return;
+      var m = SF_MINI[b.dataset.subtab], k = b.dataset.sub; if (!m || !m[k] || b.querySelector('.kl-mini') || b.hasAttribute('data-block')) return;   // the desktop line row ('All' = the block) stays text-only
       var sp = document.createElement('span'); sp.className = 'kl-mini'; sp.setAttribute('aria-hidden', 'true');
-      var im = document.createElement('img'); im.src = '/img/mini/' + k + '.jpg'; im.alt = ''; im.width = 64; im.height = 64; im.loading = 'lazy'; im.decoding = 'async';
+      var im = document.createElement('img'); im.src = '/img/mini/' + m[k] + '.jpg'; im.alt = ''; im.width = 64; im.height = 64; im.loading = 'lazy'; im.decoding = 'async';
       sp.appendChild(im); b.insertBefore(sp, b.firstChild); b.classList.add('kl-hasmini');
     });
   }
@@ -630,7 +653,7 @@
     // only the open tab's cards are in the page (no hidden duplicate buttons / texts)
     if (isG) {
       $('#klFamGrid').innerHTML = ''; $('#klEmpty').hidden = true; $('#klErr').hidden = !stockErr; $('#klFamCount').textContent = '';
-      $('#klFamTitle').textContent = SF_TITLE.bracelets + ' · ' + SF_TITLE.gradient;
+      $('#klFamTitle').textContent = sfBlock('bracelets', 'colour').label;   // 'Glass Crystal Bracelets' (owner 2 Dec 2026; no 'gradient' near prices, D-002)
       if (gridMode !== 'g' || !grid.children.length || lastGSub !== sub.gradient) { gridMode = 'g'; lastGSub = sub.gradient; rerenderGradient(); }
     } else {
       renderFam(vis.indexOf(tab) >= 0);
@@ -717,7 +740,8 @@
   function renderFam(has) {
     if (tab === 'gifts') return renderGifts(has);
     var sk = sub[tab] || 'all', sl = (SF_SUBS[tab] || []).filter(function (x) { return x.k === sk; })[0] || sfBlock(tab, sk);
-    $('#klFamTitle').textContent = sl && (SF_GROUPED[tab] || SF_NAMED[tab] && !sfBlock(tab, sk)) ? sl.label : SF_TITLE[tab] + (sl ? ' · ' + sl.label : '');   // a group / line name already says the category ("Crystal Bead Necklaces", "Charm Bracelets")
+    var isLine = (SF_SUBS[tab] || []).some(function (x) { return x.k === sk; });   // a line key (also when a one-line block shares it: 'charm')
+    $('#klFamTitle').textContent = sl && (SF_GROUPED[tab] || SF_NAMED[tab] && isLine) ? sl.label : SF_TITLE[tab] + (sl ? ' · ' + sl.label : '');   // a group / line name already says the category ("Crystal Bead Necklaces", "Charm Bracelets")
     $('#klErr').hidden = !stockErr;
     var g = $('#klFamGrid'), list = FAM.filter(function (c) { return c.tab === tab && (sk === 'all' || sfInSub(tab, { line: c.line }, sk)); }).map(function (c) { return { c: c, s: famState(c) }; })
       .filter(function (x) { return x.s !== 'hidden' && (x.s !== 'soldout' || CFG.sold_out !== 'hide') && !(x.c.tab === 'rings' && x.s === 'photo'); });   // rings: no 'Photo coming' tiles (K-069: photo + owner decision first)
@@ -838,6 +862,7 @@
       window.render = function (list) {   // Gradient sub-chip: only that type's cards (the colour filter still applies on top)
         if (Array.isArray(list) && tab === 'gradient' && sub.gradient !== 'all') list = list.filter(function (d) { return sfSubOf('gradient', d.type) === sub.gradient; });
         else if (Array.isArray(list) && tab !== 'gradient') list = DATA;   // Bracelets > All: every Gradient piece, never a colour filter left from the Beaded view
+        list = sfGradCap(list, function (d) { return gradOk(d.barcode); }, !!(window.klStockReady && window.klStockReady()));   // up to 20 on sale (owner 2 Dec 2026)
         origR.call(this, list); try { decorateGradient(); renderTabs(); } catch (e) {}
       };
       var origUB = window.updateBag;
@@ -884,7 +909,7 @@
     return window.klRefreshStock(famBcs()).then(function (ok) {
       stockErr = !ok;
       if (ok && FAM.length) window.__klGroupsKnown = true;   // hero price: from now on only the groups on sale (index.html klHeroPriceApply)
-      try { if (CFG.families) { decorateGradient(); renderTabs(); } renderCart(); updateBag(); } catch (e) {}
+      try { if (CFG.families) { if (ok && sfGradOver()) gridMode = null; decorateGradient(); renderTabs(); } renderCart(); updateBag(); } catch (e) {}   // painted before stock was known with > 20 on sale: build the capped list
       return ok;
     });
   }

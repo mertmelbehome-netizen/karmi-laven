@@ -435,3 +435,9 @@ html.kl-v2{--kl-mini-r:50%}
 @media(max-width:620px){
   html.kl-v2 #klNSubs .kl-sub.kl-hasmini .kl-mini{max-width:100%; height:auto; aspect-ratio:1}
 }
+/* 2 Dec 2026: Bracelets = All + 5 photo chips (Stretch, Charm, Crystal, Bangle, Sparkle). 375 px: 343 - 5x4 gap = 323 ->
+   ~53.8 px a button, 47.8 px for text after 2x2 padding + 2x1 border: the tile shrinks with the button (never overflows);
+   each label is one short word (longest 'Stretch' / 'Sparkle', measured 44-46 px at 13 px Jost), the count wraps under it */
+@media(max-width:620px){
+  html.kl-v2 #klBSubs .kl-sub.kl-hasmini .kl-mini{width:100%; max-width:56px; height:auto; aspect-ratio:1}
+}

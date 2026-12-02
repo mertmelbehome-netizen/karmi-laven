@@ -45,7 +45,7 @@ test('hash routing: #tab-sub (ASCII, hyphen); All is the bare tab hash; unknown 
   assert.deepEqual(core.sfParseHash('#bracelets-bangle'), { tab: 'bracelets', sub: 'bangle' })
   assert.deepEqual(core.sfParseHash('#bracelets-charm'), { tab: 'bracelets', sub: 'charm' })
   assert.deepEqual(core.sfParseHash('#bracelets'), { tab: 'bracelets', sub: 'all' })
-  assert.deepEqual(core.sfParseHash('#gradient-cobra'), { tab: 'gradient', sub: 'cobra' })
+  assert.deepEqual(core.sfParseHash('#gradient-cobra'), { tab: 'gradient', sub: 'all' }, 'Classic + Cobra = one group (2 Dec 2026)')
   assert.deepEqual(core.sfParseHash('#bracelets-nope'), { tab: 'bracelets', sub: 'all' })
   assert.deepEqual(core.sfParseHash('#necklaces'), { tab: 'necklaces', sub: 'all' })
   assert.equal(core.sfParseHash('#palette'), null)
@@ -56,9 +56,10 @@ test('hash routing: #tab-sub (ASCII, hyphen); All is the bare tab hash; unknown 
   for (const t of Object.keys(core.SF_SUBS)) for (const s of core.SF_SUBS[t]) {
     const h = core.sfHash(t, s.k)
     assert.match(h, /^#[a-z]+-[a-z]+(-[a-z]+)?$/)
-    // Bracelets > Colour, worn softly (-Classic / -Cobra) is the Gradient Edit view (26 Nov 2026): its URL opens tab 'gradient'
-    const g = t === 'bracelets' && s.k.indexOf('colour') === 0 ? { tab: 'gradient', sub: s.k === 'colour' ? 'all' : s.k.slice(7) } : null
-    const want = g || (t === 'gradient' ? { tab: 'gradient', sub: s.k } : { tab: t, sub: s.k })
+    // Bracelets > Glass Crystal Bracelets is the Gradient Edit view (26 Nov 2026): its URL opens tab 'gradient'; since
+    // 2 Dec 2026 Classic + Cobra are one group, so an old style URL ('#bracelets-colour-cobra') opens the whole group
+    const g = t === 'bracelets' && s.k.indexOf('colour') === 0 ? { tab: 'gradient', sub: 'all' } : null
+    const want = g || (t === 'gradient' ? { tab: 'gradient', sub: 'all' } : { tab: t, sub: s.k })
     assert.deepEqual(core.sfParseHash(h), want, 'round trip ' + h)
   }
   // the Gradient Edit view's own URL + the old links (#gradient, #gradient-<sub>, #bracelets-beaded) keep landing on the same cards
@@ -66,7 +67,8 @@ test('hash routing: #tab-sub (ASCII, hyphen); All is the bare tab hash; unknown 
   assert.equal(core.sfHash('gradient', 'cobra'), '#bracelets-colour-cobra')
   assert.deepEqual(core.sfParseHash('#bracelets-beaded'), { tab: 'gradient', sub: 'all' })
   assert.deepEqual(core.sfParseHash('#gradient'), { tab: 'gradient', sub: 'all' })
-  assert.deepEqual(core.sfParseHash('#gradient-classic'), { tab: 'gradient', sub: 'classic' })
+  assert.deepEqual(core.sfParseHash('#gradient-classic'), { tab: 'gradient', sub: 'all' })
+  for (const h of ['#bracelets-colour-classic', '#bracelets-colour-cobra', '#bracelets-gradient-cobra']) assert.deepEqual(core.sfParseHash(h), { tab: 'gradient', sub: 'all' }, h)
   assert.deepEqual(core.sfParseHash('#gradient-x'), { tab: 'gradient', sub: 'all' })
 })
 
@@ -78,14 +80,14 @@ test('sub-chips: only sub-categories with >= 1 sellable piece; fewer than 2 = no
   assert.deepEqual(v.map((x) => x.n), [3, 2, 1])
   assert.deepEqual(core.sfVisibleSubs('bracelets', [{ line: 'Bangle', ok: true }, { line: 'Stretch Bracelet', ok: false }]), [], 'one sub on sale = no row')
   assert.deepEqual(core.sfVisibleSubs('necklaces', [{ line: 'Bead Necklace', ok: true }]), [])
-  // order as the owner listed it; the collection last as 'Colour, worn softly' + its two styles (Komuta 26 Nov 2026, D-002)
-  // owner names 2 Dec 2026 (labels only; keys = URLs unchanged); Double Stretch stays neutral (no stone proof, K&D)
-  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.label), ['Stretch Bracelets', 'Charm Bracelets', 'Bangles', 'Double Stretch Bracelets', 'Sparkle Bracelets', 'Colour, worn softly', 'Crystal Colour-Fade Bracelets', 'Crystal Cobra Bracelets'])
+  // order as the owner listed it; the collection last (Komuta 26 Nov 2026, D-002); owner names 2 Dec 2026 (labels only;
+  // keys = URLs unchanged); 2 Dec 2026: Classic + Cobra = ONE group 'Glass Crystal Bracelets'; Double Stretch stays neutral
+  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.label), ['Stretch Bracelets', 'Charm Bracelets', 'Bangles', 'Double Stretch Bracelets', 'Sparkle Bracelets', 'Glass Crystal Bracelets'])
   // the Gradient chips are never reached by a product line (no family bracelet can land there), only by the Gradient items' own subs
   for (const l of ['Stretch Bracelet', 'Lux Bracelet', 'Lux Cobra Bracelet', 'Charm Bracelet', 'Gradient', 'Beaded', 'Colour', '']) assert.ok(!/^colour/.test(core.sfSubOf('bracelets', l) || ''), l)
-  const gs = ['colour', 'colour-cobra']
+  const gs = ['colour']
   const g = core.sfVisibleSubs('bracelets', items.concat([{ line: 'x', ok: true, sub: gs }, { line: 'x', ok: true, sub: gs }, { line: 'x', ok: false, sub: gs }]))
-  assert.deepEqual(g.map((x) => x.k + ':' + x.n), ['all:5', 'stretch:2', 'bangle:1', 'colour:2', 'colour-cobra:2'])
+  assert.deepEqual(g.map((x) => x.k + ':' + x.n), ['all:5', 'stretch:2', 'bangle:1', 'colour:2'])
 })
 
 test('visible labels never say Lux / diamond / stone, crystal only as a Crystal category label; the pre-paint Gradient row = SF_SUBS', () => {

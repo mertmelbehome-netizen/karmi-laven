@@ -294,7 +294,7 @@ test('strict scarcity: a failed refresh or an answer older than one refresh peri
 // ---------- CLS fix (morning_review/18_cls_prepaint): the families layout exists BEFORE the first paint ----------
 test('pre-paint: <head> sets html.kl-v2 (default ON, remembered answer) and links storefront.css statically', () => {
   const head = HTML.slice(0, HTML.indexOf('</head>'))
-  assert.match(head, /<link href="\/css\/storefront\.css\?v=cat2" rel="stylesheet">/)
+  assert.match(head, /<link href="\/css\/storefront\.css\?v=chips1" rel="stylesheet">/)
   const pre = head.match(/\/\*KL-SF-PRE-START\*\/([\s\S]*?)\/\*KL-SF-PRE-END\*\//)[1]
   const run = (stored) => {
     const cls = new Set(), window = {}
