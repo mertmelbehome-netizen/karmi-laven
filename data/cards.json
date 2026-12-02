@@ -1403,6 +1403,61 @@
    "photo": "/img/fam/1371.jpg",
    "photo_qc": true,
    "ai_image": true
+  },
+  {
+   "barcode": "0999",
+   "tab": "bracelets",
+   "family": "Stretch Bracelet",
+   "line": "Stretch Bracelet",
+   "name": "Royal Blue Daisy",
+   "swatch": "#140691",
+   "photo": "/img/fam/0999.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1018",
+   "tab": "bracelets",
+   "family": "Stretch Bracelet",
+   "line": "Stretch Bracelet",
+   "name": "Rose Pink Star",
+   "swatch": "#e8b9c6",
+   "photo": "/img/fam/1018.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "81028",
+   "tab": "bracelets",
+   "family": "Sparkle Line",
+   "line": "Sparkle Line",
+   "name": "Gold-tone Infinity",
+   "swatch": "#d8b46a",
+   "photo": "/img/fam/81028.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "81050",
+   "tab": "bracelets",
+   "family": "Sparkle Line",
+   "line": "Sparkle Line",
+   "name": "Silver-tone Square",
+   "swatch": "#c9ccd1",
+   "photo": "/img/fam/81050.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "81048",
+   "tab": "bracelets",
+   "family": "Sparkle Line",
+   "line": "Sparkle Line",
+   "name": "Silver-tone Knot",
+   "swatch": "#c9ccd1",
+   "photo": "/img/fam/81048.jpg",
+   "photo_qc": true,
+   "ai_image": true
   }
  ]
 }

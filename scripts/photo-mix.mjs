@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 // orchestrator/outputs/2026-11-26_photo_mix_lead). A new card is NOT in this list, so it counts as worn until added.
 // Bangle + Sparkle Line 13 (26 Nov 2026, morning_review/47_bangle_sparkle_final): flat shots (no wrist) 80030 80028 80034
 // 80011 80016 80022 80024 81049; the wrist shots 80047 81056 81038 81025 81026 stay worn (not listed).
-export const PRODUCT_ONLY_MAIN = ['2000', '6008', '80012', '80043', '80030', '80028', '80034', '80011', '80016', '80022', '80024', '81049', '1470', '1133', '1480', '2003', '2007', '2025', '2026', '2030', '0562', '0649', '1369', '80041', '80029', '80042', '80033', '80031', '1372', '1371'];
+export const PRODUCT_ONLY_MAIN = ['2000', '6008', '80012', '80043', '80030', '80028', '80034', '80011', '80016', '80022', '80024', '81049', '1470', '1133', '1480', '2003', '2007', '2025', '2026', '2030', '0562', '0649', '1369', '80041', '80029', '80042', '80033', '80031', '1372', '1371', '0999', '1018', '81028', '81050', '81048'];
 export const COLS = 2;
 export const FIRST = 8;
 export const MIN_NON_WORN = 0.6;
