@@ -795,6 +795,13 @@
      "alt": "Mint Daisy, close-up detail",
      "qc": true,
      "ai": true
+    },
+    {
+     "src": "/img/fam/7058_3.jpg",
+     "type": "gallery",
+     "alt": "Mint Daisy, Bead Necklace, worn",
+     "qc": true,
+     "ai": true
     }
    ]
   },
@@ -845,7 +852,22 @@
    "swatch": "#e9b9c6",
    "photo": "/img/fam/6091.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "photos": [
+    {
+     "src": "/img/fam/6091.jpg",
+     "type": "main",
+     "alt": "Blush Starfish, Bead Necklace",
+     "qc": true
+    },
+    {
+     "src": "/img/fam/6091_2.jpg",
+     "type": "gallery",
+     "alt": "Blush Starfish, Bead Necklace, worn",
+     "qc": true,
+     "ai": true
+    }
+   ]
   },
   {
    "barcode": "03010013",
