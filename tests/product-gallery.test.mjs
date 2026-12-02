@@ -93,18 +93,28 @@ test('single photo / no photos: sfFamCard output is byte-identical to the pre-ga
 
 // KEEP20 close-ups (morning_review/45_closeups/KEEP20.md). 1271 (Gradient, colour tile /img/tone) and 1470 (photo null,
 // colour tile) have no main photo, so they get no gallery. Only these cards may carry photos[].
+// 2 Dec 2026 (Mert: on-model renders from ops photos, K&D-gated): ON-MODEL adds one worn photo (AI, labelled) as the LAST gallery
+// entry of a card. 7058 already has its close-up (_2), so its worn photo is _3; 6091 has no close-up, so its worn photo is _2.
+const ONMODEL = { '7058': '/img/fam/7058_3.jpg', '6091': '/img/fam/6091_2.jpg' }
 const KEEP = ['1468', '1472', '1477', '2000', '2023', '2040', '6002', '6011', '6058', '6095', '6170', '6180', '7058', '80043', '81004', '81006', '81013', '81014']
 test('live data: only the KEEP20 cards have a 2-photo gallery (photo 1 = main photo, photo 2 = AI close-up, labelled); all others one-photo', () => {
-  assert.deepEqual(CARDS.filter((c) => c.photos && c.photos.length).map((c) => c.barcode).sort(), [...KEEP].sort())
+  assert.deepEqual(CARDS.filter((c) => c.photos && c.photos.length).map((c) => c.barcode).sort(), [...new Set([...KEEP, ...Object.keys(ONMODEL)])].sort())
   for (const c of CARDS) {
+    if (ONMODEL[c.barcode] && !KEEP.includes(c.barcode)) {
+      assert.deepEqual(c.photos.map((p) => p.src), [c.photo, ONMODEL[c.barcode]], c.barcode)
+      assert.equal(c.photos[1].ai, true, c.barcode)
+      assert.equal(c.photos[1].alt, c.name + ', ' + c.line + ', worn', c.barcode)
+      assert.equal(core.sfFamCard(c, 'single', O).split('<div class="kl-slide"').length - 1, 2, c.barcode)
+      continue
+    }
     if (KEEP.includes(c.barcode)) {
-      assert.deepEqual(c.photos.map((p) => p.src), [c.photo, c.photo.replace(/\.jpg$/, '_2.jpg')], c.barcode)
+      assert.deepEqual(c.photos.map((p) => p.src), ONMODEL[c.barcode] ? [c.photo, c.photo.replace(/\.jpg$/, '_2.jpg'), ONMODEL[c.barcode]] : [c.photo, c.photo.replace(/\.jpg$/, '_2.jpg')], c.barcode)
       assert.equal(c.photos[1].ai, true, c.barcode)
       assert.equal(c.photos[1].alt, c.name + ', close-up detail', c.barcode)
       const h = core.sfFamCard(c, 'single', O)
       assert.match(h, NOCAR, c.barcode)
       const slides = h.split('<div class="kl-slide"').slice(1)
-      assert.equal(slides.length, 2, c.barcode)
+      assert.equal(slides.length, ONMODEL[c.barcode] ? 3 : 2, c.barcode)
       assert.match(slides[1], /loading="lazy"/, c.barcode)
       assert.doesNotMatch(slides[1], /AI-styled image|kl-ai/, c.barcode)
       assert.doesNotMatch(core.sfFamCard(c, 'photo', O), NOCAR, c.barcode + ' photo')
