@@ -615,7 +615,7 @@
    "tab": "bracelets",
    "family": "Stretch Bracelet",
    "line": "Stretch Bracelet",
-   "name": "Clear & Gold",
+   "name": "Clear & Gold Daisy",
    "swatch": "#e8ecee",
    "photo": "/img/fam/6058.jpg",
    "photo_qc": true,
@@ -625,13 +625,13 @@
     {
      "src": "/img/fam/6058.jpg",
      "type": "main",
-     "alt": "Clear & Gold, Stretch Bracelet",
+     "alt": "Clear & Gold Daisy, Stretch Bracelet",
      "qc": true
     },
     {
      "src": "/img/fam/6058_2.jpg",
      "type": "gallery",
-     "alt": "Clear & Gold, close-up detail",
+     "alt": "Clear & Gold Daisy, close-up detail",
      "qc": true,
      "ai": true
     }
@@ -1326,6 +1326,61 @@
    "swatch": "#b9ada0",
    "photo": null,
    "photo_qc": false
+  },
+  {
+   "barcode": "80041",
+   "tab": "bracelets",
+   "family": "Bangle",
+   "line": "Bangle",
+   "name": "Cream & Pink Blossom",
+   "swatch": "#e9d1b1",
+   "photo": "/img/fam/80041.jpg",
+   "photo_qc": true,
+   "ai_image": false
+  },
+  {
+   "barcode": "80029",
+   "tab": "bracelets",
+   "family": "Bangle",
+   "line": "Bangle",
+   "name": "Cream & Black Leaf",
+   "swatch": "#ebe5d7",
+   "photo": "/img/fam/80029.jpg",
+   "photo_qc": true,
+   "ai_image": false
+  },
+  {
+   "barcode": "80042",
+   "tab": "bracelets",
+   "family": "Bangle",
+   "line": "Bangle",
+   "name": "Pink & Cream Blossom",
+   "swatch": "#ebab94",
+   "photo": "/img/fam/80042.jpg",
+   "photo_qc": true,
+   "ai_image": false
+  },
+  {
+   "barcode": "80033",
+   "tab": "bracelets",
+   "family": "Bangle",
+   "line": "Bangle",
+   "name": "Turquoise & Pink Floral",
+   "swatch": "#0595b0",
+   "photo": "/img/fam/80033.jpg",
+   "photo_qc": true,
+   "ai_image": false
+  },
+  {
+   "barcode": "80031",
+   "tab": "bracelets",
+   "family": "Bangle",
+   "line": "Bangle",
+   "name": "Pink & Lilac Floral",
+   "swatch": "#f28f94",
+   "photo": "/img/fam/80031.jpg",
+   "photo_qc": true,
+   "ai_image": false
   }
  ]
 }

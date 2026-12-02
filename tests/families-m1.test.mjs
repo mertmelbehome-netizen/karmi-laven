@@ -114,10 +114,13 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   SHOW.push(...'1470 1133 1480 0649 1848 1849 1850 1851 1852 1858 1859 1860 1863 1865 1864 1854'.split(' '))
   // 30 Nov 2026 (Komuta: names decided by Komuta, K&D-checked): the 7 former placeholder-named cards, now real names (Aqua Clover, Lilac Maple Leaf, Lilac & Pink Starfish, Ice Blue Butterfly, Mint Leaf, Marble Green, Marble Green & Amber)
   SHOW.push(...'2025 2003 2007 2026 2030 0562 1369'.split(' '))
+  // 2 Dec 2026 (Mert: 'ürün listesi yükselsin'; Komuta/K&D #159): 5 Bangles listed from their real ops photos (grey cushion, no label, eye-checked), ai_image false, no render
+  const REAL = '80041 80029 80042 80033 80031'.split(' ')
+  SHOW.push(...REAL)
   assert.ok(!CARDS.some((c) => c.barcode === '6093'), '6093 failed the referees')
   assert.deepEqual(CARDS.filter((c) => c.photo_qc).map((c) => c.barcode).sort(), [...SHOW].sort())
   for (const c of CARDS.filter((x) => x.photo_qc)) {
-    assert.equal(c.ai_image, true, c.barcode)
+    assert.equal(c.ai_image, !REAL.includes(c.barcode), c.barcode)
     assert.equal(c.photo, `/img/fam/${c.barcode}.jpg`)
     assert.ok(statSync(new URL('..' + c.photo, import.meta.url)).size <= 150 * 1024, 'web-sized ' + c.photo)
     assert.doesNotMatch(c.name, /No\. \d|^\d+$/, 'no placeholder name ' + c.barcode)
