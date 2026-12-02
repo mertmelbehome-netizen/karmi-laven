@@ -22,7 +22,7 @@ test('13 new cards: live Bangle / Sparkle schema, one AI-styled photo each, web-
   for (const bc of [...BANGLE, ...SPARKLE]) {
     const c = by[bc], fam = BANGLE.includes(bc) ? 'Bangle' : 'Sparkle Line'
     assert.ok(c, bc)
-    assert.deepEqual(Object.keys(c), ['barcode', 'tab', 'family', 'line', 'name', 'swatch', 'photo', 'photo_qc', 'ai_image'], bc)
+    assert.deepEqual(Object.keys(c), ['barcode', 'tab', 'family', 'line', 'name', 'swatch', 'photo', 'photo_qc', 'ai_image'].concat(c.photos ? ['photos'] : []), bc)   // 2 Dec: an on-model worn gallery slide (photos[], tests/product-gallery) is the only extra key allowed
     assert.equal(c.tab, 'bracelets'); assert.equal(c.family, fam); assert.equal(c.line, fam)
     assert.equal(c.photo, `/img/fam/${bc}.jpg`); assert.equal(c.photo_qc, true); assert.equal(c.ai_image, true)
     assert.match(c.swatch, /^#[0-9a-f]{6}$/)

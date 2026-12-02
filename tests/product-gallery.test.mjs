@@ -95,7 +95,7 @@ test('single photo / no photos: sfFamCard output is byte-identical to the pre-ga
 // colour tile) have no main photo, so they get no gallery. Only these cards may carry photos[].
 // 2 Dec 2026 (Mert: on-model renders from ops photos, K&D-gated): ON-MODEL adds one worn photo (AI, labelled) as the LAST gallery
 // entry of a card. 7058 already has its close-up (_2), so its worn photo is _3; 6091 has no close-up, so its worn photo is _2.
-const ONMODEL = { '7058': '/img/fam/7058_3.jpg', '6091': '/img/fam/6091_2.jpg' }
+const ONMODEL = { '7058': '/img/fam/7058_3.jpg', '6091': '/img/fam/6091_2.jpg', '2003': '/img/fam/2003_2.jpg', '6002': '/img/fam/6002_3.jpg', '6011': '/img/fam/6011_3.jpg', '80011': '/img/fam/80011_2.jpg', '80016': '/img/fam/80016_2.jpg', '81056': '/img/fam/81056_2.jpg' }
 const KEEP = ['1468', '1472', '1477', '2000', '2023', '2040', '6002', '6011', '6058', '6095', '6170', '6180', '7058', '80043', '81004', '81006', '81013', '81014']
 test('live data: only the KEEP20 cards have a 2-photo gallery (photo 1 = main photo, photo 2 = AI close-up, labelled); all others one-photo', () => {
   assert.deepEqual(CARDS.filter((c) => c.photos && c.photos.length).map((c) => c.barcode).sort(), [...new Set([...KEEP, ...Object.keys(ONMODEL)])].sort())

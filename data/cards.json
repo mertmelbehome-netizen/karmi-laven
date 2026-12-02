@@ -22,7 +22,22 @@
    "swatch": "#c9b6de",
    "photo": "/img/fam/2003.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "photos": [
+    {
+     "src": "/img/fam/2003.jpg",
+     "type": "main",
+     "alt": "Lilac Maple Leaf, Stretch Charm Bracelet",
+     "qc": true
+    },
+    {
+     "src": "/img/fam/2003_2.jpg",
+     "type": "gallery",
+     "alt": "Lilac Maple Leaf, Stretch Charm Bracelet, worn",
+     "qc": true,
+     "ai": true
+    }
+   ]
   },
   {
    "barcode": "2007",
@@ -518,6 +533,13 @@
      "alt": "Lotus Pink, close-up detail",
      "qc": true,
      "ai": true
+    },
+    {
+     "src": "/img/fam/6002_3.jpg",
+     "type": "gallery",
+     "alt": "Lotus Pink, Stretch Bracelet, worn",
+     "qc": true,
+     "ai": true
     }
    ]
   },
@@ -554,6 +576,13 @@
      "src": "/img/fam/6011_2.jpg",
      "type": "gallery",
      "alt": "Sky Blue, close-up detail",
+     "qc": true,
+     "ai": true
+    },
+    {
+     "src": "/img/fam/6011_3.jpg",
+     "type": "gallery",
+     "alt": "Sky Blue, Stretch Bracelet, worn",
      "qc": true,
      "ai": true
     }
@@ -698,7 +727,22 @@
    "swatch": "#9e7994",
    "photo": "/img/fam/80011.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "photos": [
+    {
+     "src": "/img/fam/80011.jpg",
+     "type": "main",
+     "alt": "Lilac & Cream Chevron, Bangle",
+     "qc": true
+    },
+    {
+     "src": "/img/fam/80011_2.jpg",
+     "type": "gallery",
+     "alt": "Lilac & Cream Chevron, Bangle, worn",
+     "qc": true,
+     "ai": true
+    }
+   ]
   },
   {
    "barcode": "80016",
@@ -709,7 +753,22 @@
    "swatch": "#5b7398",
    "photo": "/img/fam/80016.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "photos": [
+    {
+     "src": "/img/fam/80016.jpg",
+     "type": "main",
+     "alt": "Blue Bloom, Bangle",
+     "qc": true
+    },
+    {
+     "src": "/img/fam/80016_2.jpg",
+     "type": "gallery",
+     "alt": "Blue Bloom, Bangle, worn",
+     "qc": true,
+     "ai": true
+    }
+   ]
   },
   {
    "barcode": "80022",
@@ -1058,7 +1117,22 @@
    "swatch": "#c9ccd1",
    "photo": "/img/fam/81056.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "photos": [
+    {
+     "src": "/img/fam/81056.jpg",
+     "type": "main",
+     "alt": "Silver-tone Heart, Sparkle Line",
+     "qc": true
+    },
+    {
+     "src": "/img/fam/81056_2.jpg",
+     "type": "gallery",
+     "alt": "Silver-tone Heart, Sparkle Line, worn",
+     "qc": true,
+     "ai": true
+    }
+   ]
   },
   {
    "barcode": "81049",
