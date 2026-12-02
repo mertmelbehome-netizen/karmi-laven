@@ -1336,7 +1336,7 @@
    "swatch": "#e9d1b1",
    "photo": "/img/fam/80041.jpg",
    "photo_qc": true,
-   "ai_image": false
+   "ai_image": true
   },
   {
    "barcode": "80029",
@@ -1347,7 +1347,7 @@
    "swatch": "#ebe5d7",
    "photo": "/img/fam/80029.jpg",
    "photo_qc": true,
-   "ai_image": false
+   "ai_image": true
   },
   {
    "barcode": "80042",
@@ -1358,7 +1358,7 @@
    "swatch": "#ebab94",
    "photo": "/img/fam/80042.jpg",
    "photo_qc": true,
-   "ai_image": false
+   "ai_image": true
   },
   {
    "barcode": "80033",
@@ -1369,7 +1369,7 @@
    "swatch": "#0595b0",
    "photo": "/img/fam/80033.jpg",
    "photo_qc": true,
-   "ai_image": false
+   "ai_image": true
   },
   {
    "barcode": "80031",
@@ -1380,7 +1380,7 @@
    "swatch": "#f28f94",
    "photo": "/img/fam/80031.jpg",
    "photo_qc": true,
-   "ai_image": false
+   "ai_image": true
   }
  ]
 }
