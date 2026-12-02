@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { loadCatalog, resolveSlug, NATURAL_STONE_SKUS, GLASS_CRYSTAL } from '../api/_catalog.js'
 import { renderProductPage, offerFor, productJsonLd, describe } from '../api/_product-page.js'
-import { wordingOk, isCrystalLine, CRYSTAL_LABELS, CRYSTAL_KEYS, MATERIAL_BAD } from './fixtures/claims.mjs'
+import { wordingOk, isCrystalLine, CRYSTAL_LABELS, CRYSTAL_SHORTS, CRYSTAL_KEYS, MATERIAL_BAD } from './fixtures/claims.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const SF = read('../js/storefront.js')
@@ -77,7 +77,7 @@ test('(c) meta / OG descriptions add no material claim (the only crystal words a
   }
 })
 
-test('(d) storefront labels: Crystal names only on the three glass-crystal categories; their lines are glass-crystal lines', () => {
+test('(d) storefront labels: Crystal names only on the glass-crystal categories; their lines are glass-crystal lines', () => {
   for (const t of Object.keys(core.SF_SUBS)) {
     for (const s of core.SF_SUBS[t]) {
       const crystal = /crystal/i.test(s.label + ' ' + (s.short || ''))
@@ -93,7 +93,13 @@ test('(d) storefront labels: Crystal names only on the three glass-crystal categ
   for (const c of CARDS.filter((x) => x.tab === 'bracelets')) {
     assert.ok(!CRYSTAL_KEYS.bracelets.includes(core.sfSubOf('bracelets', c.line)), c.barcode + ' a family card never lands in a Crystal group')
   }
-  // no block (Bracelets) and no stone name anywhere in the label constants
-  for (const b of core.SF_BLOCKS.bracelets) assert.doesNotMatch(b.label + ' ' + b.short, /crystal|\bstone\b/i, b.k)
+  // a Bracelets block names crystal only when it IS the glass-crystal group (2 Dec 2026: Classic + Cobra merged into
+  // 'Glass Crystal Bracelets' / phone 'Crystal'); no stone / gradient / Lux / diamond / natural name on any block
+  for (const b of core.SF_BLOCKS.bracelets) {
+    const crystal = /crystal/i.test(b.label + ' ' + b.short)
+    assert.equal(crystal, b.subs.length === 1 && CRYSTAL_KEYS.bracelets.includes(b.subs[0]), b.k)
+    if (crystal) { assert.ok(CRYSTAL_LABELS.includes(b.label), b.label); assert.ok(CRYSTAL_SHORTS.includes(b.short), b.short) }
+    assert.doesNotMatch(b.label + ' ' + b.short, /\bstone\b|gradient|\blux\b|diamond|natural/i, b.k)
+  }
   for (const s of core.SF_SUBS.necklaces.concat(core.SF_SUBS.bracelets)) assert.doesNotMatch(s.label, /\bstone\b|natural/i, s.label)
 })

@@ -1,5 +1,7 @@
 // Gradient Edit into Bracelets (26 Nov 2026): the 8 Gradient cards on sale sit in the Bracelets grid (All) and under the
 // Bracelets sub-chips 'Colour, worn softly' (all 8) / 'Classic' / 'Cobra'; the separate last 'Beaded' chip is gone.
+// 2 Dec 2026 (owner): Classic + Cobra merged into ONE chip 'Glass Crystal Bracelets' (phone 'Crystal'); every old style
+// link lands on the whole group. The card meta line stays the collection's brand line 'Colour, worn softly' (SF_TITLE).
 // Komuta 26 Nov (D-002 stands, Mert: 'Gradient kalksin'): no visible 'Gradient' word anywhere; 'Beaded' only as the
 // 'Beaded bracelet' card meta; chip label and card line use exactly the same words. Internally the Gradient Edit stays
 // tab 'gradient' (= the Bracelets > Colour view), so its pool / ladder (api/_pricing.js poolKey, not edited), bundle
@@ -22,7 +24,7 @@ const CARDS = JSON.parse(read('../data/cards.json')).cards
 const ON_SALE = ['1266', '1267', '1268', '1269', '1271', '1272', '1302', '1310']   // live 26 Nov (scripts/dev/serve.mjs GRAD_SELLABLE)
 const CW = 'Colour, worn softly'
 const navDoc = { createElement: () => ({ setAttribute() {}, innerHTML: '' }) }
-const gsub = (t) => ['colour', 'colour-' + core.sfSubOf('gradient', t)]   // = storefront gradSubs
+const gsub = () => ['colour']   // = storefront gradSubs (one group since 2 Dec 2026)
 
 /** Cold load of a full URL, the way the page lands: pre-paint sfDefTab(hash) picks the panel, storefront.js start()
  *  runs sfParseHash(location.hash) -> setTab (Bracelets colour keys -> the Gradient view) -> replaceState(sfHash).
@@ -41,8 +43,8 @@ function coldLoad(url) {
 test('old and new links, cold URL load (query strings too), land on the named chip with its cards', () => {
   const B = 'https://karmilaven.com/'
   const all = { pre: 'gradient', tab: 'gradient', chip: 'colour', hash: '#bracelets-colour', cards: ON_SALE }
-  const classic = { pre: 'gradient', tab: 'gradient', chip: 'colour-classic', hash: '#bracelets-colour-classic', cards: ['1302', '1310'] }
-  const cobra = { pre: 'gradient', tab: 'gradient', chip: 'colour-cobra', hash: '#bracelets-colour-cobra', cards: ['1266', '1267', '1268', '1269', '1271', '1272'] }
+  // 2 Dec 2026: Classic + Cobra = one group; the old style links open the whole group (no style filter any more)
+  const classic = all, cobra = all
   for (const [u, want] of [
     [B + '#gradient', all], [B + '?utm_source=ig&utm_medium=bio#gradient', all], [B + '?sf=families#gradient', all],
     [B + '#gradient-classic', classic], [B + '#gradient-cobra', cobra], [B + '?utm_source=x#gradient-cobra', cobra],
@@ -78,14 +80,15 @@ test('no separate chip: the chip bar has no gradient button; Bracelets is always
 
 test('chip label and card line: exactly the same words; no visible "Gradient"; "Beaded" only as the card meta', () => {
   const lbl = core.SF_SUBS.bracelets.filter((x) => /^colour/.test(x.k)).map((x) => x.label)
-  assert.deepEqual(lbl, [CW, 'Crystal Colour-Fade Bracelets', 'Crystal Cobra Bracelets'])   // owner names 2 Dec 2026 (K&D allow-list)
+  assert.deepEqual(lbl, ['Glass Crystal Bracelets'])   // owner + Komuta 2 Dec 2026: Classic + Cobra = ONE group (K&D allow-list)
   assert.match(HTML, new RegExp('<div class="sub kl-ged">' + CW + '</div>\\r?\\n\\s*<div class="sub"><span class="d" style="background:\\$\\{d\\.swatch\\}"></span>Beaded bracelet</div>'))
-  assert.equal(HTML.match(/<div class="sub kl-ged">([^<]*)<\/div>/)[1], lbl[0], 'card line === chip label, byte for byte')
+  // the card meta = the collection's brand line (index.html may not say 'crystal': tests/no-crystal); the chip names the group
+  assert.equal(HTML.match(/<div class="sub kl-ged">([^<]*)<\/div>/)[1], core.SF_TITLE.gradient, 'card line === the brand line, byte for byte')
   assert.match(HTML, /\.cbody \.sub\.kl-ged\{display:none\}/)
   assert.match(CSS, /html\.kl-v2 \.cbody \.sub\.kl-ged\{display:block;[^}]*text-transform:none;/, 'shown with the chip\'s capitalisation (the card meta css upper-cases)')
   assert.match(CSS, /html\.kl-v2 #klGSubs\{display:none !important\}/, 'one Bracelets row: the in-panel style row is not shown')
   // the line row is desktop-only and wraps (css: #klBLines hidden on phones, the block row's short labels there);
-  // 2 Dec 2026 owner names ('Crystal Colour-Fade Bracelets' = 29) -> the cap follows the longest agreed name
+  // 2 Dec 2026 owner names ('Double Stretch Bracelets' = 24, 'Glass Crystal Bracelets' = 23) -> the cap follows the longest agreed name
   for (const s of core.SF_SUBS.bracelets) assert.ok(s.label.length <= 29, s.label)
   assert.match(CSS, /html\.kl-v2 #klBLines\{display:none !important\}/)
   // every label the families view can show (chips, titles, styles, pre-paint rows) is free of both words
@@ -112,13 +115,13 @@ test('chip label and card line: exactly the same words; no visible "Gradient"; "
   assert.doesNotMatch(HTML, /<img id="heroImg"[^>]*alt="[^"]*beaded/i, 'hero alt: no Beaded')
 })
 
-test('Bracelets sub-chips: Colour, worn softly counts exactly the pieces on sale (Classic + Cobra); All = family + them', () => {
-  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.k), ['stretch', 'charm', 'bangle', 'double', 'sparkle', 'colour', 'colour-classic', 'colour-cobra'])
+test('Bracelets sub-chips: Glass Crystal Bracelets counts exactly the pieces on sale (Classic + Cobra); All = family + them', () => {
+  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.k), ['stretch', 'charm', 'bangle', 'double', 'sparkle', 'colour'])
   const fam = CARDS.filter((c) => c.tab === 'bracelets').map((c) => ({ line: c.line, ok: true }))
   const grad = DATA.filter((d) => ['Lux Bracelet', 'Lux Cobra Bracelet'].includes(d.type)).map((d) => ({ line: d.type, ok: ON_SALE.includes(d.barcode), sub: gsub(d.type) }))
   for (const c of fam) assert.ok(!/^colour/.test(core.sfSubOf('bracelets', c.line) || ''), c.line)
   const v = Object.fromEntries(core.sfVisibleSubs('bracelets', fam.concat(grad)).map((x) => [x.k, x.n]))
-  assert.equal(v.colour, 8); assert.equal(v['colour-classic'], 2); assert.equal(v['colour-cobra'], 6)
+  assert.equal(v.colour, 8); assert.ok(!('colour-classic' in v) && !('colour-cobra' in v), 'no Classic / Cobra split')
   assert.equal(v.all, fam.length + 8)
   const rows = fam.map((c, i) => ({ bc: 'F' + i, tab: 'bracelets', line: c.line, ok: true }))
     .concat(DATA.map((d) => ({ bc: d.barcode, tab: 'bracelets', line: d.type, sub: gsub(d.type), ok: ON_SALE.includes(d.barcode) })))
@@ -126,7 +129,7 @@ test('Bracelets sub-chips: Colour, worn softly counts exactly the pieces on sale
   for (const bc of ON_SALE) assert.ok(all.includes(bc), bc)
   assert.deepEqual(core.sfTabPick('bracelets', 'stretch', rows).filter((bc) => ON_SALE.includes(bc)), [])
   assert.match(SF, /return t === 'bracelets' \? fam\.concat\(gradItems\(\)\.map\(function \(x\) \{ return \{ line: x\.line, ok: x\.ok, sub: gradSubs\(x\.line\) \}; \}\)\) : fam;/)
-  assert.match(SF, /function gradSubs\(type\) \{ var k = sfSubOf\('gradient', type\); return k \? \['colour', 'colour-' \+ k\] : \['colour'\]; \}/)
+  assert.match(SF, /function gradSubs\(type\) \{ return \['colour'\]; \}/)
 })
 
 test('Bracelets > All = ONE grid (the page\'s own Gradient grid node moved in); the collection view = the Gradient panel as before', () => {
