@@ -1381,28 +1381,6 @@
    "photo": "/img/fam/80031.jpg",
    "photo_qc": true,
    "ai_image": true
-  },
-  {
-   "barcode": "1372",
-   "tab": "bracelets",
-   "family": "Stretch Bracelet",
-   "line": "Stretch Bracelet",
-   "name": "Clear Gold Heart",
-   "swatch": "#efe7d8",
-   "photo": "/img/fam/1372.jpg",
-   "photo_qc": true,
-   "ai_image": true
-  },
-  {
-   "barcode": "1371",
-   "tab": "bracelets",
-   "family": "Stretch Bracelet",
-   "line": "Stretch Bracelet",
-   "name": "Pink Heart",
-   "swatch": "#d7a6af",
-   "photo": "/img/fam/1371.jpg",
-   "photo_qc": true,
-   "ai_image": true
   }
  ]
 }
