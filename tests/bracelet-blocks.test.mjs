@@ -24,7 +24,7 @@ const gradIt = DATA.filter((d) => ['Lux Bracelet', 'Lux Cobra Bracelet'].include
 
 test('one constant: All | Stretch | Charm | Crystal | Bangle | Sparkle; every bracelet line in exactly one block', () => {
   assert.deepEqual(B.map((b) => b.k), ['stretch-all', 'charm', 'colour', 'bangle', 'sparkle'])
-  assert.deepEqual(B.map((b) => b.short), ['Stretch', 'Charm', 'Crystal', 'Bangle', 'Sparkle'])
+  assert.deepEqual(B.map((b) => b.short), ['Stretch', 'Charm', 'Glass Crystal', 'Bangle', 'Sparkle'])
   assert.deepEqual(B.map((b) => b.label), ['Stretch', 'Charm', 'Glass Crystal Bracelets', 'Bangle', 'Sparkle'])
   assert.deepEqual(B.map((b) => b.subs), [['stretch', 'double'], ['charm'], ['colour'], ['bangle'], ['sparkle']])
   const lineKeys = core.SF_SUBS.bracelets.map((x) => x.k)
@@ -50,7 +50,7 @@ test('one constant: All | Stretch | Charm | Crystal | Bangle | Sparkle; every br
   // (allow-listed in tests/fixtures/claims.mjs); never Lux / diamond / stone / steel / natural
   for (const b of B) for (const l of [b.label, b.short]) {
     assert.doesNotMatch(l, /gradient|beaded|\blux\b|diamond|\bstone\b|steel|natural/i, l)
-    if (/crystal/i.test(l)) assert.ok(b.k === 'colour' && ['Glass Crystal Bracelets', 'Crystal'].includes(l), l)
+    if (/crystal/i.test(l)) assert.ok(b.k === 'colour' && ['Glass Crystal Bracelets', 'Glass Crystal'].includes(l), l)
   }
   assert.ok(!core.SF_BLOCKS.necklaces && !core.SF_BLOCKS.rings, 'blocks: Bracelets only')
 })
@@ -162,7 +162,7 @@ test('markup: block row + desktop line row, role=tab, short label on phones, the
   assert.equal((h.match(/role="tab"/g) || []).length, 1 + B.length)
   assert.match(h, /id="klblk-bracelets-all"[^>]*data-sub="all"[^>]*aria-selected="true" tabindex="0"/)
   assert.match(h, /id="klblk-bracelets-stretch-all"[^>]*data-sub="stretch-all" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"/)
-  assert.match(h, /<span class="kl-bl">Glass Crystal Bracelets<\/span><span class="kl-bs">Crystal<\/span>/)
+  assert.match(h, /<span class="kl-bl">Glass Crystal Bracelets<\/span><span class="kl-bs">Glass Crystal<\/span>/)
   for (const s of ['Stretch', 'Charm', 'Bangle', 'Sparkle']) assert.ok(h.includes('<span class="kl-bt">' + s + ' <span class="n"></span></span>'), s)
   const l = core.sfLineButtons('bracelets', 'klFamGrid')
   assert.equal((l.match(/role="tab"/g) || []).length, B.reduce((a, b) => a + 1 + b.subs.length, 0))
@@ -191,7 +191,7 @@ test('phone (<= 620 px): ONE row, no sideways scroll, every label fits its butto
   const phone = CSS.match(/@media\(max-width:620px\)\{([\s\S]*?)\n\}/)[1]
   const btn = phone.match(/html\.kl-v2 #klBSubs \.kl-sub\{([^}]*)\}/)[1]
   assert.match(btn, /flex:1 1 0;/); assert.match(btn, /min-width:0;/); assert.match(btn, /white-space:normal;/)
-  assert.match(phone, /html\.kl-v2 #klBSubs\{flex-wrap:nowrap; overflow:visible; gap:4px\}/)
+  assert.match(phone, /html\.kl-v2 #klBSubs\{flex-wrap:nowrap; overflow:visible; gap:4px; align-items:flex-start\}/)
   assert.match(phone, /html\.kl-v2 #klBLines\{display:none !important\}/, 'no 2nd row on phones (V-01)')
   assert.match(phone, /\.kl-sub \.kl-bl\{display:none\}/); assert.match(phone, /\.kl-sub \.kl-bs\{display:inline\}/)
   assert.match(CSS, /html\.kl-v2 #klBSubs, html\.kl-v2 #klBLines\{flex-wrap:wrap; overflow:visible\}/, 'desktop: wraps, never scrolls')

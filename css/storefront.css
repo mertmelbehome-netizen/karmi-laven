@@ -334,7 +334,8 @@ html.kl-v2[data-kl-tab="gradient"] #klFam #klBLines{margin-top:8px}   /* Colour 
 .kl-sub .kl-bt{display:inline}
 @media(max-width:620px){
   html.kl-v2 #klBLines{display:none !important}
-  html.kl-v2 #klBSubs{flex-wrap:nowrap; overflow:visible; gap:4px}
+  html.kl-v2 #klBSubs{flex-wrap:nowrap; overflow:visible; gap:4px; align-items:flex-start}
+  html.kl-v2 #klBSubs .kl-sub[data-sub="all"], html.kl-v2 #klNSubs .kl-sub[data-sub="all"]{align-self:center}
   html.kl-v2 #klBSubs .kl-sub{flex:1 1 0; min-width:0; justify-content:center; padding:0 4px; font-size:13px; letter-spacing:0;
     white-space:normal; text-align:center; line-height:1.1}
   .kl-sub .kl-bl{display:none}
@@ -349,7 +350,7 @@ html.kl-v2[data-kl-tab="gradient"] #klFam #klBLines{margin-top:8px}   /* Colour 
    tests/necklace-groups.test.mjs). */
 html.kl-v2 #klNSubs{flex-wrap:wrap; overflow:visible; margin:0 0 14px; padding:0 0 2px}
 @media(max-width:620px){
-  html.kl-v2 #klNSubs{flex-wrap:nowrap; gap:4px}
+  html.kl-v2 #klNSubs{flex-wrap:nowrap; gap:4px; align-items:flex-start}
   html.kl-v2 #klNSubs .kl-sub{flex:1 1 0; min-width:0; justify-content:center; padding:0 4px; font-size:13px; letter-spacing:0;
     white-space:normal; text-align:center; line-height:1.1}
 }

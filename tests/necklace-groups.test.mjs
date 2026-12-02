@@ -23,13 +23,13 @@ const it = (line, ok = true) => ({ line, ok })
 test('one constant: Glass Crystal Bead Necklaces | Bead Chokers | Charm Necklaces | Chip Necklaces, neutral keys, a rename = one label', () => {
   assert.deepEqual(N.map((x) => x.k), ['drop', 'choker', 'charm', 'chip'])   // keys = URLs: 'drop' and 'chip' unchanged (old links keep working)
   assert.deepEqual(N.map((x) => x.label), ['Glass Crystal Bead Necklaces', 'Bead Chokers', 'Charm Necklaces', 'Chip Necklaces'])
-  assert.deepEqual(N.map((x) => x.short), ['Crystal', 'Chokers', 'Charm', 'Chips'])
+  assert.deepEqual(N.map((x) => x.short), ['Glass Crystal', 'Chokers', 'Charm', 'Chips'])
   assert.equal(core.SF_GROUPED.necklaces, true)
   assert.ok(!core.SF_BLOCKS.necklaces, 'groups are SF_SUBS (the Rings row pattern), no second block system')
   for (const l of N.flatMap((x) => [x.label, x.short])) {
     // 'Charm' is also the Rings 'Charm' style label and the Bracelets Charm block label + short; 'Crystal' is also the phone
     // chip of the Bracelets glass-crystal group (2 Dec 2026): other constants, not copies of the chip
-    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 4 : l === 'Crystal' ? 2 : 1, l + ' written once (SF_SUBS.necklaces)')
+    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 4 : l === 'Glass Crystal' ? 2 : 1, l + ' written once (SF_SUBS.necklaces)')
     assert.ok(!HTML.includes("'" + l + "'"), l + ' not repeated in index.html')
   }
   // customer wording (K&D 27 Nov + 2 Dec): no Lux / diamond / Gradient / Steel / stone ('stone' = a material claim, no
@@ -133,7 +133,7 @@ test('markup: Necklace styles tablist, role=tab, full name on desktop + short na
   const h = core.sfSubButtons('necklaces', 'klFamGrid')
   assert.equal((h.match(/role="tab"/g) || []).length, 1 + N.length)
   assert.match(h, /id="klsub-necklaces-all"[^>]*data-sub="all"[^>]*aria-selected="true" tabindex="0">All <span class="n"><\/span><\/button>/)
-  assert.match(h, /id="klsub-necklaces-drop" data-subtab="necklaces" data-sub="drop" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"><span class="kl-bt"><span class="kl-bl">Glass Crystal Bead Necklaces<\/span><span class="kl-bs">Crystal<\/span> <span class="n"><\/span><\/span><\/button>/)
+  assert.match(h, /id="klsub-necklaces-drop" data-subtab="necklaces" data-sub="drop" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"><span class="kl-bt"><span class="kl-bl">Glass Crystal Bead Necklaces<\/span><span class="kl-bs">Glass Crystal<\/span> <span class="n"><\/span><\/span><\/button>/)
   assert.doesNotMatch(core.sfSubButtons('rings', 'x'), /kl-bt|kl-bs/, 'rings: one label, markup as before')
   assert.match(SF, /id="klNSubs" role="tablist" aria-label="Necklace styles" hidden>' \+ sfSubButtons\('necklaces', 'klFamGrid'\)/)
   assert.match(CSS, /\.kl-sub \.kl-bs\{display:none\}/, 'desktop: the full name')

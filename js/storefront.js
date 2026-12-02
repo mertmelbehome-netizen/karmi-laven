@@ -127,7 +127,7 @@
     // 2 Dec 2026 (owner): key 'drop' = Glass Crystal Bead Necklaces (glass crystal, see above); the old Chip group is split:
     // 'charm' = the Charm Necklace line, 'chip' = the Chip Bead Necklace line (an old '#necklaces-chip' link lands on chip).
     // Order = sfSubOf order: Choker before Charm / Chip (a 'Chip Bead Choker' is a choker).
-    necklaces: [{ k: 'drop', label: 'Glass Crystal Bead Necklaces', short: 'Crystal', re: /^bead necklace$/i },
+    necklaces: [{ k: 'drop', label: 'Glass Crystal Bead Necklaces', short: 'Glass Crystal', re: /^bead necklace$/i },
       { k: 'choker', label: 'Bead Chokers', short: 'Chokers', re: /\bchokers?\b/i },
       { k: 'charm', label: 'Charm Necklaces', short: 'Charm', re: /^charm necklace$/i },
       { k: 'chip', label: 'Chip Necklaces', short: 'Chips', re: /^chip bead necklace$/i }]
@@ -152,7 +152,7 @@
   var SF_BLOCKS = {
     bracelets: [{ k: 'stretch-all', label: 'Stretch', short: 'Stretch', subs: ['stretch', 'double'] },
       { k: 'charm', label: 'Charm', short: 'Charm', subs: ['charm'] },
-      { k: 'colour', label: 'Glass Crystal Bracelets', short: 'Crystal', subs: ['colour'] },
+      { k: 'colour', label: 'Glass Crystal Bracelets', short: 'Glass Crystal', subs: ['colour'] },
       { k: 'bangle', label: 'Bangle', short: 'Bangle', subs: ['bangle'] },
       { k: 'sparkle', label: 'Sparkle', short: 'Sparkle', subs: ['sparkle'] }]
   };
