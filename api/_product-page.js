@@ -91,6 +91,7 @@ export function productJsonLd(item, offer) {
     brand: { '@type': 'Brand', name: 'Karmi Laven' }, url,
   };
   if (item.colour) ld.color = item.colour;
+  if (item.material) ld.material = item.material;   // the page's material line (Glass crystal beads only, K&D 2 Dec 2026)
   if (item.image) ld.image = [SITE + item.image];
   if (offer && offer.known && offer.pricePence) {
     const o = {
@@ -126,6 +127,7 @@ nav.crumbs a{color:#85672f;text-decoration:none}
 .pimg .tile{display:flex;align-items:flex-end;padding:14px;font-size:13px;color:#34302a}
 h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;margin-bottom:10px}
 .line{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#766d5e;margin-bottom:16px}
+.mat{font-size:14px;color:#4a453d;margin:-8px 0 14px}
 .price{font-size:22px;margin-bottom:4px}.price b{font-weight:500}
 .deal,.ship,.avail{font-size:14px;color:#4a453d;margin-bottom:6px}
 .avail.out{color:#9a3b2f}
@@ -190,13 +192,13 @@ export function renderProductPage(item, offer) {
 <body>
 <header class="wrap"><a href="/">Karmi Laven</a></header>
 <main class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Shop</a> · ${esc(item.line)}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Shop</a> · ${esc(item.type || item.line)}</nav>
 <article class="pdp">
 <div class="pimg">${img}</div>
 <div class="pinfo">
 <h1>${esc(item.name)}</h1>
-<p class="line">${esc(item.line)}</p>
-${priceHtml}
+<p class="line">${esc(item.type || item.line)}</p>
+${item.material ? `<p class="mat">${esc(item.material)}</p>\n` : ''}${priceHtml}
 <p class="desc">${esc(describe(item))}</p>
 <a class="cta" href="/">Shop this piece</a>
 </div>

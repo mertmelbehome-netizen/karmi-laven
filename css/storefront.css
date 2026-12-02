@@ -343,9 +343,10 @@ html.kl-v2[data-kl-tab="gradient"] #klFam #klBLines{margin-top:8px}   /* Colour 
   .kl-fam .grid > .kl-gh.kl-gh0{display:none}
 }
 .kl-fam .grid > .kl-gh.kl-gh0{margin-top:0}
-/* Necklace groups (Komuta 27 Nov, storefront.js SF_SUBS.necklaces): All + Drop / Chokers / Stone (an empty group is
-   hidden). Desktop: the full group names, the row wraps, never scrolls. Phone (<= 620 px): ONE row, equal buttons, the
-   short name (the Bracelet block row's rules: at most 4 buttons, same width sum, tests/necklace-groups.test.mjs). */
+/* Necklace groups (Komuta 27 Nov; names + charm / chip split 2 Dec 2026, storefront.js SF_SUBS.necklaces): All + Crystal /
+   Chokers / Charm / Chips (an empty group is hidden). Desktop: the full group names, the row wraps, never scrolls. Phone
+   (<= 620 px): ONE row, equal buttons, the short name (the Bracelet block row's rules: at most 5 buttons, same width sum,
+   tests/necklace-groups.test.mjs). */
 html.kl-v2 #klNSubs{flex-wrap:wrap; overflow:visible; margin:0 0 14px; padding:0 0 2px}
 @media(max-width:620px){
   html.kl-v2 #klNSubs{flex-wrap:nowrap; gap:4px}
@@ -430,3 +431,7 @@ html.kl-v2{--kl-mini-r:50%}
 .kl-sub.kl-hasmini[aria-selected=true]{border-color:transparent; box-shadow:none; text-decoration:underline; text-underline-offset:3px}
 .kl-sub.kl-hasmini[aria-selected=true] .kl-mini{border-color:var(--ink)}
 @media(max-width:620px){html.kl-v2 #klBSubs .kl-sub.kl-hasmini, html.kl-v2 #klNSubs .kl-sub.kl-hasmini{padding:4px 2px; justify-content:flex-start}}
+/* 5 necklace buttons at 375 px (All + 4 groups) leave ~61 px per button: the 64 px tile shrinks with it, never overflows */
+@media(max-width:620px){
+  html.kl-v2 #klNSubs .kl-sub.kl-hasmini .kl-mini{max-width:100%; height:auto; aspect-ratio:1}
+}

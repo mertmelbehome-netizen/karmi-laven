@@ -91,20 +91,24 @@
   }
   /* Sub-categories (owner 23 Nov: bracelets split, each its own sub-tab + URL). A card's sub-category comes from its
    * product line (cards.json `line`; Gradient: index.html DATA `type`), never from `family` (0624 is family "Stretch
-   * Double" but labelled and sold as "Stretch Bracelet"). Customer labels never say Lux / crystal / diamond / stone:
-   * the Gradient Edit's two DB types read "Gradient" and "Gradient Cobra". Hash = '#<tab>-<key>' (ASCII, hyphen);
-   * 'all' is never written to the URL ('#bracelets' = All). */
+   * Double" but labelled and sold as "Stretch Bracelet"). Customer labels never say Lux / diamond / stone (K&D 2 Dec 2026:
+   * "Natural Stone" only for barcodes on the proven list api/_catalog.js NATURAL_STONE_SKUS, empty today, so the Double
+   * Stretch and Chip groups keep neutral names). "Crystal" only on the three glass-crystal categories (Gradient Classic /
+   * Cobra, Bead Necklace) whose every product title says "Glass Crystal" (api/_catalog.js) and whose product page has the
+   * material line "Glass crystal beads"; allow-list in tests/claims.test.mjs. Labels only: keys (= URLs) and the cards.json
+   * `line` are unchanged (owner 2 Dec 2026). Hash = '#<tab>-<key>' (ASCII, hyphen); 'all' is never written to the URL
+   * ('#bracelets' = All). */
   var SF_SUBS = {
     // Gradient: index.html LADDER_TYPES (the two DB types of the Gradient Edit) told apart by the word Cobra; regexes, so
     // no DB type name sits in this file as a string (K-08 wording test)
     gradient: [{ k: 'classic', label: 'Classic', re: /^(?!.*\bcobra\b).*\bbracelet$/i }, { k: 'cobra', label: 'Cobra', re: /\bcobra bracelet$/i }],
-    bracelets: [{ k: 'stretch', label: 'Stretch', re: /\bstretch bracelet$/i }, { k: 'charm', label: 'Stretch Charm', re: /^stretch charm bracelet$/i },
-      { k: 'bangle', label: 'Bangle', re: /^bangle$/i }, { k: 'double', label: 'Stretch Double', re: /^stretch double bracelet$/i },
-      { k: 'sparkle', label: 'Sparkle Line', re: /^sparkle line$/i },
+    bracelets: [{ k: 'stretch', label: 'Stretch Bracelets', re: /\bstretch bracelet$/i }, { k: 'charm', label: 'Charm Bracelets', re: /^stretch charm bracelet$/i },
+      { k: 'bangle', label: 'Bangles', re: /^bangle$/i }, { k: 'double', label: 'Double Stretch Bracelets', re: /^stretch double bracelet$/i },
+      { k: 'sparkle', label: 'Sparkle Bracelets', re: /^sparkle line$/i },
       // the Gradient Edit inside Bracelets (26 Nov 2026): never matched by a line (these re match nothing); the Gradient
       // items carry their subs themselves (storefront famItems: ['colour', 'colour-<style>']), so no family line lands here
-      { k: 'colour', label: 'Colour, worn softly', re: /[^\s\S]/ }, { k: 'colour-classic', label: 'Classic', re: /[^\s\S]/ },
-      { k: 'colour-cobra', label: 'Cobra', re: /[^\s\S]/ }],
+      { k: 'colour', label: 'Colour, worn softly', re: /[^\s\S]/ }, { k: 'colour-classic', label: 'Crystal Colour-Fade Bracelets', re: /[^\s\S]/ },
+      { k: 'colour-cobra', label: 'Crystal Cobra Bracelets', re: /[^\s\S]/ }],
     // Rings (K-069, 31_rings_ui_spec): one generic barcode per ring style ('we pick, designs vary'). Labels make no
     // unverified material claim (no stainless / zircon / gemstone / natural; 'Steel-look' until K&D + owner confirm).
     // Keys may hold a hyphen ('#rings-steel-chunky'): sfParseHash splits at the FIRST hyphen only.
@@ -114,18 +118,25 @@
       { k: 'sparkle', label: 'Sparkle', re: /^(statement )?sparkle ring$/i }, { k: 'antique', label: 'Antique-Style', re: /^antique-style ring$/i },
       { k: 'enamel', label: 'Enamel', re: /^enamel ring$/i }, { k: 'rough-cut', label: 'Rough-Cut Look', re: /^rough-cut look ring$/i }],
     // Necklace groups (Komuta 27 Nov, owner: 'Necklaces 2 kategoriye böl stone, NL, NC ekle'): neutral keys (hash
-    // '#necklaces-drop' / '-choker' / '-chip'), the group name HERE only (label = desktop chip + panel title + grid
-    // heading; short = phone chip): an owner rename = one label here. Heading rule: one motif shared by every piece in
-    // the group = the motif name ('Daisy Drop Necklaces'), else the general name. 27 Nov: Drop = 2 daisy + 2 starfish,
-    // Chip = rose chip + starfish / lilac heart / black chip -> general name. 27 Nov (K&D): the word 'stone' read as a material
-    // claim (products.material empty), so the group is named Chip Necklaces; a supplier spec would let it return. Order = sfSubOf order: Choker before Chip (a 'Chip Bead Choker' is a choker).
-    necklaces: [{ k: 'drop', label: 'Drop Necklaces', short: 'Drop', re: /^bead necklace$/i },
+    // '#necklaces-drop' / '-choker' / '-charm' / '-chip'), the group name HERE only (label = desktop chip + panel title +
+    // grid heading; short = phone chip): an owner rename = one label here. Heading rule: one motif shared by every piece in
+    // the group = the motif name ('Daisy Drop Necklaces'), else the general name (Drop = 2 daisy + 2 starfish, Charm = rose
+    // starfish + lilac heart -> general names). 27 Nov (K&D): the word 'stone' reads as a material claim (products.material
+    // empty), so the chip group is named Chip Necklaces; a supplier record per SKU would let it return (NATURAL_STONE_SKUS).
+    // 2 Dec 2026 (owner): key 'drop' = Crystal Bead Necklaces (glass crystal, see above); the old Chip group is split:
+    // 'charm' = the Charm Necklace line, 'chip' = the Chip Bead Necklace line (an old '#necklaces-chip' link lands on chip).
+    // Order = sfSubOf order: Choker before Charm / Chip (a 'Chip Bead Choker' is a choker).
+    necklaces: [{ k: 'drop', label: 'Crystal Bead Necklaces', short: 'Crystal', re: /^bead necklace$/i },
       { k: 'choker', label: 'Bead Chokers', short: 'Chokers', re: /\bchokers?\b/i },
-      { k: 'chip', label: 'Chip Necklaces', short: 'Chips', re: /^(charm|chip bead) necklace$/i }]
+      { k: 'charm', label: 'Charm Necklaces', short: 'Charm', re: /^charm necklace$/i },
+      { k: 'chip', label: 'Chip Necklaces', short: 'Chips', re: /^chip bead necklace$/i }]
   };
   /* Tabs whose sub-categories are groups (Necklaces, 27 Nov): All shows every group under its own heading (.kl-gh, the
    * bracelet-block style); an open group's panel title is the group name alone ("Drop Necklaces", not "Necklaces · ..."). */
   var SF_GROUPED = { necklaces: true };
+  /* Tabs whose line labels already name the category (Bracelets, 2 Dec 2026: "Charm Bracelets", "Bangles"): an open line's
+   * panel title is its label alone; a block ("Stretch", "Bangle & Sparkle") keeps "Bracelets · <block>". */
+  var SF_NAMED = { bracelets: true };
   /* Bracelet blocks (Komuta 27 Nov, owner: 'kategori butonları kötü; bileklikleri gerekiyorsa üst başlıkta ayır'; option A
    * + C on desktop). The Bracelets row = All + these blocks, ONE line at 375 px (no sideways scroll, no cut-off chip); each
    * block = a set of SF_SUBS keys (lines). Labels and block -> lines live HERE only: an owner rename = one label here.
@@ -568,7 +579,7 @@
   /* Category mini photos (Mert 30 Nov: category mini images): a real product photo on the block / group chips of Bracelets and
    * Necklaces; one tile per chip, names, order, counts and links unchanged. Shape = one CSS variable (--kl-mini-r). A key with no
    * photo (All, a group that has none) keeps its text-only chip. Idempotent: adds the span once. */
-  var SF_MINI = { bracelets: { 'stretch-all': 1, colour: 1, 'bangle-sparkle': 1 }, necklaces: { drop: 1, chip: 1 } };
+  var SF_MINI = { bracelets: { 'stretch-all': 1, colour: 1, 'bangle-sparkle': 1 }, necklaces: { drop: 1, charm: 1, chip: 1 } };   // 2 Dec: charm = the old chip tile (6180), chip = 6159
   function sfMini() {
     $$('.kl-sub[data-subtab]').forEach(function (b) {
       var m = SF_MINI[b.dataset.subtab], k = b.dataset.sub; if (!m || !m[k] || b.querySelector('.kl-mini')) return;
@@ -706,7 +717,7 @@
   function renderFam(has) {
     if (tab === 'gifts') return renderGifts(has);
     var sk = sub[tab] || 'all', sl = (SF_SUBS[tab] || []).filter(function (x) { return x.k === sk; })[0] || sfBlock(tab, sk);
-    $('#klFamTitle').textContent = sl && SF_GROUPED[tab] ? sl.label : SF_TITLE[tab] + (sl ? ' · ' + sl.label : '');   // a group's name already says the category ("Drop Necklaces")
+    $('#klFamTitle').textContent = sl && (SF_GROUPED[tab] || SF_NAMED[tab] && !sfBlock(tab, sk)) ? sl.label : SF_TITLE[tab] + (sl ? ' · ' + sl.label : '');   // a group / line name already says the category ("Crystal Bead Necklaces", "Charm Bracelets")
     $('#klErr').hidden = !stockErr;
     var g = $('#klFamGrid'), list = FAM.filter(function (c) { return c.tab === tab && (sk === 'all' || sfInSub(tab, { line: c.line }, sk)); }).map(function (c) { return { c: c, s: famState(c) }; })
       .filter(function (x) { return x.s !== 'hidden' && (x.s !== 'soldout' || CFG.sold_out !== 'hide') && !(x.c.tab === 'rings' && x.s === 'photo'); });   // rings: no 'Photo coming' tiles (K-069: photo + owner decision first)

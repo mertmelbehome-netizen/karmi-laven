@@ -38,14 +38,14 @@ test('one constant: All | Stretch | Colour | Bangle & Sparkle; every bracelet li
   for (const c of CARDS.filter((x) => x.tab === 'bracelets')) assert.ok(core.sfBlockOf('bracelets', core.sfSubOf('bracelets', c.line)), c.barcode + ' ' + c.line)
   // a rename = one place: each block label is written once in storefront.js (no copy elsewhere in the file / page)
   for (const l of new Set(B.flatMap((b) => [b.label, b.short]))) {
-    // 'Stretch' is also the Stretch line label (SF_SUBS); 'Colour, worn softly' is the collection's brand line (footer,
-    // card meta, the Colour line label): both are other constants, not copies of the chip
-    if (l === 'Stretch' || l === 'Colour, worn softly') continue
+    // 'Colour, worn softly' is the collection's brand line (footer, card meta, the Colour line label): other constants,
+    // not copies of the chip. (2 Dec 2026: the Stretch line is now 'Stretch Bracelets', so 'Stretch' = the block only.)
+    if (l === 'Colour, worn softly') continue
     const n = SF.split("'" + l + "'").length - 1
-    assert.equal(n, l === 'Bangle & Sparkle' ? 2 : 1, l + ' (label + short in the SF_BLOCKS row only)')
+    assert.equal(n, l === 'Bangle & Sparkle' || l === 'Stretch' ? 2 : 1, l + ' (label + short in the SF_BLOCKS row only)')
     assert.ok(!HTML.includes("'" + l + "'"), l + ' not repeated in index.html')
   }
-  // D-002 + the K-08 wording rules; no Steel / Necklaces split in this PR
+  // D-002 + the K-08 wording rules (a block names no material: the Crystal names sit on the Colour block's lines only)
   for (const b of B) for (const l of [b.label, b.short]) assert.doesNotMatch(l, /gradient|beaded|lux|crystal|diamond|\bstone\b|steel/i, l)
   assert.ok(!core.SF_BLOCKS.necklaces && !core.SF_BLOCKS.rings, 'blocks: Bracelets only')
 })
@@ -86,7 +86,7 @@ test('block counts = the union of their lines; All = every piece on sale; the fr
   assert.equal(by.colour.n, 8); assert.deepEqual(by.colour.subs.map((s) => s.k + ':' + s.n), ['colour-classic:2', 'colour-cobra:6'])
   assert.equal(by.all.n, famIt.length + 8)
   assert.equal(by['stretch-all'].n + by.colour.n + by['bangle-sparkle'].n, by.all.n, 'every piece on sale sits in one block')
-  assert.deepEqual(by['bangle-sparkle'].subs.map((s) => s.label), ['Bangle', 'Sparkle Line'])
+  assert.deepEqual(by['bangle-sparkle'].subs.map((s) => s.label), ['Bangles', 'Sparkle Bracelets'])
   // sfTabPick (hero / sticky 'from' price): a block = the union of its lines' picks
   const rows = CARDS.filter((c) => c.tab === 'bracelets').map((c) => ({ bc: c.barcode, tab: 'bracelets', line: c.line, ok: true }))
     .concat(DATA.map((d) => ({ bc: d.barcode, tab: 'bracelets', line: d.type, sub: gsub(d.type), ok: ON_SALE.includes(d.barcode) })))
@@ -115,9 +115,9 @@ test('grid: a block groups its cards by line under small .kl-gh headings, never 
   const x = (line, id) => ({ c: { line, id }, s: 'sellable' })
   const list = [x('Stretch Charm Bracelet', 1), x('Stretch Bracelet', 2), x('Cube Bead Stretch Bracelet', 3), x('Stretch Charm Bracelet', 4)]
   const r = core.sfBlockRows('bracelets', 'stretch-all', list)
-  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), ['h:Stretch*', 2, 3, 'h:Stretch Charm', 1, 4])
+  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), ['h:Stretch Bracelets*', 2, 3, 'h:Charm Bracelets', 1, 4])
   const bs = core.sfBlockRows('bracelets', 'bangle-sparkle', [x('Sparkle Line', 1), x('Bangle', 2)])
-  assert.deepEqual(bs.map((y) => y.h || y.x.c.id), ['Bangle', 2, 'Sparkle Line', 1], 'block order: Bangle, then Sparkle Line')
+  assert.deepEqual(bs.map((y) => y.h || y.x.c.id), ['Bangles', 2, 'Sparkle Bracelets', 1], 'block order: Bangles, then Sparkle Bracelets')
   assert.deepEqual(core.sfBlockRows('bracelets', 'stretch-all', [x('Stretch Bracelet', 1)]).map((y) => y.h || y.x.c.id), [1], 'one group = no heading')
   assert.deepEqual(core.sfBlockRows('bracelets', 'bangle', [x('Bangle', 1)]).map((y) => y.h || y.x.c.id), [1], 'a line = no heading')
   assert.deepEqual(core.sfBlockRows('bracelets', 'all', list).map((y) => y.x.c.id), [1, 2, 3, 4], 'All: as before')

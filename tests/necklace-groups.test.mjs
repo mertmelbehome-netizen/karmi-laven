@@ -1,11 +1,13 @@
-// Necklace groups (Komuta 27 Nov, owner: 'Necklaces 2 kategoriye böl stone, NL, NC ekle'). The Necklaces row = All +
-// Drop Necklaces | Bead Chokers | Chip Necklaces (an empty group hidden, K-01; fewer than 2 groups on sale = no row);
+// Necklace groups (Komuta 27 Nov, owner: 'Necklaces 2 kategoriye böl stone, NL, NC ekle'; names + charm/chip split: owner
+// 2 Dec 2026, K&D allow-list tests/fixtures/claims.mjs). The Necklaces row = All +
+// Crystal Bead Necklaces | Bead Chokers | Charm Necklaces | Chip Necklaces (an empty group hidden, K-01; fewer than 2 groups on sale = no row);
 // Necklaces > All groups its cards under small headings (.kl-gh, none above the first cards on phones, V-01); one row at
 // 375 / 390 px, wraps on desktop. Group names live in ONE constant (js/storefront.js SF_SUBS.necklaces).
 // Pure functions run as-is from js/storefront.js (KL-SF-CORE); the DOM / css wiring is pinned on its source lines.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { wordingOk } from './fixtures/claims.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const HTML = read('../index.html')
@@ -18,28 +20,33 @@ const NECK = CARDS.filter((c) => c.tab === 'necklaces')
 const N = core.SF_SUBS.necklaces
 const it = (line, ok = true) => ({ line, ok })
 
-test('one constant: Drop Necklaces | Bead Chokers | Chip Necklaces, neutral keys, a rename = one label', () => {
-  assert.deepEqual(N.map((x) => x.k), ['drop', 'choker', 'chip'])
-  assert.deepEqual(N.map((x) => x.label), ['Drop Necklaces', 'Bead Chokers', 'Chip Necklaces'])
-  assert.deepEqual(N.map((x) => x.short), ['Drop', 'Chokers', 'Chips'])
+test('one constant: Crystal Bead Necklaces | Bead Chokers | Charm Necklaces | Chip Necklaces, neutral keys, a rename = one label', () => {
+  assert.deepEqual(N.map((x) => x.k), ['drop', 'choker', 'charm', 'chip'])   // keys = URLs: 'drop' and 'chip' unchanged (old links keep working)
+  assert.deepEqual(N.map((x) => x.label), ['Crystal Bead Necklaces', 'Bead Chokers', 'Charm Necklaces', 'Chip Necklaces'])
+  assert.deepEqual(N.map((x) => x.short), ['Crystal', 'Chokers', 'Charm', 'Chips'])
   assert.equal(core.SF_GROUPED.necklaces, true)
   assert.ok(!core.SF_BLOCKS.necklaces, 'groups are SF_SUBS (the Rings row pattern), no second block system')
   for (const l of N.flatMap((x) => [x.label, x.short])) {
-    assert.equal(SF.split("'" + l + "'").length - 1, 1, l + ' written once (SF_SUBS.necklaces)')
+    // 'Charm' is also the Rings 'Charm' style label (another constant, not a copy of the chip)
+    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 2 : 1, l + ' written once (SF_SUBS.necklaces)')
     assert.ok(!HTML.includes("'" + l + "'"), l + ' not repeated in index.html')
   }
-  // customer wording: no Lux / crystal / diamond / Gradient / Steel / stone (K&D 27 Nov: 'stone' reads as a material claim)
-  for (const l of N.flatMap((x) => [x.label, x.short])) assert.doesNotMatch(l, /\blux\b|crystal|diamond|gradient|steel|\bstone\b/i, l)
+  // customer wording (K&D 27 Nov + 2 Dec): no Lux / diamond / Gradient / Steel / stone ('stone' = a material claim, no
+  // supplier proof: Chip stays neutral); 'Crystal' only on the glass-crystal Bead Necklace group (key drop)
+  for (const l of N.flatMap((x) => [x.label, x.short])) assert.ok(wordingOk(l), l)
+  for (const l of N.flatMap((x) => [x.label, x.short])) assert.doesNotMatch(l, /gradient|steel|natural/i, l)
+  for (const x of N) assert.equal(/crystal/i.test(x.label + ' ' + x.short), x.k === 'drop', x.k)
 })
 
-test('map: every live necklace card sits in a group by its line; the Necklace Lux Stone family = Chip; Bead Necklace = Drop', () => {
-  const want = { 6180: 'chip', 6170: 'chip', 6159: 'chip', 7058: 'drop', 7056: 'drop', 6095: 'drop', 6091: 'drop' }
+test('map: every live necklace card sits in a group by its line; Charm Necklace = charm, Chip Bead Necklace = chip; Bead Necklace = Drop', () => {
+  const want = { 6180: 'charm', 6170: 'charm', 6159: 'chip', 7058: 'drop', 7056: 'drop', 6095: 'drop', 6091: 'drop' }
   for (const [bc, k] of Object.entries(want)) {
     const c = NECK.find((x) => x.barcode === bc); if (!c) continue   // a card that left the feed is no longer pinned
     assert.equal(core.sfSubOf('necklaces', c.line), k, bc + ' ' + c.line)
   }
   for (const c of NECK) assert.ok(core.sfSubOf('necklaces', c.line), c.barcode + ' ' + c.line + ' lands in a group (nothing only under All)')
-  for (const c of NECK.filter((x) => x.family === 'Necklace Lux Stone')) assert.equal(core.sfSubOf('necklaces', c.line), 'chip', c.barcode)
+  for (const c of NECK.filter((x) => x.family === 'Necklace Lux Stone')) assert.ok(['charm', 'chip'].includes(core.sfSubOf('necklaces', c.line)), c.barcode)
+  assert.equal(core.sfSubOf('necklaces', 'Charm Necklace'), 'charm'); assert.equal(core.sfSubOf('necklaces', 'Chip Bead Necklace'), 'chip')
   // chokers: no live product yet; the line name is not known, so any line with the word choker(s) lands there, before Chip
   for (const l of ['Bead Choker', 'Choker Necklace', 'Chip Bead Choker', 'Bead Chokers']) assert.equal(core.sfSubOf('necklaces', l), 'choker', l)
   for (const l of ['Necklace', 'Pendant Necklace', 'Bead Necklace Set', '']) assert.equal(core.sfSubOf('necklaces', l), null, l)
@@ -58,9 +65,9 @@ test('heading rule: one shared motif = the motif name, else the general name (27
   }
 })
 
-test('hashes: #necklaces = All; #necklaces-drop / -choker / -chip round-trip; unknown -> All; other tabs unchanged', () => {
+test('hashes: #necklaces = All; #necklaces-drop / -choker / -charm / -chip round-trip; unknown -> All; other tabs unchanged', () => {
   assert.deepEqual(core.sfParseHash('#necklaces'), { tab: 'necklaces', sub: 'all' })
-  for (const k of ['drop', 'choker', 'chip']) {
+  for (const k of ['drop', 'choker', 'charm', 'chip']) {
     assert.equal(core.sfHash('necklaces', k), '#necklaces-' + k)
     assert.deepEqual(core.sfParseHash('#necklaces-' + k), { tab: 'necklaces', sub: k })
   }
@@ -74,11 +81,11 @@ test('hashes: #necklaces = All; #necklaces-drop / -choker / -chip round-trip; un
   assert.match(SF, /var sub = \{ gradient: 'all', bracelets: 'all', rings: 'all', necklaces: 'all' \}/)
 })
 
-test('counts: live cards on sale -> All 7 | Drop 4 | Chip 3; Chokers (nothing on sale) hidden', () => {
+test('counts: live cards on sale -> All 7 | Crystal 4 | Charm 2 | Chip 1; Chokers (nothing on sale) hidden', () => {
   const v = core.sfVisibleSubs('necklaces', NECK.map((c) => it(c.line)))
   const n = (k) => NECK.filter((c) => core.sfSubOf('necklaces', c.line) === k).length
-  assert.deepEqual(v.map((x) => x.k + ':' + x.n), ['all:' + NECK.length].concat(['drop', 'chip'].filter((k) => n(k)).map((k) => k + ':' + n(k))))
-  if (NECK.length === 7) assert.deepEqual(v.map((x) => x.k + ':' + x.n), ['all:7', 'drop:4', 'chip:3'])
+  assert.deepEqual(v.map((x) => x.k + ':' + x.n), ['all:' + NECK.length].concat(['drop', 'charm', 'chip'].filter((k) => n(k)).map((k) => k + ':' + n(k))))
+  if (NECK.length === 7) assert.deepEqual(v.map((x) => x.k + ':' + x.n), ['all:7', 'drop:4', 'charm:2', 'chip:1'])
   assert.equal(v.reduce((a, x) => a + (x.k === 'all' ? 0 : x.n), 0), v[0].n, 'every piece on sale sits in one group')
   // the hero / sticky 'from' price follows the open group
   const rows = NECK.map((c) => ({ bc: c.barcode, tab: 'necklaces', line: c.line, ok: true }))
@@ -101,27 +108,29 @@ test('grid: Necklaces > All groups cards under .kl-gh headings (first one hidden
   const x = (line, id) => ({ c: { line, id }, s: 'sellable' })
   const list = [x('Charm Necklace', 1), x('Bead Necklace', 2), x('Chip Bead Necklace', 3), x('Bead Necklace', 4)]
   const r = core.sfBlockRows('necklaces', 'all', list)
-  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), ['h:Drop Necklaces*', 2, 4, 'h:Chip Necklaces', 1, 3])
+  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), ['h:Crystal Bead Necklaces*', 2, 4, 'h:Charm Necklaces', 1, 'h:Chip Necklaces', 3])
   assert.deepEqual(core.sfBlockRows('necklaces', 'all', [x('Bead Necklace', 1), x('Bead Necklace', 2)]).map((y) => y.h || y.x.c.id), [1, 2], 'one group = no heading')
   assert.deepEqual(core.sfBlockRows('necklaces', 'drop', [x('Bead Necklace', 1)]).map((y) => y.h || y.x.c.id), [1], 'an open group = no heading')
   // a piece in no group: last, under the tab title (never under another group's heading)
   assert.deepEqual(core.sfBlockRows('necklaces', 'all', [x('Pendant Necklace', 9), x('Bead Necklace', 1), x('Bead Choker', 5)]).map((y) => y.h ? 'h:' + y.h : y.x.c.id),
-    ['h:Drop Necklaces', 1, 'h:Bead Chokers', 5, 'h:Necklaces', 9])
+    ['h:Crystal Bead Necklaces', 1, 'h:Bead Chokers', 5, 'h:Necklaces', 9])
   // other tabs' All unchanged (Bracelets > All = one flat grid, Rings flat)
   assert.deepEqual(core.sfBlockRows('bracelets', 'all', [x('Bangle', 1), x('Stretch Bracelet', 2)]).map((y) => y.h || y.x.c.id), [1, 2])
   assert.deepEqual(core.sfBlockRows('rings', 'all', [x('Charm Ring', 1), x('Chip Ring', 2)]).map((y) => y.h || y.x.c.id), [1, 2])
   assert.match(SF, /g\.innerHTML = sfBlockRows\(tab, sk, list\)\.map\(function \(r\) \{ return r\.h \? '<h3 class="kl-gh' \+ \(r\.first \? ' kl-gh0' : ''\) \+ '">'/)
   const phone = CSS.match(/@media\(max-width:620px\)\{([\s\S]*?)\n\}/)[1]
   assert.match(phone, /\.kl-fam \.grid > \.kl-gh\.kl-gh0\{display:none\}/)
-  // panel title: the group name alone ('Drop Necklaces', not 'Necklaces · Drop Necklaces'); Bracelets keep 'Bracelets · Stretch'
-  assert.match(SF, /\$\('#klFamTitle'\)\.textContent = sl && SF_GROUPED\[tab\] \? sl\.label : SF_TITLE\[tab\] \+ \(sl \? ' · ' \+ sl\.label : ''\);/)
+  // panel title: the group name alone ('Crystal Bead Necklaces', not 'Necklaces · Crystal Bead Necklaces'); a Bracelets line
+  // too (2 Dec: 'Charm Bracelets' already says the category); a Bracelets block keeps 'Bracelets · Stretch'
+  assert.match(SF, /\$\('#klFamTitle'\)\.textContent = sl && \(SF_GROUPED\[tab\] \|\| SF_NAMED\[tab\] && !sfBlock\(tab, sk\)\) \? sl\.label : SF_TITLE\[tab\] \+ \(sl \? ' · ' \+ sl\.label : ''\);/)
+  assert.match(SF, /var SF_NAMED = \{ bracelets: true \};/)
 })
 
 test('markup: Necklace styles tablist, role=tab, full name on desktop + short name on phones; Rings row unchanged', () => {
   const h = core.sfSubButtons('necklaces', 'klFamGrid')
   assert.equal((h.match(/role="tab"/g) || []).length, 1 + N.length)
   assert.match(h, /id="klsub-necklaces-all"[^>]*data-sub="all"[^>]*aria-selected="true" tabindex="0">All <span class="n"><\/span><\/button>/)
-  assert.match(h, /id="klsub-necklaces-drop" data-subtab="necklaces" data-sub="drop" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"><span class="kl-bt"><span class="kl-bl">Drop Necklaces<\/span><span class="kl-bs">Drop<\/span> <span class="n"><\/span><\/span><\/button>/)
+  assert.match(h, /id="klsub-necklaces-drop" data-subtab="necklaces" data-sub="drop" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"><span class="kl-bt"><span class="kl-bl">Crystal Bead Necklaces<\/span><span class="kl-bs">Crystal<\/span> <span class="n"><\/span><\/span><\/button>/)
   assert.doesNotMatch(core.sfSubButtons('rings', 'x'), /kl-bt|kl-bs/, 'rings: one label, markup as before')
   assert.match(SF, /id="klNSubs" role="tablist" aria-label="Necklace styles" hidden>' \+ sfSubButtons\('necklaces', 'klFamGrid'\)/)
   assert.match(CSS, /\.kl-sub \.kl-bs\{display:none\}/, 'desktop: the full name')
@@ -160,5 +169,8 @@ test('phone (<= 620 px): ONE row, no sideways scroll, every short name fits its 
     }
   }
   assert.ok(px >= 12, 'site minimum 12 px')
-  assert.ok(k <= 4, 'at most 4 buttons in the phone row')
+  // 2 Dec 2026: 4 groups (charm / chip split) -> worst case 5 buttons (All + 4; Chokers has no product yet, so 4 show today);
+  // the width sum above is checked at that worst case. A mini photo tile shrinks with its button there (never wider).
+  assert.ok(k <= 5, 'at most 5 buttons in the phone row')
+  assert.match(phones, /html\.kl-v2 #klNSubs \.kl-sub\.kl-hasmini \.kl-mini\{max-width:100%; height:auto; aspect-ratio:1\}/)
 })

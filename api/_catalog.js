@@ -43,8 +43,26 @@ export function parseGradientData(html) {
 // changed. A changed slug is safe: the old URL ends in the same barcode and gets a 301 to the new one.
 //   LINE_PAGE_NAME: a line whose name does not say the product type gets it on the page ("Sparkle Line" -> "... Bracelet").
 //   NAME_FIX: one-off names keyed by barcode (6180: "Rose, starfish charm Charm Necklace" said "charm" twice).
-export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet' });
+//   'Bead Necklace' -> 'Glass Crystal Bead Necklace' (K&D 2 Dec 2026, category "Crystal Bead Necklaces"): every title in a
+//   "Crystal" category says GLASS crystal (the beads are glass; never genuine / natural / quartz / Swarovski / lead crystal).
+export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace' });
 export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace' });
+// Gradient Edit page type by DB type (K&D 2 Dec 2026, categories "Crystal Colour-Fade / Cobra Bracelets"): the DB types say
+// 'Lux', which never reaches a customer title; the title says "Glass Crystal" instead. index.html DATA `type` is NOT changed.
+export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' });
+// The one material line of the product page (K&D 2 Dec 2026, Crystal condition 2): ONLY the Gradient Edit and the lines
+// below; every other product has no material line (products.material is empty, no supplier spec).
+export const GLASS_CRYSTAL = 'Glass crystal beads';
+export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace']);
+// "Natural Stone" (K&D 2 Dec 2026): allowed in a customer text ONLY for a barcode listed here, each with a written supplier
+// record naming the stone (DN / invoice / spec line). Empty today: the stone categories keep neutral names
+// ("Double Stretch Bracelets", "Chip Necklaces"). Data, not free text; tests/claims.test.mjs enforces it.
+export const NATURAL_STONE_SKUS = Object.freeze([]);
+
+/** The product page type of a Gradient Edit DB type (never 'Lux'). */
+export function gradientPageType(type) {
+  return GRADIENT_PAGE_TYPE[type] || String(type || '').replace(/\blux\s+/gi, '');
+}
 
 /** The product page name of a family card. */
 export function familyPageName(c) {
@@ -59,10 +77,10 @@ export function buildCatalog(gradientRows, cards) {
   const seen = new Set();
   for (const d of gradientRows || []) {
     if (!d || !d.barcode || seen.has(String(d.barcode))) continue;
-    const bc = String(d.barcode), name = `${d.color_en} ${d.type}`;
+    const bc = String(d.barcode), type = gradientPageType(d.type), name = `${d.color_en} ${type}`;
     const tile = !d.img || String(d.img).indexOf('/img/tone/') === 0;
     seen.add(bc);
-    out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, colour: d.color_en, swatch: d.swatch || null,
+    out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, type, material: GLASS_CRYSTAL, colour: d.color_en, swatch: d.swatch || null,
       image: tile ? null : d.img, ai_image: !tile && String(d.img).indexOf('/img/gradient/') === 0, path: productPath(name, bc) });
   }
   for (const c of cards || []) {
@@ -71,7 +89,8 @@ export function buildCatalog(gradientRows, cards) {
     if (!c.photo && !c.tile_sellable) continue;   // "Photo coming" and not sellable: no page (same as the card)
     const bc = String(c.barcode), name = familyPageName(c);
     seen.add(bc);
-    out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, colour: c.name, swatch: c.swatch || null,
+    out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: LINE_PAGE_NAME[c.line] || c.line,
+      material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
       image: c.photo || null, ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
   return out;

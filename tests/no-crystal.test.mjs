@@ -1,6 +1,8 @@
 // Command-centre decision 23 Nov 2026: the bead material is NOT verified, so "crystal" must not appear in any
 // customer-visible text (page copy, meta/og/twitter, JSON-LD, alt text, colour names, m1Texts(), Stripe line names),
 // and no "designed" (UK-designed) claim. Code identifiers / comments / test regex lists are not customer-visible.
+// 2 Dec 2026 (owner + K&D): the home page (index.html) still has no 'crystal'; the three glass-crystal categories and
+// their product pages follow the allow-list in tests/fixtures/claims.mjs + tests/claims.test.mjs instead.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'

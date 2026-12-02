@@ -59,7 +59,7 @@ test('slides 2-3: line / category name + a category deep link only (no price, no
   assert.deepEqual(hashes, ['bracelets-sparkle', 'necklaces'])
   // the links are the storefront's own category hashes (js/storefront.js sfParseHash: '#<tab>-<sub>'; the click handler opens the tab)
   const SF = read('../js/storefront.js')
-  assert.match(SF, /\{ k: 'sparkle', label: 'Sparkle Line'/)
+  assert.match(SF, /\{ k: 'sparkle', label: 'Sparkle Bracelets'/)
   assert.match(SF, /var ph = t\.tagName === 'A' && href && href\.charAt\(0\) === '#' \? sfParseHash\(href\) : null;/)
   assert.doesNotMatch(HERO.replace(/<!--[\s\S]*?-->/g, ''), /gradient(?!\/)/i, "D-002: no 'Gradient' wording on the slides")
 })
