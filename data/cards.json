@@ -1458,6 +1458,116 @@
    "photo": "/img/fam/81048.jpg",
    "photo_qc": true,
    "ai_image": true
+  },
+  {
+   "barcode": "6084",
+   "tab": "necklaces",
+   "family": "Bead Necklace",
+   "line": "Bead Necklace",
+   "name": "Lilac Starfish",
+   "swatch": "#e3c3dc",
+   "photo": "/img/fam/6084.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1317",
+   "tab": "necklaces",
+   "family": "Bead Necklace",
+   "line": "Bead Necklace",
+   "name": "Sky Blue Pendant",
+   "swatch": "#8fbbe0",
+   "photo": "/img/fam/1317.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1361",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Forest Green",
+   "swatch": "#2f8a54",
+   "photo": "/img/fam/1361.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "0626",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Rainbow Sheen",
+   "swatch": "#6a4d8c",
+   "photo": "/img/fam/0626.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "0962",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Sage Grey",
+   "swatch": "#9fae9a",
+   "photo": "/img/fam/0962.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1368",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Purple Mix",
+   "swatch": "#7a4fa0",
+   "photo": "/img/fam/1368.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1366",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Ocean Blue",
+   "swatch": "#2c8fcf",
+   "photo": "/img/fam/1366.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1362",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Navy Blue",
+   "swatch": "#27396b",
+   "photo": "/img/fam/1362.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1359",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Peach Sunset",
+   "swatch": "#d98e6a",
+   "photo": "/img/fam/1359.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1358",
+   "tab": "bracelets",
+   "family": "Stretch Double",
+   "line": "Stretch Double Bracelet",
+   "name": "Frosted White",
+   "swatch": "#e3e5e6",
+   "photo": "/img/fam/1358.jpg",
+   "photo_qc": true,
+   "ai_image": true
   }
  ]
 }
