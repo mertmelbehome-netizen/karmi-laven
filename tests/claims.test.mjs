@@ -22,7 +22,7 @@ const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style
 
 test('the fixture itself: Crystal labels pass, loose crystal / stone / Lux / diamond / stronger claims fail', () => {
   for (const l of CRYSTAL_LABELS) assert.ok(wordingOk(l), l)
-  assert.ok(wordingOk('Crystal'))
+  assert.ok(wordingOk('Glass Crystal'))
   assert.ok(wordingOk('Ice Blue Glass Crystal Cobra Bracelet', { crystalLine: true }))
   assert.ok(!wordingOk('Ice Blue Glass Crystal Cobra Bracelet'), 'glass crystal outside a glass-crystal line')
   for (const s of ['Crystal Bracelet', 'Crystal Chip Necklaces', 'Natural Stone Bracelets', 'Lux Bracelet', 'Diamond Line',

@@ -124,10 +124,10 @@
     // the group = the motif name ('Daisy Drop Necklaces'), else the general name (Drop = 2 daisy + 2 starfish, Charm = rose
     // starfish + lilac heart -> general names). 27 Nov (K&D): the word 'stone' reads as a material claim (products.material
     // empty), so the chip group is named Chip Necklaces; a supplier record per SKU would let it return (NATURAL_STONE_SKUS).
-    // 2 Dec 2026 (owner): key 'drop' = Crystal Bead Necklaces (glass crystal, see above); the old Chip group is split:
+    // 2 Dec 2026 (owner): key 'drop' = Glass Crystal Bead Necklaces (glass crystal, see above); the old Chip group is split:
     // 'charm' = the Charm Necklace line, 'chip' = the Chip Bead Necklace line (an old '#necklaces-chip' link lands on chip).
     // Order = sfSubOf order: Choker before Charm / Chip (a 'Chip Bead Choker' is a choker).
-    necklaces: [{ k: 'drop', label: 'Crystal Bead Necklaces', short: 'Crystal', re: /^bead necklace$/i },
+    necklaces: [{ k: 'drop', label: 'Glass Crystal Bead Necklaces', short: 'Glass Crystal', re: /^bead necklace$/i },
       { k: 'choker', label: 'Bead Chokers', short: 'Chokers', re: /\bchokers?\b/i },
       { k: 'charm', label: 'Charm Necklaces', short: 'Charm', re: /^charm necklace$/i },
       { k: 'chip', label: 'Chip Necklaces', short: 'Chips', re: /^chip bead necklace$/i }]
@@ -152,7 +152,7 @@
   var SF_BLOCKS = {
     bracelets: [{ k: 'stretch-all', label: 'Stretch', short: 'Stretch', subs: ['stretch', 'double'] },
       { k: 'charm', label: 'Charm', short: 'Charm', subs: ['charm'] },
-      { k: 'colour', label: 'Glass Crystal Bracelets', short: 'Crystal', subs: ['colour'] },
+      { k: 'colour', label: 'Glass Crystal Bracelets', short: 'Glass Crystal', subs: ['colour'] },
       { k: 'bangle', label: 'Bangle', short: 'Bangle', subs: ['bangle'] },
       { k: 'sparkle', label: 'Sparkle', short: 'Sparkle', subs: ['sparkle'] }]
   };
@@ -741,7 +741,7 @@
     if (tab === 'gifts') return renderGifts(has);
     var sk = sub[tab] || 'all', sl = (SF_SUBS[tab] || []).filter(function (x) { return x.k === sk; })[0] || sfBlock(tab, sk);
     var isLine = (SF_SUBS[tab] || []).some(function (x) { return x.k === sk; });   // a line key (also when a one-line block shares it: 'charm')
-    $('#klFamTitle').textContent = sl && (SF_GROUPED[tab] || SF_NAMED[tab] && isLine) ? sl.label : SF_TITLE[tab] + (sl ? ' · ' + sl.label : '');   // a group / line name already says the category ("Crystal Bead Necklaces", "Charm Bracelets")
+    $('#klFamTitle').textContent = sl && (SF_GROUPED[tab] || SF_NAMED[tab] && isLine) ? sl.label : SF_TITLE[tab] + (sl ? ' · ' + sl.label : '');   // a group / line name already says the category ("Glass Crystal Bead Necklaces", "Charm Bracelets")
     $('#klErr').hidden = !stockErr;
     var g = $('#klFamGrid'), list = FAM.filter(function (c) { return c.tab === tab && (sk === 'all' || sfInSub(tab, { line: c.line }, sk)); }).map(function (c) { return { c: c, s: famState(c) }; })
       .filter(function (x) { return x.s !== 'hidden' && (x.s !== 'soldout' || CFG.sold_out !== 'hide') && !(x.c.tab === 'rings' && x.s === 'photo'); });   // rings: no 'Photo coming' tiles (K-069: photo + owner decision first)
