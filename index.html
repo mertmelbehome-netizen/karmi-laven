@@ -8,7 +8,7 @@
 <!-- families view BEFORE first paint (CLS fix, morning_review/18_cls_prepaint): storefront.css is scoped to html.kl-v2 /
      kl-* elements, so it does nothing on the old page; the class is set here (default ON, production runs families ON;
      the last /api/stock answer is remembered) and removed again by the boot switch if the server says OFF or fails. -->
-<link href="/css/storefront.css?v=t06" rel="stylesheet">
+<link href="/css/storefront.css?v=cat2" rel="stylesheet">
 <script>/*KL-SF-PRE-START*/(function(){var on=true;try{on=localStorage.getItem('kl_sf_fam')!=='0';}catch(e){}
 if(on){document.documentElement.classList.add('kl-v2');window.__klSfPre=true;}})();/*KL-SF-PRE-END*/</script>
 <style>
@@ -618,8 +618,8 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
       </div>
     </div>
     <div class="kl-slide kl-hs-s2" role="group" aria-roledescription="slide" aria-label="2 of 3">
-      <img src="/img/fam/81004.jpg" width="806" height="1000" loading="lazy" decoding="async" alt="Gold-tone Swan, Sparkle Line bracelet, worn">
-      <div class="kl-hs-panel"><p class="kl-hs-k">Bracelets</p><p class="kl-hs-t">Sparkle Line</p><p class="kl-hs-offer kl-hs-mini" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed.</span></p><a class="kl-hs-a" href="#bracelets-sparkle">Shop Sparkle Line</a></div>
+      <img src="/img/fam/81004.jpg" width="806" height="1000" loading="lazy" decoding="async" alt="Gold-tone Swan, Sparkle bracelet, worn">
+      <div class="kl-hs-panel"><p class="kl-hs-k">Bracelets</p><p class="kl-hs-t">Sparkle Bracelets</p><p class="kl-hs-offer kl-hs-mini" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed.</span></p><a class="kl-hs-a" href="#bracelets-sparkle">Shop Sparkle Bracelets</a></div>
     </div>
     <div class="kl-slide kl-hs-s3" role="group" aria-roledescription="slide" aria-label="3 of 3">
       <img src="/img/fam/6180.jpg" width="806" height="1000" loading="lazy" decoding="async" alt="Rose, starfish charm, Charm Necklace, worn">
@@ -627,7 +627,7 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
     </div>
   </div>
   <div class="kl-hs-ctl">
-    <div class="kl-dots"><button type="button" class="kl-dot" data-kl-dot="0" aria-label="Slide 1 of 3: Instant 70% off when you buy any 10+ items" aria-current="true"></button><button type="button" class="kl-dot" data-kl-dot="1" aria-label="Slide 2 of 3: Sparkle Line"></button><button type="button" class="kl-dot" data-kl-dot="2" aria-label="Slide 3 of 3: Necklaces"></button></div>
+    <div class="kl-dots"><button type="button" class="kl-dot" data-kl-dot="0" aria-label="Slide 1 of 3: Instant 70% off when you buy any 10+ items" aria-current="true"></button><button type="button" class="kl-dot" data-kl-dot="1" aria-label="Slide 2 of 3: Sparkle Bracelets"></button><button type="button" class="kl-dot" data-kl-dot="2" aria-label="Slide 3 of 3: Necklaces"></button></div>
     <button type="button" class="kl-hs-play" data-kl-hs-play data-state="paused" aria-label="Play slides"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
   </div>
 </section>
@@ -2342,8 +2342,8 @@ klViewStart();
   window.__klSfBooted=true;
   window.klSF={families:fam, progress:prog, sold_out:sf.sold_out==='last'?'last':'hide', refresh_s:Number(sf.refresh_s)||60};
   // css/storefront.css is linked statically in <head> (pre-paint layout); added here only if that link is missing
-  if(fam&&!(document.querySelector&&document.querySelector('link[href^="/css/storefront.css"]'))){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='/css/storefront.css?v=t06'; document.head.appendChild(l); }
-  var s=document.createElement('script'); s.src='/js/storefront.js?v=pr4'; s.async=true; document.body.appendChild(s);
+  if(fam&&!(document.querySelector&&document.querySelector('link[href^="/css/storefront.css"]'))){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='/css/storefront.css?v=cat2'; document.head.appendChild(l); }
+  var s=document.createElement('script'); s.src='/js/storefront.js?v=cat2'; s.async=true; document.body.appendChild(s);
 };
 /* families OFF (or /api/stock failed) after the pre-paint families layout: back to today's old page, once */
 window.klSfUndo=function(){
@@ -2518,6 +2518,6 @@ window.klSfUndo=function(){
   else { firstLoad(); }
 })();
 </script>
-<script src="/js/product-links.js" defer></script>
+<script src="/js/product-links.js?v=1" defer></script>
 </body>
 </html>

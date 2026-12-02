@@ -78,13 +78,16 @@ test('no separate chip: the chip bar has no gradient button; Bracelets is always
 
 test('chip label and card line: exactly the same words; no visible "Gradient"; "Beaded" only as the card meta', () => {
   const lbl = core.SF_SUBS.bracelets.filter((x) => /^colour/.test(x.k)).map((x) => x.label)
-  assert.deepEqual(lbl, [CW, 'Classic', 'Cobra'])
+  assert.deepEqual(lbl, [CW, 'Crystal Colour-Fade Bracelets', 'Crystal Cobra Bracelets'])   // owner names 2 Dec 2026 (K&D allow-list)
   assert.match(HTML, new RegExp('<div class="sub kl-ged">' + CW + '</div>\\r?\\n\\s*<div class="sub"><span class="d" style="background:\\$\\{d\\.swatch\\}"></span>Beaded bracelet</div>'))
   assert.equal(HTML.match(/<div class="sub kl-ged">([^<]*)<\/div>/)[1], lbl[0], 'card line === chip label, byte for byte')
   assert.match(HTML, /\.cbody \.sub\.kl-ged\{display:none\}/)
   assert.match(CSS, /html\.kl-v2 \.cbody \.sub\.kl-ged\{display:block;[^}]*text-transform:none;/, 'shown with the chip\'s capitalisation (the card meta css upper-cases)')
   assert.match(CSS, /html\.kl-v2 #klGSubs\{display:none !important\}/, 'one Bracelets row: the in-panel style row is not shown')
-  for (const s of core.SF_SUBS.bracelets) assert.ok(s.label.length <= 19, s.label)
+  // the line row is desktop-only and wraps (css: #klBLines hidden on phones, the block row's short labels there);
+  // 2 Dec 2026 owner names ('Crystal Colour-Fade Bracelets' = 29) -> the cap follows the longest agreed name
+  for (const s of core.SF_SUBS.bracelets) assert.ok(s.label.length <= 29, s.label)
+  assert.match(CSS, /html\.kl-v2 #klBLines\{display:none !important\}/)
   // every label the families view can show (chips, titles, styles, pre-paint rows) is free of both words
   const labels = [...Object.values(core.SF_SUBS).flat().map((x) => x.label), ...Object.values(core.SF_TITLE), ...Object.values(core.SF_CHIP),
     ...Object.values(lay.SFL_CHIP), ...lay.SFL_GSUBS.map((x) => x[1])]

@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { LADDERS, loadLadders, publicLadders } from '../api/_pricing.js'
 import { GRADIENT } from '../api/_gradient.js'
 import { pageFns } from './fixtures/page-snapshot.mjs'
+import { wordingOk } from './fixtures/claims.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const HTML = read('../index.html')
@@ -97,7 +98,9 @@ test('mobile sticky bar per tab (empty bag)', () => {
 test('new storefront copy keeps K-08 wording rules', () => {
   const code = SF.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '')
   const strings = [...code.matchAll(/'([^'\\]|\\.)*'/g)].map((m) => m[0]).filter((s) => /[a-z]{3}/i.test(s))
-  for (const s of strings) assert.doesNotMatch(s, /hand-strung|diamond|\blux\b|\bstone\b|crystal|best|finest|premium/i, s)   // K-069 ring look labels (lead, K&D to confirm)
+  // K&D 2 Dec 2026 allow-list (tests/fixtures/claims.mjs): no Lux / diamond / stone; 'crystal' only as a Crystal category label
+  for (const s of strings) assert.ok(wordingOk(s.slice(1, -1)), s)
+  for (const s of strings) assert.doesNotMatch(s, /hand-strung|best|finest|premium/i, s)   // K-069 ring look labels (lead, K&D to confirm)
   assert.doesNotMatch(read('../terms.html'), /£8\.00 per bracelet|£2\.40 per item/, 'terms: no single-group price')
 })
 

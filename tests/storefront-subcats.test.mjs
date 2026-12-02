@@ -3,6 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { wordingOk, rowWordingOk } from './fixtures/claims.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const HTML = read('../index.html')
@@ -14,10 +15,12 @@ const lay = new Function(`${LAYOUT}; return { SFL_GSUBS };`)()
 const CARDS = JSON.parse(read('../data/cards.json')).cards
 const DATA = JSON.parse(HTML.match(/const DATA=(\[[\s\S]*?\]), PRICE=/)[1])
 const LADDER = JSON.parse(HTML.match(/const LADDER_TYPES=(\[[^\]]*\])/)[1].replace(/'/g, '"'))
-const BAD = /\blux\b|crystal|diamond|\bstone\b/i
+const BAD = /\blux\b|crystal|diamond|\bstone\b/i   // the Gradient Edit's own style chips (Classic / Cobra): no claim word at all
 // K-069 ring style labels given by the lead (look words, no material claim); the only 'stone' exception (K&D to confirm)
 const RING_LOOK = new Set(['Stone Chip', 'Raw Stone Look'])
-const bad = (t, label) => !(t === 'rings' && RING_LOOK.has(label)) && BAD.test(label)   // necklace groups: no 'stone' exception (K&D 27 Nov)
+// labels: the K&D 2 Dec allow-list (tests/fixtures/claims.mjs): 'Crystal' only as a Crystal category label, never Lux /
+// diamond / stone (necklace groups: no 'stone' exception, K&D 27 Nov + 2 Dec)
+const bad = (t, label) => !(t === 'rings' && RING_LOOK.has(label)) && !wordingOk(label)
 
 test('sub-category from the product line: every bracelet card maps; 0624 (family Stretch Double) is a Stretch Bracelet', () => {
   const want = { 'Stretch Bracelet': 'stretch', 'Cube Bead Stretch Bracelet': 'stretch', 'Stretch Charm Bracelet': 'charm', Bangle: 'bangle', 'Stretch Double Bracelet': 'double', 'Sparkle Line': 'sparkle' }
@@ -76,7 +79,8 @@ test('sub-chips: only sub-categories with >= 1 sellable piece; fewer than 2 = no
   assert.deepEqual(core.sfVisibleSubs('bracelets', [{ line: 'Bangle', ok: true }, { line: 'Stretch Bracelet', ok: false }]), [], 'one sub on sale = no row')
   assert.deepEqual(core.sfVisibleSubs('necklaces', [{ line: 'Bead Necklace', ok: true }]), [])
   // order as the owner listed it; the collection last as 'Colour, worn softly' + its two styles (Komuta 26 Nov 2026, D-002)
-  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.label), ['Stretch', 'Stretch Charm', 'Bangle', 'Stretch Double', 'Sparkle Line', 'Colour, worn softly', 'Classic', 'Cobra'])
+  // owner names 2 Dec 2026 (labels only; keys = URLs unchanged); Double Stretch stays neutral (no stone proof, K&D)
+  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.label), ['Stretch Bracelets', 'Charm Bracelets', 'Bangles', 'Double Stretch Bracelets', 'Sparkle Bracelets', 'Colour, worn softly', 'Crystal Colour-Fade Bracelets', 'Crystal Cobra Bracelets'])
   // the Gradient chips are never reached by a product line (no family bracelet can land there), only by the Gradient items' own subs
   for (const l of ['Stretch Bracelet', 'Lux Bracelet', 'Lux Cobra Bracelet', 'Charm Bracelet', 'Gradient', 'Beaded', 'Colour', '']) assert.ok(!/^colour/.test(core.sfSubOf('bracelets', l) || ''), l)
   const gs = ['colour', 'colour-cobra']
@@ -84,9 +88,9 @@ test('sub-chips: only sub-categories with >= 1 sellable piece; fewer than 2 = no
   assert.deepEqual(g.map((x) => x.k + ':' + x.n), ['all:5', 'stretch:2', 'bangle:1', 'colour:2', 'colour-cobra:2'])
 })
 
-test('visible labels never say Lux / crystal / diamond / stone; the pre-paint Gradient row = SF_SUBS', () => {
+test('visible labels never say Lux / diamond / stone, crystal only as a Crystal category label; the pre-paint Gradient row = SF_SUBS', () => {
   for (const t of Object.keys(core.SF_SUBS)) for (const s of core.SF_SUBS[t]) assert.ok(!bad(t, s.label), s.label)
-  for (const t of Object.keys(core.SF_SUBS)) assert.doesNotMatch(core.sfSubButtons(t, 'x').replace(/<[^>]*>/g, ' ').replace(/Raw Stone Look|Stone Chip/g, t === 'rings' ? '' : '$&'), BAD)
+  for (const t of Object.keys(core.SF_SUBS)) assert.ok(rowWordingOk(core.sfSubButtons(t, 'x').replace(/Raw Stone Look|Stone Chip/g, t === 'rings' ? '' : '$&')), t)
   for (const s of core.SF_SUBS.rings) assert.doesNotMatch(s.label, /stainless|zircon|crystal|gemstone|natural|genuine|real/i, s.label)
   assert.deepEqual(lay.SFL_GSUBS.map((x) => x[1]), ['All'].concat(core.SF_SUBS.gradient.map((x) => x.label)))
   assert.deepEqual(lay.SFL_GSUBS.map((x) => x[0]), ['all'].concat(core.SF_SUBS.gradient.map((x) => x.k)))
