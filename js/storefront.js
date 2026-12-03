@@ -19,6 +19,8 @@
   // it. Its URL: #bracelets-colour(-classic|-cobra); old #gradient(-<sub>), #bracelets-beaded and #bracelets-gradient(-<sub>)
   // still open it (sfParseHash). Komuta 26 Nov (D-002 stands, no visible 'Gradient'; 'Beaded' only as the card meta): the
   // Bracelets row names it 'Colour, worn softly' / 'Classic' / 'Cobra'; the old in-panel style row is hidden there.
+  // owner 3 Dec 2026 (K&D N4): the Stretch Double line is shown as Natural Stone; the data key (cards.json line) stays
+  function sfLineLabel(l) { return l === 'Stretch Double Bracelet' ? 'Natural Stone Bracelet' : l; }
   var SF_TITLE = { gradient: 'Colour, worn softly', bracelets: 'Bracelets', necklaces: 'Necklaces', hair: 'Hair', gifts: 'Gifts', rings: 'Rings' };
   var SF_CHIP = { gradient: 'Colour, worn softly', bracelets: 'Bracelets', necklaces: 'Necklaces', hair: 'Hair', gifts: 'Gifts', rings: 'Rings' };   // short chip labels: the first 4 fit one 390 px row (nav fix F4); the row scrolls sideways when Rings shows; panel titles keep SF_TITLE
   var SF_ORDER = { sellable: 0, single: 0, cap: 1, photo: 2, soldout: 3 };
@@ -357,7 +359,7 @@
       body = '<p class="kl-stt">Photo coming</p><p class="kl-why">Colour tile is a guide only. Coming soon.</p>';
     } else {
       media = gal.length ? sfGallery(c, gal) : c.photo
-        ? '<div class="imgwrap"><img src="' + sfEsc(c.photo) + '" width="400" height="500" loading="lazy" alt="' + sfEsc(c.name + ', ' + c.line) + '">'
+        ? '<div class="imgwrap"><img src="' + sfEsc(c.photo) + '" width="400" height="500" loading="lazy" alt="' + sfEsc(c.name + ', ' + sfLineLabel(c.line)) + '">'
           + '</div>'   // 27 Nov (Mert): no per-image AI label; the footer carries one note
         : '<div class="kl-tone" style="background-color:' + sfEsc(c.swatch) + '" role="img" aria-label="' + sfEsc(c.name) + ' colour tile, not a photo"></div>';
       if (!c.photo) body = '<p class="kl-stt">Photo coming</p><p class="kl-why">Colour tile is a guide only.</p>';
@@ -371,7 +373,7 @@
       }
     }
     return '<article class="card in kl-card' + (st === 'soldout' ? ' kl-soldout' : '') + '" data-kl-card data-kl-state="' + st + '"' + (st === 'photo' ? ' data-kl-photo="pending"' : '') + ' data-bc="' + sfEsc(c.barcode) + '">'
-      + media + '<div class="cbody">' + '' + '<h3 class="nm">' + sfEsc(c.name) + '</h3><div class="sub"><span class="d" style="background:' + sfEsc(c.swatch) + '" aria-hidden="true"></span>' + sfEsc(c.line) + '</div>'
+      + media + '<div class="cbody">' + '' + '<h3 class="nm">' + sfEsc(c.name) + '</h3><div class="sub"><span class="d" style="background:' + sfEsc(c.swatch) + '" aria-hidden="true"></span>' + sfEsc(sfLineLabel(c.line)) + '</div>'
       + (p ? '<div class="pr">' + o.line.html + '</div><div class="fee" data-kl="' + (o.shipKey || 'cardship') + '">' + sfEsc(o.ship || '') + '</div>' + (o.note ? '<p class="kl-note">' + sfEsc(o.note) + '</p>' : '') : '') + body + '</div></article>';
   }
   /** Mobile sticky bar with an empty bag, per tab. Gradient Edit: null = keep the page's own bar ("Each £8.00" +
@@ -474,7 +476,7 @@
   function giftRows() { return sfGiftRows(GIFTDOC, giftOk); }
   function poolLabel(key, bc) {
     if (key === 'gradient' || isGrad(bc)) return SF_TITLE.gradient;
-    var c = FAMBY[bc]; return c ? (key ? 'Any ' + sfMoney(Number(key)) + ' piece' : c.line) : 'Your bag';
+    var c = FAMBY[bc]; return c ? (key ? 'Any ' + sfMoney(Number(key)) + ' piece' : sfLineLabel(c.line)) : 'Your bag';
   }
 
   /* ---------------- families: tabs + panel ---------------- */
@@ -943,7 +945,7 @@
     return cards.map(function (c, i) {
       var src = sfLeadSrc(c);
       return '<article class="card in kl-card" data-kl-card data-kl-state="loading" data-kl-preview data-bc="' + sfEsc(c.barcode) + '"><div class="imgwrap"><img src="' + sfEsc(src) + '" width="400" height="500" '
-        + (i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"') + ' decoding="async" alt="' + sfEsc(c.name + ', ' + c.line) + '">' + '</div>'
+        + (i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"') + ' decoding="async" alt="' + sfEsc(c.name + ', ' + sfLineLabel(c.line)) + '">' + '</div>'
         + '<div class="cbody"><h3 class="nm">' + sfEsc(c.name) + '</h3><div class="pr" style="min-height:3.2em" aria-hidden="true"></div>'
         + '<button type="button" class="add" data-kl-add data-bc="' + sfEsc(c.barcode) + '" disabled aria-disabled="true">Loading prices…</button></div></article>';
     }).join('');
