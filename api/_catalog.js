@@ -54,8 +54,8 @@ export const NO_GLASS_FAMILY = Object.freeze(['1402', '1328']);
 export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' });
 // The one material line of the product page (K&D 2 Dec 2026, Crystal condition 2): ONLY the Gradient Edit and the lines
 // below; every other product has no material line (products.material is empty, no supplier spec).
-// K&D #170 F1: 1251 holds only plain opaque round beads, so its title carries no 'Glass Crystal' (type without the material word)
-export const NO_GLASS_TYPE = Object.freeze({ '1251': 'Cobra Bracelet' });
+// K&D #170 F1 / #169 F1: 1251 (plain opaque round beads) and 1796 (frosted cylinders) hold no faceted glass, so its title carries no 'Glass Crystal' (type without the material word)
+export const NO_GLASS_TYPE = Object.freeze({ '1251': 'Cobra Bracelet', '1796': 'Cobra Bracelet' });
 export const GLASS_CRYSTAL = 'Glass crystal beads';
 export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace', 'Crystal Necklace']);
 // "Natural Stone" (K&D 2 Dec 2026): allowed in a customer text ONLY for a barcode listed here, each with a written supplier

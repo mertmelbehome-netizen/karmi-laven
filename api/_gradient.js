@@ -55,6 +55,11 @@ export const GRADIENT = Object.freeze({
   "1264": "Coral Rose", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS tur 3)
   "1412": "Aqua Daisy", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS tur 3)
   "7025": "Rose Nude", // Lux Bracelet (render 3 Dec 2026, K&D layout PASS)
+  "7015": "Pale Mint", // Lux Bracelet (render 3 Dec 2026, self-checked, K&D pending)
+  "7018": "Bright Aqua", // Lux Bracelet (render 3 Dec 2026, self-checked, K&D pending)
+  "7013": "Snow White", // Lux Bracelet (render 3 Dec 2026, self-checked, K&D pending)
+  "6185": "Iridescent Clear", // Lux Cobra Bracelet (render 3 Dec 2026, self-checked, K&D pending)
+  "1796": "White Daisy", // Lux Cobra Bracelet (render 3 Dec 2026, self-checked, K&D pending)
 });
 
 export const isGradient = (bc) => Object.prototype.hasOwnProperty.call(GRADIENT, String(bc));

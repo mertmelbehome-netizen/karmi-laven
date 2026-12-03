@@ -60,7 +60,7 @@ test('(a) titles: every Gradient / Bead Necklace page says "Glass Crystal"; no t
 })
 
 // K&D #169 F2 (3 Dec 2026): 1413 / 1415 have no 'Glass crystal beads' material line (photo shows faceted + round beads, no supplier record); the title may stay.
-const NO_MAT = new Set(['1413', '1415', '1251', '1258', '1264', '1412', '7025', '1402', '1328'])   // K&D #172 F3: 1402 rough grey, 1328 plain opaque round: no material word
+const NO_MAT = new Set(['1413', '1415', '1251', '1258', '1264', '1412', '7025', '7015', '7013', '6185', '1796', '1402', '1328'])   // K&D #172 F3: 1402 rough grey, 1328 plain opaque round: no material word
 test('(b) material line "Glass crystal beads" only on glass-crystal pages; nothing stronger anywhere on any page', () => {
   assert.equal(GLASS_CRYSTAL, 'Glass crystal beads')
   for (const x of CAT) {
