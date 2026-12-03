@@ -117,3 +117,13 @@ test('(d) storefront labels: Crystal names only on the glass-crystal categories;
   }
   for (const s of core.SF_SUBS.necklaces.concat(core.SF_SUBS.bracelets.filter((x) => !STONE_KEYS.bracelets.includes(x.k)))) assert.doesNotMatch(s.label, /\bstone\b|natural/i, s.label)
 })
+
+// K&D #172 R2: the 1402 / 1328 pages carry no glass / crystal word anywhere (title, crumbs, type line, material, JSON-LD)
+test('1402 / 1328 pages have no "glass" or "crystal" anywhere', () => {
+  for (const bc of NO_GLASS_FAMILY) {
+    const x = CAT.find((y) => y.barcode === bc)
+    assert.ok(x, bc)
+    const h = renderProductPage(x, offerFor(x, null))
+    assert.doesNotMatch(h, /glass|crystal/i, bc)
+  }
+})

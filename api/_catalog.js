@@ -95,7 +95,7 @@ export function buildCatalog(gradientRows, cards) {
     if (!c.photo && !c.tile_sellable) continue;   // "Photo coming" and not sellable: no page (same as the card)
     const bc = String(c.barcode), name = familyPageName(c);
     seen.add(bc);
-    out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: LINE_PAGE_NAME[c.line] || c.line,
+    out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: NO_GLASS_FAMILY.indexOf(bc) >= 0 ? c.line : (LINE_PAGE_NAME[c.line] || c.line),   // K&D #172 R2: crumbs / p.line of 1402 / 1328 say plain "Bead Necklace"
       material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
       image: c.photo || null, ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
