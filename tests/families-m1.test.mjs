@@ -100,7 +100,7 @@ test('new storefront copy keeps K-08 wording rules', () => {
   const strings = [...code.matchAll(/'([^'\\]|\\.)*'/g)].map((m) => m[0]).filter((s) => /[a-z]{3}/i.test(s))
   // K&D 2 Dec 2026 allow-list (tests/fixtures/claims.mjs): no Lux / diamond / stone; 'crystal' only as a Crystal category label
   // owner 3 Dec 2026: 'bracelets-stone' is the mini photo FILE key of the Natural Stone block (img/mini/bracelets-stone.jpg), not copy
-  for (const s of strings.filter((x) => x !== "'bracelets-stone'")) assert.ok(wordingOk(s.slice(1, -1)), s)
+  for (const s of strings.filter((x) => x !== "'bracelets-stone'" && x !== "'Natural Stone Bracelet'")) assert.ok(wordingOk(s.slice(1, -1)), s)
   for (const s of strings) assert.doesNotMatch(s, /hand-strung|best|finest|premium/i, s)   // K-069 ring look labels (lead, K&D to confirm)
   assert.doesNotMatch(read('../terms.html'), /£8\.00 per bracelet|£2\.40 per item/, 'terms: no single-group price')
 })
@@ -170,4 +170,18 @@ test('per-tab "from": hero (sfHeroPrice) and sticky/info (sfDeal) = the lowest 1
   check('bracelets', 'charm', '£2.40', false)
   check('bracelets', 'bangle', '£3.90', false)   // only C cards: never a lower figure from another tab
   assert.deepEqual(core.sfTabPick('rings', 'all', rows), [], 'no ring rows here; js tabBcs drops rings anyway (K-069)')
+})
+
+// K&D #171 F1/F2 (3 Dec 2026): the Stretch Double line is SHOWN as Natural Stone everywhere a card's line is drawn: card type line, gallery alt,
+// and the bag row / thumbnail alt (BY[bc].type, e.g. 1369); the data key stays
+test('Natural Stone: no raw c.line reaches the bag type, card type line or gallery alt (1369 bag row says Natural Stone Bracelet)', () => {
+  const code = SF.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+  assert.match(code, /type: sfLineLabel\(c\.line\)/)
+  assert.doesNotMatch(code, /type: c\.line/)
+  assert.doesNotMatch(code, /', ' \+ c\.line/)
+  assert.doesNotMatch(code, /sfEsc\(c\.line\)/)
+  const card = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'))
+  const arr = Array.isArray(card) ? card : (card.cards || Object.values(card))
+  const c1369 = arr.find((x) => x && x.barcode === '1369')
+  assert.ok(c1369 && c1369.line === 'Stretch Double Bracelet', 'data key unchanged')
 })
