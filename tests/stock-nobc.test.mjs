@@ -52,7 +52,7 @@ test('no ?bc=: only the storefront list (Gradient Edit barcodes), never the WAT-
   assert.equal(status, 200)
   assert.equal(body.ok, true)
   assert.deepEqual(Object.keys(body.stock).sort(), Object.keys(GRADIENT).sort())
-  assert.equal(Object.keys(body.stock).length, 51)
+  assert.equal(Object.keys(body.stock).length, 52)
   // Gradient online caps (3 Dec 2026): capped pieces = min(live, cap − sold); every other piece is unchanged
   for (const [bc, v] of Object.entries(body.stock)) assert.equal(v, gradientCap(bc) === null ? 10 - B : Math.min(10 - B, gradientCap(bc)), bc)
   assert.deepEqual([...body.gradient_capped].sort(), Object.keys(GRADIENT_CAPS).sort())

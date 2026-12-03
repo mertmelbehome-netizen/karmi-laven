@@ -69,12 +69,12 @@ function checkout(db) {
   }
 }
 
-test('caps config: 6187=5, 7015=22, 7018=21, 1796=16; all Gradient; 1799 (not on the site) has none; the rest uncapped', () => {
-  assert.deepEqual({ ...GRADIENT_CAPS }, { 6187: 5, 7015: 22, 7018: 21, 1796: 16 })
+test('caps config: 6187=5, 7015=22, 7018=21, 1796=16, 7019=21; all Gradient; 1799 (not on the site) has none; the rest uncapped', () => {
+  assert.deepEqual({ ...GRADIENT_CAPS }, { 6187: 5, 7015: 22, 7018: 21, 1796: 16, 7019: 21 })
   for (const bc of Object.keys(GRADIENT_CAPS)) assert.ok(isGradient(bc), `${bc} is a Gradient barcode`)
   assert.equal(gradientCap('1799'), null)
   const uncapped = Object.keys(GRADIENT).filter((bc) => !(bc in GRADIENT_CAPS))
-  assert.equal(uncapped.length, Object.keys(GRADIENT).length - 4)
+  assert.equal(uncapped.length, Object.keys(GRADIENT).length - 5)
   for (const bc of uncapped) assert.equal(gradientCap(bc), null, bc)
   assert.equal(gradientCap('6101'), null, 'a non-Gradient barcode is never capped here (DB caps)')
   assert.equal(GRADIENT_CAPS_FROM, '2026-12-03T00:00:00Z')
@@ -157,7 +157,7 @@ test('same number: /api/stock and the checkout stock read give the same value fo
   const chk = await fetchAvailable(bcs, { base: 'https://db.test', key: 'k', fetchImpl: fakeDb({ sold }) })
   assert.equal(chk.ok, true)
   assert.deepEqual(chk.stock, page.stock)
-  assert.deepEqual(chk.stock, { 6187: 4, 7015: 22, 7018: 17, 1796: 16, 1267: LIVE })
+  assert.deepEqual(chk.stock, { 6187: 4, 7015: 22, 7018: 17, 1796: 16, 7019: 21, 1267: LIVE })
 })
 
 test('page: a capped Gradient qty never becomes "Only N left" (GCAP from gradient_capped)', () => {

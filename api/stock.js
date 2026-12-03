@@ -27,7 +27,7 @@
 // cannot be read they are absent from `sellable` and the page treats them as not sellable.
 //
 // Gradient pieces have no `sellable` entry: stock[bc] IS what the bag may hold. Since 3 Dec 2026 some of them have an
-// online unit cap (api/_gradient.js GRADIENT_CAPS: 6187, 7015, 7018, 1796): for those stock[bc] = min(live WAT available,
+// online unit cap (api/_gradient.js GRADIENT_CAPS: 6187, 7015, 7018, 1796, 7019): for those stock[bc] = min(live WAT available,
 // cap − sold online since GRADIENT_CAPS_FROM), via withGradientCaps() in ./_stock-lib.js, the same call /api/checkout
 // makes. Gradient pieces without an entry stay uncapped (live WAT available only). Those capped barcodes are listed in
 // gradient_capped so the page never shows 'Only N left' from a capped number.
