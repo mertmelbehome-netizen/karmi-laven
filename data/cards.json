@@ -1702,6 +1702,17 @@
    "ai_image": true
   },
   {
+   "barcode": "6081",
+   "tab": "necklaces",
+   "family": "Crystal Necklace",
+   "line": "Crystal Necklace",
+   "name": "Mint Reef",
+   "swatch": "#b4dcc4",
+   "photo": "/img/fam/6081.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
    "barcode": "1361",
    "tab": "bracelets",
    "family": "Stretch Double",
