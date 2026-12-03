@@ -59,6 +59,7 @@ export const GRADIENT = Object.freeze({
   "7018": "Bright Aqua", // Lux Bracelet (round-6 render 3 Dec 2026, own count 19 + AB glint, self-checked, K&D PASS #174)
   "1796": "White Daisy", // Lux Cobra Bracelet (render 3 Dec 2026, K&D #174 PASS)
   "6187": "Peach Pink", // Lux Bracelet (round-7 render 3 Dec 2026, 3 cream starfish, own counts 9/6/6/9, self-checked; K&D PASS #174)
+  "7019": "Peach Champagne", // Lux Bracelet (round-9 render 3 Dec 2026, own counts 14/14, groups 1-2-3, self-checked; K&D pending)
 });
 
 export const isGradient = (bc) => Object.prototype.hasOwnProperty.call(GRADIENT, String(bc));
@@ -75,6 +76,7 @@ export const GRADIENT_CAPS = Object.freeze({
   "7015": 22, // Pale Mint
   "7018": 21, // Bright Aqua
   "1796": 16, // White Daisy
+  "7019": 21, // Peach Champagne (merch cap 21, 2026-12-03_karmi_lux_cobra_caps_5.md fallback pick, T2 = Mert)
 });
 /** Start of the online-sold counter for GRADIENT_CAPS: 3 Dec 2026 00:00 London (GMT in December), the day of the caps. */
 export const GRADIENT_CAPS_FROM = '2026-12-03T00:00:00Z';
