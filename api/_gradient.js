@@ -46,6 +46,11 @@ export const GRADIENT = Object.freeze({
   "1307": "Clear", // Lux Bracelet
   "1308": "Azure Blue", // Lux Bracelet
   "1310": "Light Champagne Shell", // Lux Bracelet (2 spotted cone shells + cream starfish)
+  "1270": "Deep Teal", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS)
+  "1413": "Blush Pink", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS)
+  "1415": "Milky White", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS)
+  "1417": "Champagne", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS)
+  "1796": "Frosted White", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS)
 });
 
 export const isGradient = (bc) => Object.prototype.hasOwnProperty.call(GRADIENT, String(bc));
