@@ -82,7 +82,7 @@ export function buildCatalog(gradientRows, cards) {
     const bc = String(d.barcode), type = gradientPageType(d.type), name = `${d.color_en} ${type}`;
     const tile = !d.img || String(d.img).indexOf('/img/tone/') === 0;
     seen.add(bc);
-    out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, type, material: GLASS_CRYSTAL, colour: d.color_en, swatch: d.swatch || null,
+    out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, type, material: d.nomat ? null : GLASS_CRYSTAL, mdesc: d.mdesc || null, colour: d.color_en, swatch: d.swatch || null,
       image: tile ? null : d.img, ai_image: !tile && String(d.img).indexOf('/img/gradient/') === 0, path: productPath(name, bc) });
   }
   for (const c of cards || []) {

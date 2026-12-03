@@ -75,7 +75,8 @@ export function offerFor(item, live) {
 export function describe(item) {
   const ship = 'Ships within 1–2 business days; delivery usually 2–5 business days after dispatch. 14-day returns.';
   if (item.kind === 'gradient') {
-    return `${item.name} is a single thread of 4mm faceted beads on a gold-tone chain with a delicate charm. `
+    const body = item.mdesc ? `${item.name}: ${item.mdesc} ` : `${item.name} is a single thread of 4mm faceted beads on a gold-tone chain with a delicate charm. `
+    return body
       + `Wear it alone, or stack a few shades. Mix it with any other pieces from the shop: the 10+ price applies to every item once your bag holds 10 or more. ${ship}`;
   }
   return `${item.name} from Karmi Laven, in ${item.colour}. Wear it on its own or mix it with other colours and pieces from the shop; `

@@ -58,15 +58,17 @@ test('(a) titles: every Gradient / Bead Necklace page says "Glass Crystal"; no t
   }
 })
 
+// K&D #169 F2 (3 Dec 2026): 1413 / 1415 have no 'Glass crystal beads' material line (photo shows faceted + round beads, no supplier record); the title may stay.
+const NO_MAT = new Set(['1413', '1415'])
 test('(b) material line "Glass crystal beads" only on glass-crystal pages; nothing stronger anywhere on any page', () => {
   assert.equal(GLASS_CRYSTAL, 'Glass crystal beads')
   for (const x of CAT) {
-    assert.equal(x.material || null, isCrystalLine(x.line) ? GLASS_CRYSTAL : null, x.barcode)
+    assert.equal(x.material || null, (isCrystalLine(x.line) && !NO_MAT.has(x.barcode)) ? GLASS_CRYSTAL : null, x.barcode)
     const h = renderProductPage(x, offerFor(x, null))
-    assert.equal(h.includes('<p class="mat">Glass crystal beads</p>'), isCrystalLine(x.line), x.barcode)
+    assert.equal(h.includes('<p class="mat">Glass crystal beads</p>'), (isCrystalLine(x.line) && !NO_MAT.has(x.barcode)), x.barcode)
     assert.doesNotMatch(text(h), MATERIAL_BAD, x.barcode)
     assert.doesNotMatch(text(h), /\bstone\b|\blux\b|diamond/i, x.barcode)
-    assert.equal(productJsonLd(x, null).material, isCrystalLine(x.line) ? GLASS_CRYSTAL : undefined, x.barcode)
+    assert.equal(productJsonLd(x, null).material, (isCrystalLine(x.line) && !NO_MAT.has(x.barcode)) ? GLASS_CRYSTAL : undefined, x.barcode)
   }
 })
 
