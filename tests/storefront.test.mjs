@@ -236,7 +236,7 @@ test('performance: index.html has no embedded base64 images (was 4.28 MB) and st
   const imgs = [...HTML.matchAll(/"img": "(\/img\/gradient\/[0-9A-Za-z]+\.jpg)"/g)].map((m) => m[1])
   // 7 renders withdrawn 23 Nov (2 referees: invented extender ball/disc, wrong bead colour/shape/shells) -> colour tiles
   const tones = [...HTML.matchAll(/"img": "(\/img\/tone\/[0-9]+\.svg)"/g)].map((m) => m[1])
-  assert.equal(imgs.length + tones.length, 47)
+  assert.equal(imgs.length + tones.length, 51)
   for (const p of tones) assert.ok(existsSync(new URL('..' + p, import.meta.url)), p)
   for (const p of imgs) {
     assert.ok(existsSync(new URL('..' + p, import.meta.url)), p)
