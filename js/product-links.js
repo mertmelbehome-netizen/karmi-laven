@@ -9,7 +9,7 @@
   var NAME_FIX = { '6180': 'Rose Starfish Charm Necklace' };
   var GRADIENT_PAGE_TYPE = { 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' };
   function klPageName(c) { return NAME_FIX[String(c.barcode)] || (c.name + ' ' + (LINE_PAGE_NAME[c.line] || c.line)); }
-  function klGradName(d) { return d.color_en + ' ' + (GRADIENT_PAGE_TYPE[d.type] || String(d.type || '').replace(/\blux\s+/gi, '')); }
+  function klGradName(d) { return d.color_en + ' ' + (d.barcode === '1251' ? 'Cobra Bracelet' : GRADIENT_PAGE_TYPE[d.type] || String(d.type || '').replace(/\blux\s+/gi, '')); }
   function klSlug(s) {
     s = String(s == null ? '' : s);
     if (s.normalize) s = s.normalize('NFKD');
