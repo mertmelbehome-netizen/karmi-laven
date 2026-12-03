@@ -217,7 +217,7 @@
    "tab": "necklaces",
    "family": "Necklace Lux Stone",
    "line": "Charm Necklace",
-   "name": "Rose, starfish charm",
+   "name": "Rose Starfish",
    "swatch": "#e9b9c6",
    "photo": "/img/fam/6180.jpg",
    "photo_qc": true,
@@ -227,13 +227,13 @@
     {
      "src": "/img/fam/6180.jpg",
      "type": "main",
-     "alt": "Rose, starfish charm, Charm Necklace",
+     "alt": "Rose Starfish, Charm Necklace",
      "qc": true
     },
     {
      "src": "/img/fam/6180_2.jpg",
      "type": "gallery",
-     "alt": "Rose, starfish charm, close-up detail",
+     "alt": "Rose Starfish, close-up detail",
      "qc": true,
      "ai": true
     }
