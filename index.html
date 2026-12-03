@@ -2372,6 +2372,7 @@ window.klSfUndo=function(){
   var SOLD=new Set();        // barcodes with available<=0
   var loaded=false;
   var LOWMAX=6;              // "Only N left" threshold — from real stock ONLY, never from an online cap
+  var GCAP={};               // Gradient barcodes with an online cap (/api/stock gradient_capped): their qty is a cap, so no 'Only N left'
   var SELLABLE={};           // non-Gradient barcode -> qty the bag may hold (caps AND stock); missing = 0 (fail closed)
   var GROUP={};              // M1 only: non-Gradient barcode -> online group (A/B/C) from /api/stock online_group
   window.klGroup=function(bc){ return GROUP[String(bc)]||null; };
@@ -2414,7 +2415,7 @@ window.klSfUndo=function(){
         if(!lad && addBtn){ var pt=window.priceTxt?window.priceTxt(bc):''; addBtn.removeAttribute('disabled'); addBtn.style.display=''; addBtn.textContent='Add to bag — '+pt; var pr=card.querySelector('.pr'); if(pr){ if(typeof window.m1On==='function'&&window.m1On()) pr.innerHTML=window.m1PriceHtml(bc); else pr.textContent=pt; } }
         var q=LIVEQTY[bc];
         // live qty only: 1..LOWMAX -> 'Only N left'; anything else clears it (no stale static text survives)
-        if(stk){ stk.textContent = (typeof q==='number' && q>0 && q<=LOWMAX) ? ('Only '+q+' left') : ''; }
+        if(stk){ stk.textContent = (typeof q==='number' && q>0 && q<=LOWMAX && !GCAP[bc]) ? ('Only '+q+' left') : ''; }
       }
     });
     // basket-1: sold-out cards are display:none (no placeholder, no grid gap); with every card sold out the heading goes too
@@ -2478,6 +2479,7 @@ window.klSfUndo=function(){
         if(!(q>0)) SOLD.add(String(bc)); else SOLD.delete(String(bc));
       });
       Object.keys(data.sellable||{}).forEach(function(bc){ SELLABLE[bc]=Number(data.sellable[bc])||0; });
+      (Array.isArray(data.gradient_capped)?data.gradient_capped:[]).forEach(function(bc){ GCAP[String(bc)]=1; });
       Object.keys(data.price_pence||{}).forEach(function(bc){ PRICEP[bc]=Number(data.price_pence[bc])||0; });
       Object.keys(data.online_group||{}).forEach(function(bc){ GROUP[bc]=String(data.online_group[bc]); });   // M1 only (absent with the live table)
       window.klWindow=data.window||null;

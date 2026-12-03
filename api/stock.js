@@ -25,11 +25,17 @@
 //   stock[bc]        = real WAT stock (product-level), used ONLY for "Only N left" — never the cap
 // and window = { open, message } for the Christmas cut-off / limit. These barcodes FAIL CLOSED: if the caps data
 // cannot be read they are absent from `sellable` and the page treats them as not sellable.
+//
+// Gradient pieces have no `sellable` entry: stock[bc] IS what the bag may hold. Since 3 Dec 2026 some of them have an
+// online unit cap (api/_gradient.js GRADIENT_CAPS: 6187, 7015, 7018, 1796): for those stock[bc] = min(live WAT available,
+// cap − sold online since GRADIENT_CAPS_FROM), via withGradientCaps() in ./_stock-lib.js, the same call /api/checkout
+// makes. Gradient pieces without an entry stay uncapped (live WAT available only). Those capped barcodes are listed in
+// gradient_capped so the page never shows 'Only N left' from a capped number.
 
 // STORE, the safety buffer (ONLINE_STOCKROOM_BUFFER) and the maths live in ./_stock-lib.js, shared with /api/checkout
 // (server-side stock check, 21 Nov 2026), so the storefront and checkout never disagree.
-import { STORE, computeAvailable, shownMap } from './_stock-lib.js';
-import { isGradient, GRADIENT } from './_gradient.js';
+import { STORE, computeAvailable, shownMap, withGradientCaps } from './_stock-lib.js';
+import { isGradient, GRADIENT, gradientCap } from './_gradient.js';
 import Stripe from 'stripe';
 import { status as capsStatus, resolveStaleHolds } from './_caps-lib.js';
 import { publicLadders, previewLadders } from './_pricing.js';
@@ -109,7 +115,7 @@ export default async function handler(req, res) {
     for (const r of pb) { bcToPid[r.barcode] = r.product_id; pids.add(r.product_id); }
 
     if (pids.size) {
-      // Available qty = stockroom only (online orders ship from the WAT stockroom); display_count is read ONLY for the
+      // Available qty = display + stockroom (since 27 Nov 2026, see the header); display_count is also used for the
       // display rule (owner 27 Nov 2026: a product is shown / sold online only with display > 0 AND stockroom > 0).
       const pidList = [...pids].join(',');
       const slRes = await q(
@@ -122,7 +128,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // 3) holds (paid, not yet fulfilled online orders) + 4) available = stockroom − buffer − holds, floored at 0
+    // 3) holds (paid, not yet fulfilled online orders) + 4) available = display + stockroom − buffer − holds, floored at 0
     let orders = [];
     const ooRes = await q(`online_orders?status=eq.paid&store_id=eq.${STORE}&select=items&limit=5000`);
     if (ooRes.ok) orders = await ooRes.json(); // holds failure is non-fatal — better to slightly over-show than hide everything
@@ -131,6 +137,12 @@ export default async function handler(req, res) {
     // hides the card, exactly like a sold-out one); sellable is zeroed below for non-Gradient barcodes.
     const shown = shownMap(want, bcToPid, dispMap, slMap);
     for (const bc of want) if (!shown[bc]) stock[bc] = 0;
+    // 4b) Gradient online caps (3 Dec 2026): capped Gradient pieces are lowered to cap − sold online; others unchanged.
+    //     Non-Gradient barcodes are never in GRADIENT_CAPS (their caps come from the DB in step 5).
+    await withGradientCaps(want, stock, { base, key });
+    // gradient_capped (additive, only when a capped piece was asked for): the page must not turn a capped number into
+    // 'Only N left' (scarcity comes from real stock only, index.html LOWMAX).
+    const gradientCapped = want.filter((bc) => gradientCap(bc) !== null);
 
     // 5) non-Gradient barcodes: caps + WAT price + Christmas window (only for barcodes the caller asked for)
     const sellable = {}, price_pence = {}, online_group = {};
@@ -179,6 +191,7 @@ export default async function handler(req, res) {
     for (const bc of Object.keys(sellable)) if (shown[bc] === false) sellable[bc] = 0;
     const body = { ok: true, store: STORE, stock, sellable, price_pence, shown, window, ts: new Date().toISOString(), ladders: ladderView, storefront: sf() };
     if (groupMode) body.online_group = online_group; // additive, M1 only: the live default response is unchanged
+    if (gradientCapped.length) body.gradient_capped = gradientCapped;
     return res.status(200).json(await withXmas(body));
   } catch (e) {
     // Fail OPEN on any error: empty stock + ok:false → storefront shows all products.

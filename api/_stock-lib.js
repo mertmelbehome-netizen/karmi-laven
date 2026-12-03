@@ -4,6 +4,10 @@
 //   available(bc) = WAT display_count + WAT stockroom_count − ONLINE_STOCKROOM_BUFFER − holds(bc), floored at 0   (owner 27 Nov 2026: display + hub)
 //   holds(bc)     = qty of bc on online_orders with status='paid' (not yet fulfilled), store WAT
 // display_count counts since 27 Nov 2026 (ONLINE_COUNTS_DISPLAY). The buffer stays until the owner decides.
+// Gradient pieces with an online cap (api/_gradient.js GRADIENT_CAPS, 3 Dec 2026): available = min(the above, cap − sold
+// online since GRADIENT_CAPS_FROM); see withGradientCaps(). Pieces without a cap are unchanged.
+
+import { gradientCap, GRADIENT_CAPS_FROM } from './_gradient.js';
 
 export const STORE = 'WAT';   // owner 27 Nov 2026 (rule §19): the DISPLAY rule below is measured in this one store; change it here only
 // The last 1–2 units per barcode often can't be found when picking, so they are never offered online.
@@ -69,10 +73,64 @@ export async function fetchAvailable(barcodes, { base, key, fetchImpl = fetch } 
     let orders = [];
     const ooRes = await q(`online_orders?status=eq.paid&store_id=eq.${STORE}&select=items&limit=5000`);
     if (ooRes.ok) orders = await ooRes.json();
-    return { ok: true, stock: computeAvailable(want, bcToPid, slMap, orders, dispMap), shown: shownMap(want, bcToPid, dispMap, slMap) };
+    const stock = computeAvailable(want, bcToPid, slMap, orders, dispMap);
+    await withGradientCaps(want, stock, { base, key, fetchImpl });
+    return { ok: true, stock, shown: shownMap(want, bcToPid, dispMap, slMap) };
   } catch (e) {
     return { ok: false, error: String((e && e.message) || e) };
   }
+}
+
+/** Pure: units sold online per barcode from online_orders rows [{items:[{bc,qty}]}] (qty parsed like fn_karmi__sold_lines:
+ *  1–4 digits, anything else counts 0). */
+export function soldByBarcode(orders) {
+  const sold = {};
+  for (const o of orders || []) {
+    const items = Array.isArray(o && o.items) ? o.items : [];
+    for (const it of items) {
+      const bc = it && it.bc != null ? String(it.bc).trim() : '';
+      const qs = it && it.qty != null ? String(it.qty) : '';
+      const qty = /^\s*\d{1,4}\s*$/.test(qs) ? Number(qs) : 0;
+      if (bc) sold[bc] = (sold[bc] || 0) + qty;
+    }
+  }
+  return sold;
+}
+
+/** Pure: lower stock[bc] to what is left under its Gradient online cap (cap − sold, floored at 0). Barcodes without a
+ *  cap are left unchanged. Mutates and returns `stock`. */
+export function applyGradientCaps(stock, sold) {
+  for (const bc of Object.keys(stock)) {
+    const cap = gradientCap(bc);
+    if (cap === null) continue;
+    const left = Math.max(0, cap - ((sold && sold[bc]) || 0));
+    stock[bc] = Math.min(stock[bc], left);
+  }
+  return stock;
+}
+
+/**
+ * THE single place the Gradient online caps (api/_gradient.js GRADIENT_CAPS) are applied; /api/stock and /api/checkout
+ * (via fetchAvailable) both call it, so the page and the payment step use the same number.
+ * Sold counter = the non-Gradient caps rule (fn_karmi__sold_lines): karmilaven online_orders since GRADIENT_CAPS_FROM,
+ * every status except cancelled / refunded. If the counter cannot be read, sold counts as 0: the cap still holds as a
+ * ceiling on what is offered (never more than the cap), it just does not subtract earlier sales for that call.
+ * No DB call when none of the barcodes is capped. Mutates and returns `stock`.
+ */
+export async function withGradientCaps(barcodes, stock, { base, key, fetchImpl = fetch } = {}) {
+  if (!(barcodes || []).some((bc) => gradientCap(bc) !== null)) return stock;
+  let sold = {};
+  if (base && key) {
+    try {
+      const r = await fetchImpl(`${base}/rest/v1/online_orders?source=eq.karmilaven&created_at=gte.${encodeURIComponent(GRADIENT_CAPS_FROM)}`
+        + `&or=(status.is.null,status.not.in.(cancelled,refunded))&select=items&limit=5000`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+      if (r.ok) sold = soldByBarcode(await r.json());
+      else console.warn('gradient caps: sold counter not read', r.status);
+    } catch (e) {
+      console.warn('gradient caps: sold counter not read', String((e && e.message) || e));
+    }
+  }
+  return applyGradientCaps(stock, sold);
 }
 
 /**

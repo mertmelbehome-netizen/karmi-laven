@@ -272,7 +272,8 @@ test('no false scarcity: "Only N left" comes from LIVE stock only (API down -> n
   assert.equal(stockTxt({ total: 3, stock: { WAT: 3 } }), '', 'baked DATA total 3 (0381 June snapshot) must not say Only 3 left')
   assert.equal(stockTxt({ total: 0 }), '')
   assert.doesNotMatch(src, /'Only '/)
-  assert.match(html, /if\(stk\)\{ stk\.textContent = \(typeof q==='number' && q>0 && q<=LOWMAX\) \? \('Only '\+q\+' left'\) : ''; \}/)
+  // + !GCAP[bc] (3 Dec 2026): a Gradient piece with an online cap never says 'Only N left' (its qty is a cap, not stock)
+  assert.match(html, /if\(stk\)\{ stk\.textContent = \(typeof q==='number' && q>0 && q<=LOWMAX && !GCAP\[bc\]\) \? \('Only '\+q\+' left'\) : ''; \}/)
   assert.doesNotMatch(html, /stk\.textContent\|\|''/)
 })
 
