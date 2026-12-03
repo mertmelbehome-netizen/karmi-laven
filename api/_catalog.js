@@ -52,6 +52,8 @@ export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace' }
 export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' });
 // The one material line of the product page (K&D 2 Dec 2026, Crystal condition 2): ONLY the Gradient Edit and the lines
 // below; every other product has no material line (products.material is empty, no supplier spec).
+// K&D #170 F1: 1251 holds only plain opaque round beads, so its title carries no 'Glass Crystal' (type without the material word)
+export const NO_GLASS_TYPE = Object.freeze({ '1251': 'Cobra Bracelet' });
 export const GLASS_CRYSTAL = 'Glass crystal beads';
 export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace']);
 // "Natural Stone" (K&D 2 Dec 2026): allowed in a customer text ONLY for a barcode listed here, each with a written supplier
@@ -79,7 +81,7 @@ export function buildCatalog(gradientRows, cards) {
   const seen = new Set();
   for (const d of gradientRows || []) {
     if (!d || !d.barcode || seen.has(String(d.barcode))) continue;
-    const bc = String(d.barcode), type = gradientPageType(d.type), name = `${d.color_en} ${type}`;
+    const bc = String(d.barcode), type = NO_GLASS_TYPE[String(d.barcode)] || gradientPageType(d.type), name = `${d.color_en} ${type}`;
     const tile = !d.img || String(d.img).indexOf('/img/tone/') === 0;
     seen.add(bc);
     out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, type, material: d.nomat ? null : GLASS_CRYSTAL, mdesc: d.mdesc || null, colour: d.color_en, swatch: d.swatch || null,

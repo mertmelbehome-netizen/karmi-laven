@@ -1,18 +1,17 @@
 // /api/stock.js — LIVE WAT stock for the Karmi Laven storefront.
 //
 // Returns, per Karmi barcode, the qty AVAILABLE to sell online:
-//   available = stockroom_count  (WAT STOCKROOM ONLY)  −  holds
+//   available = display_count + stockroom_count − buffer (ONLINE_STOCKROOM_BUFFER, 3) − holds   (floored at 0; since 27 Nov 2026)
 //   holds     = qty on paid-but-not-yet-fulfilled online_orders (reserved, unpaid-risk
 //               removed: only status='paid' counts, 'fulfilled'/'cancelled' don't)
 //
-// NOTE: the QUANTITY is the WAT stockroom only (online orders ship from the stockroom; display stock is on the shop floor
-// and is never added to it). display_count is still read for the display rule (owner 27 Nov 2026): a product is shown /
-// sold online only with display > 0 AND stockroom > 0.
+// NOTE: since 27 Nov 2026 the sellable quantity counts BOTH WAT counts: display + stockroom − buffer − holds (live example 3 Dec:
+// 1251 = 13 + 24 − 3 = 34). A product is also shown / sold online only with display > 0 AND stockroom > 0 (owner 27 Nov 2026).
 //
 // Source of truth (shared ops v2 Supabase):
 //   product_barcodes.barcode  →  product_id        (karmi barcodes are MULTI-barcode,
 //                                                    they do NOT live on products.barcode)
-//   stock_levels(product_id, store_id='WAT')       →  stockroom_count (quantity) + display_count (display rule only)
+//   stock_levels(product_id, store_id='WAT')       →  stockroom_count + display_count (both counted, see above)
 //   online_orders(status='paid', store_id='WAT')   →  items[].{bc,qty}  = holds
 //
 // Service-role key stays server-side (Vercel env). Never shipped to the browser.
