@@ -5,14 +5,14 @@
 //   holds     = qty on paid-but-not-yet-fulfilled online_orders (reserved, unpaid-risk
 //               removed: only status='paid' counts, 'fulfilled'/'cancelled' don't)
 //
-// NOTE: display_count is intentionally excluded — online orders ship from the WAT
-// stockroom only. Display stock is on the shop floor and must not be counted as
-// available to sell online.
+// NOTE: the QUANTITY is the WAT stockroom only (online orders ship from the stockroom; display stock is on the shop floor
+// and is never added to it). display_count is still read for the display rule (owner 27 Nov 2026): a product is shown /
+// sold online only with display > 0 AND stockroom > 0.
 //
 // Source of truth (shared ops v2 Supabase):
 //   product_barcodes.barcode  →  product_id        (karmi barcodes are MULTI-barcode,
 //                                                    they do NOT live on products.barcode)
-//   stock_levels(product_id, store_id='WAT')       →  stockroom_count  (display_count excluded)
+//   stock_levels(product_id, store_id='WAT')       →  stockroom_count (quantity) + display_count (display rule only)
 //   online_orders(status='paid', store_id='WAT')   →  items[].{bc,qty}  = holds
 //
 // Service-role key stays server-side (Vercel env). Never shipped to the browser.

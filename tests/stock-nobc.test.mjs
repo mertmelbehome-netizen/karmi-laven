@@ -52,7 +52,7 @@ test('no ?bc=: only the storefront list (Gradient Edit barcodes), never the WAT-
   assert.equal(status, 200)
   assert.equal(body.ok, true)
   assert.deepEqual(Object.keys(body.stock).sort(), Object.keys(GRADIENT).sort())
-  assert.equal(Object.keys(body.stock).length, 42)
+  assert.equal(Object.keys(body.stock).length, 46)
   for (const v of Object.values(body.stock)) assert.equal(v, 10 - B)
   assert.deepEqual(body.sellable, {})
   assert.deepEqual(body.price_pence, {})
