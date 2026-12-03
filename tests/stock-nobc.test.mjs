@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import stockHandler from '../api/stock.js'
-import { GRADIENT } from '../api/_gradient.js'
+import { GRADIENT, GRADIENT_CAPS, gradientCap } from '../api/_gradient.js'
 
 const B = 3 // ONLINE_STOCKROOM_BUFFER default (api/_stock-lib.js)
 
@@ -53,7 +53,9 @@ test('no ?bc=: only the storefront list (Gradient Edit barcodes), never the WAT-
   assert.equal(body.ok, true)
   assert.deepEqual(Object.keys(body.stock).sort(), Object.keys(GRADIENT).sort())
   assert.equal(Object.keys(body.stock).length, 51)
-  for (const v of Object.values(body.stock)) assert.equal(v, 10 - B)
+  // Gradient online caps (3 Dec 2026): capped pieces = min(live, cap − sold); every other piece is unchanged
+  for (const [bc, v] of Object.entries(body.stock)) assert.equal(v, gradientCap(bc) === null ? 10 - B : Math.min(10 - B, gradientCap(bc)), bc)
+  assert.deepEqual([...body.gradient_capped].sort(), Object.keys(GRADIENT_CAPS).sort())
   assert.deepEqual(body.sellable, {})
   assert.deepEqual(body.price_pence, {})
   assert.equal(body.window, null)

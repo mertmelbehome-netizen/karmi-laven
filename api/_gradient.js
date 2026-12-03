@@ -55,10 +55,29 @@ export const GRADIENT = Object.freeze({
   "1264": "Coral Rose", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS tur 3)
   "1412": "Aqua Daisy", // Lux Cobra Bracelet (render 3 Dec 2026, K&D PASS tur 3)
   "7025": "Rose Nude", // Lux Bracelet (render 3 Dec 2026, K&D layout PASS)
-  "7015": "Pale Mint", // Lux Bracelet (round-6 render 3 Dec 2026, own count 18, self-checked; K&D re-check pending)
-  "7018": "Bright Aqua", // Lux Bracelet (round-6 render 3 Dec 2026, own count 19 + AB glint, self-checked; K&D re-check pending)
+  "7015": "Pale Mint", // Lux Bracelet (round-6 render 3 Dec 2026, own count 18, self-checked, K&D PASS #174)
+  "7018": "Bright Aqua", // Lux Bracelet (round-6 render 3 Dec 2026, own count 19 + AB glint, self-checked, K&D PASS #174)
   "1796": "White Daisy", // Lux Cobra Bracelet (render 3 Dec 2026, K&D #174 PASS)
-  "6187": "Peach Pink", // Lux Bracelet (round-7 render 3 Dec 2026, 3 cream starfish, own counts 9/6/6/9, self-checked; K&D pending)
+  "6187": "Peach Pink", // Lux Bracelet (round-7 render 3 Dec 2026, 3 cream starfish, own counts 9/6/6/9, self-checked; K&D PASS #174)
 });
 
 export const isGradient = (bc) => Object.prototype.hasOwnProperty.call(GRADIENT, String(bc));
+
+// Online unit caps for single Gradient pieces (merch-analyst 2026-12-03_karmi_lux_cobra_caps_5.md, T2 = Mert's decision,
+// K&D agreed). barcode -> the most units the site may sell ONLINE in total from GRADIENT_CAPS_FROM. The rest of the WAT
+// stock is kept for the stores over Christmas. A barcode with no entry here is NOT capped (live WAT stock only, as before).
+// Same meaning as karmi_online_products.unit_cap for the other families: cap − units already sold online since the
+// start (every karmilaven order except cancelled / refunded). Applied in ONE place, api/_stock-lib.js withGradientCaps(),
+// which /api/stock and /api/checkout both call, so the page and the payment step always use the same number.
+// 1799 has a merch cap (9) but is not on the site, so it has no entry.
+export const GRADIENT_CAPS = Object.freeze({
+  "6187": 5,  // Peach Pink (live WAT stock opened 36 online before this cap)
+  "7015": 22, // Pale Mint
+  "7018": 21, // Bright Aqua
+  "1796": 16, // White Daisy
+});
+/** Start of the online-sold counter for GRADIENT_CAPS: 3 Dec 2026 00:00 London (GMT in December), the day of the caps. */
+export const GRADIENT_CAPS_FROM = '2026-12-03T00:00:00Z';
+
+/** The online unit cap of a Gradient barcode, or null when it is not capped. */
+export const gradientCap = (bc) => (Object.prototype.hasOwnProperty.call(GRADIENT_CAPS, String(bc)) ? GRADIENT_CAPS[String(bc)] : null);
