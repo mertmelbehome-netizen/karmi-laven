@@ -55,7 +55,7 @@ test('home links (js/product-links.js) build the same path for every barcode as 
   const client = ctx.window.klProductPaths(DATA, CARDS)
   const server = Object.fromEntries(CAT.map((x) => [x.barcode, x.path]))
   assert.deepEqual({ ...client }, server)
-  assert.match(read('index.html'), /<script src="\/js\/product-links\.js\?v=chips2" defer><\/script>/)
+  assert.match(read('index.html'), /<script src="\/js\/product-links\.js\?v=chips3" defer><\/script>/)
 })
 
 test('resolve: canonical path; other name part or bare barcode -> redirect target; unknown -> null', () => {

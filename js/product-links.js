@@ -5,7 +5,7 @@
 (function () {
   var EXCLUDED = { hair: 1, rings: 1 };
   // same as api/_catalog.js LINE_PAGE_NAME / NAME_FIX / GRADIENT_PAGE_TYPE (page names, 1 + 2 Dec 2026)
-  var LINE_PAGE_NAME = { 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace' };
+  var LINE_PAGE_NAME = { 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace', 'Crystal Necklace': 'Glass Crystal Necklace' };
   var NAME_FIX = { '6180': 'Rose Starfish Charm Necklace' };
   var GRADIENT_PAGE_TYPE = { 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' };
   function klPageName(c) { return NAME_FIX[String(c.barcode)] || (c.name + ' ' + (LINE_PAGE_NAME[c.line] || c.line)); }

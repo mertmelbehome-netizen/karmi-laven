@@ -45,7 +45,7 @@ export function parseGradientData(html) {
 //   NAME_FIX: one-off names keyed by barcode (6180: "Rose, starfish charm Charm Necklace" said "charm" twice).
 //   'Bead Necklace' -> 'Glass Crystal Bead Necklace' (K&D 2 Dec 2026, category "Crystal Bead Necklaces"): every title in a
 //   "Crystal" category says GLASS crystal (the beads are glass; never genuine / natural / quartz / Swarovski / lead crystal).
-export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace' });
+export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace', 'Crystal Necklace': 'Glass Crystal Necklace' });
 export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace' });
 // Gradient Edit page type by DB type (K&D 2 Dec 2026, categories "Crystal Colour-Fade / Cobra Bracelets"): the DB types say
 // 'Lux', which never reaches a customer title; the title says "Glass Crystal" instead. index.html DATA `type` is NOT changed.
@@ -55,7 +55,7 @@ export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal
 // K&D #170 F1: 1251 holds only plain opaque round beads, so its title carries no 'Glass Crystal' (type without the material word)
 export const NO_GLASS_TYPE = Object.freeze({ '1251': 'Cobra Bracelet' });
 export const GLASS_CRYSTAL = 'Glass crystal beads';
-export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace']);
+export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace', 'Crystal Necklace']);
 // "Natural Stone" (K&D 2 Dec 2026): allowed in a customer text ONLY for a barcode listed here, each with a written supplier
 // record naming the stone (DN / invoice / spec line). Empty today: the stone categories keep neutral names
 // ("Double Stretch Bracelets", "Chip Necklaces"). Data, not free text; tests/claims.test.mjs enforces it.

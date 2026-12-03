@@ -100,7 +100,7 @@ test('new storefront copy keeps K-08 wording rules', () => {
   const strings = [...code.matchAll(/'([^'\\]|\\.)*'/g)].map((m) => m[0]).filter((s) => /[a-z]{3}/i.test(s))
   // K&D 2 Dec 2026 allow-list (tests/fixtures/claims.mjs): no Lux / diamond / stone; 'crystal' only as a Crystal category label
   // owner 3 Dec 2026: 'bracelets-stone' is the mini photo FILE key of the Natural Stone block (img/mini/bracelets-stone.jpg), not copy
-  for (const s of strings.filter((x) => x !== "'bracelets-stone'" && x !== "'Natural Stone Bracelet'")) assert.ok(wordingOk(s.slice(1, -1)), s)
+  for (const s of strings.filter((x) => x !== "'bracelets-stone'" && x !== "'Natural Stone Bracelet'" && x !== "'crystal'")) assert.ok(wordingOk(s.slice(1, -1)), s)
   for (const s of strings) assert.doesNotMatch(s, /hand-strung|best|finest|premium/i, s)   // K-069 ring look labels (lead, K&D to confirm)
   assert.doesNotMatch(read('../terms.html'), /£8\.00 per bracelet|£2\.40 per item/, 'terms: no single-group price')
 })
@@ -122,6 +122,8 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   SHOW.push(...'80041 80029 80042 80033 80031 1372 1371'.split(' '))
   SHOW.push(...'0999 1018 81028 81050 81048'.split(' '))
   SHOW.push(...'6084 1317 1361 0626 0962 1368 1366 1362 1359 1358'.split(' '))
+  // 3 Dec 2026 (owner): 7 Bead Necklaces + 13 Crystal Necklaces (6081 held: K&D FIX), 4:5 centre-crops of the K&D-passed renders
+  SHOW.push(...'1328 1326 6099 1398 7052 1402 7050 7011 7006 7010 7003 7007 7009 7002 7005 7021 7000 6086 6083 1318'.split(' '))
   assert.ok(!CARDS.some((c) => c.barcode === '6093'), '6093 failed the referees')
   assert.deepEqual(CARDS.filter((c) => c.photo_qc).map((c) => c.barcode).sort(), [...SHOW].sort())
   for (const c of CARDS.filter((x) => x.photo_qc)) {

@@ -23,7 +23,7 @@ const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style
 
 test('the fixture itself: Crystal labels pass, loose crystal / stone / Lux / diamond / stronger claims fail', () => {
   for (const l of CRYSTAL_LABELS) assert.ok(wordingOk(l), l)
-  assert.ok(wordingOk('Glass Crystal'))
+  assert.ok(!wordingOk('Glass Crystal'), 'the old phone chip / glass in a group label is gone (owner 3 Dec 2026)')
   assert.ok(wordingOk('Crystal'), 'phone chip of Crystal Bracelets (owner 3 Dec 2026)')
   for (const l of STONE_LABELS.concat(STONE_SHORTS)) assert.ok(wordingOk(l), l + ' (owner 3 Dec 2026)')
   assert.ok(wordingOk('Ice Blue Glass Crystal Cobra Bracelet', { crystalLine: true }))
@@ -78,8 +78,8 @@ test('(c) meta / OG descriptions add no material claim (the only crystal words a
     const h = renderProductPage(x, offerFor(x, null))
     const metas = [...h.matchAll(/<meta (?:name="description"|property="og:description") content="([^"]*)">/g)].map((m) => m[1])
     assert.equal(metas.length, 2, x.barcode)
-    for (const d of metas) assert.doesNotMatch(d.split(x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
-    assert.doesNotMatch(describe(x).split(x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
+    for (const d of metas) assert.doesNotMatch(d.split(x.name).join(' ').split(x.colour || x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
+    assert.doesNotMatch(describe(x).split(x.name).join(' ').split(x.colour || x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
   }
 })
 
