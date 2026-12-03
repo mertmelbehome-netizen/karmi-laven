@@ -99,7 +99,8 @@ test('new storefront copy keeps K-08 wording rules', () => {
   const code = SF.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '')
   const strings = [...code.matchAll(/'([^'\\]|\\.)*'/g)].map((m) => m[0]).filter((s) => /[a-z]{3}/i.test(s))
   // K&D 2 Dec 2026 allow-list (tests/fixtures/claims.mjs): no Lux / diamond / stone; 'crystal' only as a Crystal category label
-  for (const s of strings) assert.ok(wordingOk(s.slice(1, -1)), s)
+  // owner 3 Dec 2026: 'bracelets-stone' is the mini photo FILE key of the Natural Stone block (img/mini/bracelets-stone.jpg), not copy
+  for (const s of strings.filter((x) => x !== "'bracelets-stone'")) assert.ok(wordingOk(s.slice(1, -1)), s)
   for (const s of strings) assert.doesNotMatch(s, /hand-strung|best|finest|premium/i, s)   // K-069 ring look labels (lead, K&D to confirm)
   assert.doesNotMatch(read('../terms.html'), /£8\.00 per bracelet|£2\.40 per item/, 'terms: no single-group price')
 })

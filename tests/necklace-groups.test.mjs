@@ -28,8 +28,9 @@ test('one constant: Glass Crystal Bead Necklaces | Bead Chokers | Charm Necklace
   assert.ok(!core.SF_BLOCKS.necklaces, 'groups are SF_SUBS (the Rings row pattern), no second block system')
   for (const l of N.flatMap((x) => [x.label, x.short])) {
     // 'Charm' is also the Rings 'Charm' style label and the Bracelets Charm block label + short; 'Crystal' is also the phone
-    // chip of the Bracelets glass-crystal group (2 Dec 2026): other constants, not copies of the chip
-    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 4 : l === 'Glass Crystal' ? 2 : 1, l + ' written once (SF_SUBS.necklaces)')
+    // chip of the Bracelets Crystal group (2 Dec 2026): other constants, not copies of the chip
+    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 4 : 1,   // owner 3 Dec 2026: the Bracelets crystal chip is 'Crystal', so 'Glass Crystal' is the necklace chip alone
+       l + ' written once (SF_SUBS.necklaces)')
     assert.ok(!HTML.includes("'" + l + "'"), l + ' not repeated in index.html')
   }
   // customer wording (K&D 27 Nov + 2 Dec): no Lux / diamond / Gradient / Steel / stone ('stone' = a material claim, no

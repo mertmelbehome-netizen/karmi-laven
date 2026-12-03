@@ -1,6 +1,7 @@
 // Bracelet blocks (Komuta 27 Nov, owner: 'kategori butonları kötü; bileklikleri gerekiyorsa üst başlıkta ayır'; option A
 // + C on desktop). 2 Dec 2026 (owner): the Bracelets row = All + 5 photo chips (Stretch | Charm | Crystal | Bangle |
-// Sparkle; Crystal = the Gradient Edit, Classic + Cobra merged into ONE group 'Glass Crystal Bracelets'), one line at
+// Sparkle; Crystal = the Gradient Edit, Classic + Cobra merged into ONE group). Owner 3 Dec 2026: the group is 'Crystal
+// Bracelets' (no 'Glass') and the Double line is its own 6th block 'Natural Stone' (phone 'Stone'): All + 6 = 7 chips; one line at
 // 375 / 390 px; a block's cards grouped by line under small headings (none above the first cards on phones, V-01);
 // desktop shows the open block's lines in a 2nd row. Labels and block -> lines live in ONE constant (SF_BLOCKS).
 // Pure functions run as-is from js/storefront.js (KL-SF-CORE); the DOM / css wiring is pinned on its source lines.
@@ -22,11 +23,12 @@ const B = core.SF_BLOCKS.bracelets
 const famIt = CARDS.filter((c) => c.tab === 'bracelets').map((c) => ({ line: c.line, ok: true }))
 const gradIt = DATA.filter((d) => ['Lux Bracelet', 'Lux Cobra Bracelet'].includes(d.type)).map((d) => ({ line: d.type, ok: ON_SALE.includes(d.barcode), sub: gsub(d.type) }))
 
-test('one constant: All | Stretch | Charm | Crystal | Bangle | Sparkle; every bracelet line in exactly one block', () => {
-  assert.deepEqual(B.map((b) => b.k), ['stretch-all', 'charm', 'colour', 'bangle', 'sparkle'])
-  assert.deepEqual(B.map((b) => b.short), ['Stretch', 'Charm', 'Glass Crystal', 'Bangle', 'Sparkle'])
-  assert.deepEqual(B.map((b) => b.label), ['Stretch', 'Charm', 'Glass Crystal Bracelets', 'Bangle', 'Sparkle'])
-  assert.deepEqual(B.map((b) => b.subs), [['stretch', 'double'], ['charm'], ['colour'], ['bangle'], ['sparkle']])
+test('one constant: All | Stretch | Stone | Charm | Crystal | Bangle | Sparkle; every bracelet line in exactly one block', () => {
+  // owner 3 Dec 2026: Double = its own block 'Natural Stone' / 'Stone'; Stretch holds the stretch line only; Crystal Bracelets / 'Crystal'
+  assert.deepEqual(B.map((b) => b.k), ['stretch-all', 'double', 'charm', 'colour', 'bangle', 'sparkle'])
+  assert.deepEqual(B.map((b) => b.short), ['Stretch', 'Stone', 'Charm', 'Crystal', 'Bangle', 'Sparkle'])
+  assert.deepEqual(B.map((b) => b.label), ['Stretch', 'Natural Stone', 'Charm', 'Crystal Bracelets', 'Bangle', 'Sparkle'])
+  assert.deepEqual(B.map((b) => b.subs), [['stretch'], ['double'], ['charm'], ['colour'], ['bangle'], ['sparkle']])
   const lineKeys = core.SF_SUBS.bracelets.map((x) => x.k)
   assert.ok(!lineKeys.includes('colour-classic') && !lineKeys.includes('colour-cobra'), 'Classic / Cobra lines retired (one group)')
   for (const k of lineKeys) {
@@ -47,10 +49,12 @@ test('one constant: All | Stretch | Charm | Crystal | Bangle | Sparkle; every br
   // the Crystal panel title = the 'colour' line label (one name for the group, SF_SUBS + SF_BLOCKS)
   assert.equal(core.SF_SUBS.bracelets.find((x) => x.k === 'colour').label, core.sfBlock('bracelets', 'colour').label)
   // D-002 + the K-08 wording rules: no 'gradient' near prices; 'crystal' only as the glass-crystal group's label / phone chip
-  // (allow-listed in tests/fixtures/claims.mjs); never Lux / diamond / stone / steel / natural
+  // (allow-listed in tests/fixtures/claims.mjs); never Lux / diamond / steel; stone / natural only as the Double block's
+  // own 'Natural Stone' / 'Stone' (owner 3 Dec 2026)
   for (const b of B) for (const l of [b.label, b.short]) {
-    assert.doesNotMatch(l, /gradient|beaded|\blux\b|diamond|\bstone\b|steel|natural/i, l)
-    if (/crystal/i.test(l)) assert.ok(b.k === 'colour' && ['Glass Crystal Bracelets', 'Glass Crystal'].includes(l), l)
+    assert.doesNotMatch(l, /gradient|beaded|\blux\b|diamond|steel/i, l)
+    if (/crystal/i.test(l)) assert.ok(b.k === 'colour' && ['Crystal Bracelets', 'Crystal'].includes(l), l)
+    if (/stone|natural/i.test(l)) assert.ok(b.k === 'double' && ['Natural Stone', 'Stone'].includes(l), l)
   }
   assert.ok(!core.SF_BLOCKS.necklaces && !core.SF_BLOCKS.rings, 'blocks: Bracelets only')
 })
@@ -68,9 +72,10 @@ test('hashes: new block links round-trip; every old link lands sensibly; colour 
   assert.equal(core.sfBlockOf('bracelets', 'stretch').k, 'stretch-all')
   assert.equal(core.sfInSub('bracelets', { line: 'Stretch Charm Bracelet' }, 'stretch'), false)
   assert.equal(core.sfInSub('bracelets', { line: 'Stretch Charm Bracelet' }, 'stretch-all'), false, 'Charm is its own chip (2 Dec 2026)')
-  assert.equal(core.sfInSub('bracelets', { line: 'Stretch Double Bracelet' }, 'stretch-all'), true)
+  assert.equal(core.sfInSub('bracelets', { line: 'Stretch Double Bracelet' }, 'stretch-all'), false, 'Double is its own chip (owner 3 Dec 2026)')
+  assert.equal(core.sfInSub('bracelets', { line: 'Stretch Double Bracelet' }, 'double'), true)
   assert.equal(core.sfInSub('bracelets', { line: 'Stretch Charm Bracelet' }, 'charm'), true, 'a one-line block = its line (no recursion)')
-  for (const [h, sub, blk] of [['#bracelets-charm', 'charm', 'charm'], ['#bracelets-double', 'double', 'stretch-all'],
+  for (const [h, sub, blk] of [['#bracelets-charm', 'charm', 'charm'], ['#bracelets-double', 'double', 'double'],
     ['#bracelets-bangle', 'bangle', 'bangle'], ['#bracelets-sparkle', 'sparkle', 'sparkle']]) {
     assert.deepEqual(core.sfParseHash(h), { tab: 'bracelets', sub }, h)
     assert.equal(core.sfHash('bracelets', sub), h, h + ' written back unchanged')
@@ -109,13 +114,14 @@ test('block counts = the union of their lines; All = every piece on sale; the fr
   const items = famIt.concat(gradIt)
   const v = core.sfVisibleBlocks('bracelets', items), by = Object.fromEntries(v.map((x) => [x.k, x]))
   const line = Object.fromEntries(core.sfVisibleSubs('bracelets', items).map((x) => [x.k, x.n]))
-  assert.deepEqual(v.map((x) => x.k), ['all', 'stretch-all', 'charm', 'colour', 'bangle', 'sparkle'])
-  assert.equal(by['stretch-all'].n, (line.stretch || 0) + (line.double || 0))
+  assert.deepEqual(v.map((x) => x.k), ['all', 'stretch-all', 'double', 'charm', 'colour', 'bangle', 'sparkle'])
+  assert.equal(by['stretch-all'].n, line.stretch || 0); assert.equal(by.double.n, line.double)   // owner 3 Dec 2026: two blocks
   assert.equal(by.charm.n, line.charm); assert.equal(by.bangle.n, line.bangle); assert.equal(by.sparkle.n, line.sparkle)
   assert.equal(by.colour.n, 8); assert.deepEqual(by.colour.subs.map((s) => s.k + ':' + s.n), ['colour:8'], 'one group, no Classic / Cobra split')
   assert.equal(by.all.n, famIt.length + 8)
   assert.equal(B.reduce((a, b) => a + by[b.k].n, 0), by.all.n, 'every piece on sale sits in one block')
-  assert.deepEqual(by['stretch-all'].subs.map((s) => s.label), ['Stretch Bracelets', 'Double Stretch Bracelets'])
+  assert.deepEqual(by['stretch-all'].subs.map((s) => s.label), ['Stretch Bracelets'])
+  assert.deepEqual(by.double.subs.map((s) => s.label), ['Natural Stone Bracelets'])
   // sfTabPick (hero / sticky 'from' price): a block = the union of its lines' picks
   const rows = CARDS.filter((c) => c.tab === 'bracelets').map((c) => ({ bc: c.barcode, tab: 'bracelets', line: c.line, ok: true }))
     .concat(DATA.map((d) => ({ bc: d.barcode, tab: 'bracelets', line: d.type, sub: gsub(d.type), ok: ON_SALE.includes(d.barcode) })))
@@ -145,7 +151,11 @@ test('grid: a block groups its cards by line under small .kl-gh headings, never 
   const x = (line, id) => ({ c: { line, id }, s: 'sellable' })
   const list = [x('Stretch Double Bracelet', 1), x('Stretch Bracelet', 2), x('Cube Bead Stretch Bracelet', 3), x('Stretch Double Bracelet', 4)]
   const r = core.sfBlockRows('bracelets', 'stretch-all', list)
-  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), ['h:Stretch Bracelets*', 2, 3, 'h:Double Stretch Bracelets', 1, 4])
+  // owner 3 Dec 2026: every Bracelets block is now ONE line (Double split out of Stretch), so no heading shows in any of them;
+  // the heading logic stays in sfBlockRows for a multi-line block
+  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), [2, 3], 'Stretch block: the stretch line only, no heading')
+  assert.deepEqual(core.sfBlockRows('bracelets', 'double', list).map((y) => y.h ? 'h:' + y.h : y.x.c.id), [1, 4], 'Natural Stone block = the Double line, no heading')
+  for (const b of B) assert.equal(b.subs.length, 1, b.k + ' one line: no block heading shows')
   assert.deepEqual(core.sfBlockRows('bracelets', 'stretch-all', [x('Stretch Bracelet', 1)]).map((y) => y.h || y.x.c.id), [1], 'one group = no heading')
   assert.deepEqual(core.sfBlockRows('bracelets', 'charm', [x('Stretch Charm Bracelet', 1), x('Stretch Charm Bracelet', 2)]).map((y) => y.h || y.x.c.id), [1, 2], 'a one-line block = no heading')
   assert.deepEqual(core.sfBlockRows('bracelets', 'bangle', [x('Bangle', 1)]).map((y) => y.h || y.x.c.id), [1], 'a line = no heading')
@@ -162,12 +172,13 @@ test('markup: block row + desktop line row, role=tab, short label on phones, the
   assert.equal((h.match(/role="tab"/g) || []).length, 1 + B.length)
   assert.match(h, /id="klblk-bracelets-all"[^>]*data-sub="all"[^>]*aria-selected="true" tabindex="0"/)
   assert.match(h, /id="klblk-bracelets-stretch-all"[^>]*data-sub="stretch-all" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"/)
-  assert.match(h, /<span class="kl-bl">Glass Crystal Bracelets<\/span><span class="kl-bs">Glass Crystal<\/span>/)
+  assert.match(h, /<span class="kl-bl">Crystal Bracelets<\/span><span class="kl-bs">Crystal<\/span>/)
+  assert.match(h, /<span class="kl-bl">Natural Stone<\/span><span class="kl-bs">Stone<\/span>/, 'owner 3 Dec 2026')
   for (const s of ['Stretch', 'Charm', 'Bangle', 'Sparkle']) assert.ok(h.includes('<span class="kl-bt">' + s + ' <span class="n"></span></span>'), s)
   const l = core.sfLineButtons('bracelets', 'klFamGrid')
   assert.equal((l.match(/role="tab"/g) || []).length, B.reduce((a, b) => a + 1 + b.subs.length, 0))
   assert.match(l, /id="klline-bracelets-stretch-all"[^>]*data-sub="stretch-all" data-block="stretch-all"[^>]*hidden>All /)
-  assert.match(l, /id="klsub-bracelets-double"[^>]*data-sub="double" data-block="stretch-all"/)
+  assert.match(l, /id="klsub-bracelets-double"[^>]*data-sub="double" data-block="double"/, 'owner 3 Dec 2026: Double is its own block')
   assert.doesNotMatch(l, /colour-(classic|cobra)/, 'no Classic / Cobra line chips any more')
   assert.match(SF, /id="klBSubs" role="tablist" aria-label="Bracelet styles" hidden>' \+ sfBlockButtons\('bracelets', 'klFamGrid'\)/)
   assert.match(SF, /id="klBLines" data-lines="bracelets" role="tablist" aria-label="Bracelet types" hidden>' \+ sfLineButtons\('bracelets', 'klFamGrid'\)/)
@@ -191,28 +202,29 @@ test('phone (<= 620 px): ONE row, no sideways scroll, every label fits its butto
   const phone = CSS.match(/@media\(max-width:620px\)\{([\s\S]*?)\n\}/)[1]
   const btn = phone.match(/html\.kl-v2 #klBSubs \.kl-sub\{([^}]*)\}/)[1]
   assert.match(btn, /flex:1 1 0;/); assert.match(btn, /min-width:0;/); assert.match(btn, /white-space:normal;/)
-  assert.match(phone, /html\.kl-v2 #klBSubs\{flex-wrap:nowrap; overflow:visible; gap:4px; align-items:flex-start\}/)
+  assert.match(phone, /html\.kl-v2 #klBSubs\{flex-wrap:nowrap; overflow:visible; gap:2px; align-items:flex-start\}/)
   assert.match(phone, /html\.kl-v2 #klBLines\{display:none !important\}/, 'no 2nd row on phones (V-01)')
   assert.match(phone, /\.kl-sub \.kl-bl\{display:none\}/); assert.match(phone, /\.kl-sub \.kl-bs\{display:inline\}/)
   assert.match(CSS, /html\.kl-v2 #klBSubs, html\.kl-v2 #klBLines\{flex-wrap:wrap; overflow:visible\}/, 'desktop: wraps, never scrolls')
   assert.match(CSS, /html\.kl-v2 #klBSubs, html\.kl-v2 #klRSubs\{margin:0 -16px 8px; padding:0 16px\}/, 'phone gutter 16 px (row width = screen - 32)')
   assert.match(CSS, /\.kl-sub\{[^}]*min-height:44px/)
   // the photo chips' phone padding (4px 2px) and a mini that shrinks with the button (max 56 px)
-  const mp = CSS.match(/html\.kl-v2 #klBSubs \.kl-sub\.kl-hasmini, html\.kl-v2 #klNSubs \.kl-sub\.kl-hasmini\{padding:(\d+)px (\d+)px;/)
+  const mp = CSS.match(/html\.kl-v2 #klBSubs \.kl-sub\.kl-hasmini, html\.kl-v2 #klNSubs \.kl-sub\.kl-hasmini\{padding:(\d+)px (\d+);/)
   assert.ok(mp, 'phone mini-chip padding')
   assert.match(CSS, /html\.kl-v2 #klBSubs \.kl-sub\.kl-hasmini \.kl-mini\{width:100%; max-width:56px; height:auto; aspect-ratio:1\}/)
-  // the width sum: 6 equal buttons (All + 5); text box = (screen - 32 - 5 gaps) / 6 - 2x side padding - 2x1 border.
+  // the width sum: 7 equal buttons (All + 6, owner 3 Dec 2026); text box = (screen - 32 - 6 gaps) / 7 - 2x side padding - 2x1 border.
   // EM 0.5 = Jost's measured average (2 Dec 2026 Playwright at 375 px: every chip scrollWidth = clientWidth, page scroll 0;
   // C:\tmp\chips_375.png). The old 0.6 margin assumed a 4-button row; 6 photo chips at 13 px need the real metric.
   const px = Number(btn.match(/font-size:(\d+)px/)[1]), pad = Number(mp[2]), gap = Number(phone.match(/#klBSubs\{[^}]*gap:(\d+)px/)[1])
-  const EM = 0.5
+  // 3 Dec 2026 (7 chips): widest word 'Sparkle' measured 43.2 px at 13 px Jost = 0.475 em, so 0.48 is the real metric.
+  const EM = 0.48
   const w = (s) => s.length * EM * px
   for (const screen of [375, 390]) {
-    const box = (screen - 32 - 5 * gap) / 6 - 2 * pad - 2
+    const box = (screen - 32 - 6 * gap) / 7 - 2 * pad - 2
     for (const b of [{ short: 'All' }].concat(B)) {
       for (const wd of (b.short + ' 199').split(' ')) assert.ok(w(wd) <= box, `${screen}: '${wd}' wider than ${box.toFixed(1)} px (it would be cut)`)
     }
   }
-  assert.equal(1 + B.length, 6, 'six chips in the row')
+  assert.equal(1 + B.length, 7, 'seven chips in the row (All + 6)')
   assert.ok(px >= 13, 'site type scale minimum 13 px')
 })

@@ -103,13 +103,13 @@
     // no DB type name sits in this file as a string (K-08 wording test)
     gradient: [{ k: 'classic', label: 'Classic', re: /^(?!.*\bcobra\b).*\bbracelet$/i }, { k: 'cobra', label: 'Cobra', re: /\bcobra bracelet$/i }],
     bracelets: [{ k: 'stretch', label: 'Stretch Bracelets', re: /\bstretch bracelet$/i }, { k: 'charm', label: 'Charm Bracelets', re: /^stretch charm bracelet$/i },
-      { k: 'bangle', label: 'Bangles', re: /^bangle$/i }, { k: 'double', label: 'Double Stretch Bracelets', re: /^stretch double bracelet$/i },
+      { k: 'bangle', label: 'Bangles', re: /^bangle$/i }, { k: 'double', label: 'Natural Stone Bracelets', re: /^stretch double bracelet$/i },
       { k: 'sparkle', label: 'Sparkle Bracelets', re: /^sparkle line$/i },
       // the Gradient Edit inside Bracelets (26 Nov 2026): never matched by a line (this re matches nothing); the Gradient
       // items carry their sub themselves (storefront famItems: ['colour']), so no family line lands here. 2 Dec 2026 (owner):
-      // Classic + Cobra are ONE group 'Glass Crystal Bracelets' (phone chip: Crystal); the old style hashes
+      // Classic + Cobra are ONE group 'Crystal Bracelets' (owner 3 Dec 2026: 'Glass' dropped; phone chip: Crystal); the old style hashes
       // '#bracelets-colour-classic' / '-cobra' land on the whole group (sfParseHash). No 'gradient' in the label (D-002).
-      { k: 'colour', label: 'Glass Crystal Bracelets', re: /[^\s\S]/ }],
+      { k: 'colour', label: 'Crystal Bracelets', re: /[^\s\S]/ }],
     // Rings (K-069, 31_rings_ui_spec): one generic barcode per ring style ('we pick, designs vary'). Labels make no
     // unverified material claim (no stainless / zircon / gemstone / natural; 'Steel-look' until K&D + owner confirm).
     // Keys may hold a hyphen ('#rings-steel-chunky'): sfParseHash splits at the FIRST hyphen only.
@@ -150,9 +150,10 @@
    * its key with its line ('charm', 'colour', 'bangle', 'sparkle': sfInSub never recurses into itself). Old block hashes:
    * SF_ALIAS ('#bracelets-bangle-sparkle' -> All, which holds both). */
   var SF_BLOCKS = {
-    bracelets: [{ k: 'stretch-all', label: 'Stretch', short: 'Stretch', subs: ['stretch', 'double'] },
+    bracelets: [{ k: 'stretch-all', label: 'Stretch', short: 'Stretch', subs: ['stretch'] },
+      { k: 'double', label: 'Natural Stone', short: 'Stone', subs: ['double'] },
       { k: 'charm', label: 'Charm', short: 'Charm', subs: ['charm'] },
-      { k: 'colour', label: 'Glass Crystal Bracelets', short: 'Glass Crystal', subs: ['colour'] },
+      { k: 'colour', label: 'Crystal Bracelets', short: 'Crystal', subs: ['colour'] },
       { k: 'bangle', label: 'Bangle', short: 'Bangle', subs: ['bangle'] },
       { k: 'sparkle', label: 'Sparkle', short: 'Sparkle', subs: ['sparkle'] }]
   };
@@ -601,7 +602,7 @@
    * photo (All, a group that has none) keeps its text-only chip. Idempotent: adds the span once. */
   // key -> /img/mini/<file>.jpg (2 Dec 2026: every Bracelets block its own photo; the bracelet files carry a 'bracelets-' prefix
   // because 'charm' is a key on both rows). Necklaces: charm = 6180, chip = 6159.
-  var SF_MINI = { bracelets: { 'stretch-all': 'bracelets-stretch', charm: 'bracelets-charm', colour: 'bracelets-colour', bangle: 'bracelets-bangle', sparkle: 'bracelets-sparkle' },
+  var SF_MINI = { bracelets: { 'stretch-all': 'bracelets-stretch', double: 'bracelets-stone', charm: 'bracelets-charm', colour: 'bracelets-colour', bangle: 'bracelets-bangle', sparkle: 'bracelets-sparkle' },
     necklaces: { drop: 'drop', charm: 'charm', chip: 'chip' } };
   function sfMini() {
     $$('.kl-sub[data-subtab]').forEach(function (b) {
@@ -653,7 +654,7 @@
     // only the open tab's cards are in the page (no hidden duplicate buttons / texts)
     if (isG) {
       $('#klFamGrid').innerHTML = ''; $('#klEmpty').hidden = true; $('#klErr').hidden = !stockErr; $('#klFamCount').textContent = '';
-      $('#klFamTitle').textContent = sfBlock('bracelets', 'colour').label;   // 'Glass Crystal Bracelets' (owner 2 Dec 2026; no 'gradient' near prices, D-002)
+      $('#klFamTitle').textContent = sfBlock('bracelets', 'colour').label;   // 'Crystal Bracelets' (owner 3 Dec 2026; no 'gradient' near prices, D-002)
       if (gridMode !== 'g' || !grid.children.length || lastGSub !== sub.gradient) { gridMode = 'g'; lastGSub = sub.gradient; rerenderGradient(); }
     } else {
       renderFam(vis.indexOf(tab) >= 0);

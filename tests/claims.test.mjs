@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { loadCatalog, resolveSlug, NATURAL_STONE_SKUS, GLASS_CRYSTAL } from '../api/_catalog.js'
 import { renderProductPage, offerFor, productJsonLd, describe } from '../api/_product-page.js'
-import { wordingOk, isCrystalLine, CRYSTAL_LABELS, CRYSTAL_SHORTS, CRYSTAL_KEYS, MATERIAL_BAD } from './fixtures/claims.mjs'
+import { wordingOk, isCrystalLine, CRYSTAL_LABELS, CRYSTAL_SHORTS, CRYSTAL_KEYS, MATERIAL_BAD, STONE_LABELS, STONE_SHORTS, STONE_KEYS } from './fixtures/claims.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const SF = read('../js/storefront.js')
@@ -23,13 +23,16 @@ const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style
 test('the fixture itself: Crystal labels pass, loose crystal / stone / Lux / diamond / stronger claims fail', () => {
   for (const l of CRYSTAL_LABELS) assert.ok(wordingOk(l), l)
   assert.ok(wordingOk('Glass Crystal'))
+  assert.ok(wordingOk('Crystal'), 'phone chip of Crystal Bracelets (owner 3 Dec 2026)')
+  for (const l of STONE_LABELS.concat(STONE_SHORTS)) assert.ok(wordingOk(l), l + ' (owner 3 Dec 2026)')
   assert.ok(wordingOk('Ice Blue Glass Crystal Cobra Bracelet', { crystalLine: true }))
   assert.ok(!wordingOk('Ice Blue Glass Crystal Cobra Bracelet'), 'glass crystal outside a glass-crystal line')
-  for (const s of ['Crystal Bracelet', 'Crystal Chip Necklaces', 'Natural Stone Bracelets', 'Lux Bracelet', 'Diamond Line',
+  for (const s of ['Crystal Bracelet', 'Crystal Chip Necklaces', 'Natural Stone Necklaces', 'Gemstone Bracelets', 'Stone Bracelets', 'Lux Bracelet', 'Diamond Line',
     'Genuine Glass Crystal', 'Swarovski Glass Crystal', 'Quartz Glass Crystal Bead', 'Lead Glass Crystal'])
     assert.ok(!wordingOk(s, { crystalLine: true }), s)
   assert.ok(Object.isFrozen(NATURAL_STONE_SKUS))
-  assert.deepEqual([...NATURAL_STONE_SKUS], [], 'no barcode has a written stone record yet (rows 3 / 9 stay neutral)')
+  // owner 3 Dec 2026: the 13 Double Stretch barcodes (cards.json line 'Stretch Double Bracelet'; 0624 is Cube Bead Stretch, not in it)
+  assert.deepEqual([...NATURAL_STONE_SKUS], ['7114', '7112', '0562', '1369', '0649', '1361', '0626', '0962', '1368', '1366', '1362', '1359', '1358'])
 })
 
 test('(a) titles: every Gradient / Bead Necklace page says "Glass Crystal"; no title says Lux; other titles no crystal / stone', () => {
@@ -84,6 +87,10 @@ test('(d) storefront labels: Crystal names only on the glass-crystal categories;
       assert.equal(crystal, !!(CRYSTAL_KEYS[t] && CRYSTAL_KEYS[t].includes(s.k)), t + '/' + s.k)
       if (crystal) assert.ok(CRYSTAL_LABELS.includes(s.label), s.label)
       assert.doesNotMatch(s.label, /\blux\b|diamond/i, s.label)
+      // owner 3 Dec 2026: 'Stone' wording only on the Double line (label 'Natural Stone Bracelets')
+      const stone = /stone/i.test(s.label + ' ' + (s.short || ''))
+      assert.equal(stone, !!(STONE_KEYS[t] && STONE_KEYS[t].includes(s.k)), t + '/' + s.k + ' stone')
+      if (stone) assert.ok(STONE_LABELS.includes(s.label), s.label)
     }
   }
   // every card under a Crystal group is a glass-crystal line (Bead Necklace); the Gradient keys hold Gradient DB types only
@@ -94,12 +101,16 @@ test('(d) storefront labels: Crystal names only on the glass-crystal categories;
     assert.ok(!CRYSTAL_KEYS.bracelets.includes(core.sfSubOf('bracelets', c.line)), c.barcode + ' a family card never lands in a Crystal group')
   }
   // a Bracelets block names crystal only when it IS the glass-crystal group (2 Dec 2026: Classic + Cobra merged into
-  // 'Glass Crystal Bracelets' / phone 'Crystal'); no stone / gradient / Lux / diamond / natural name on any block
+  // 'Crystal Bracelets' / phone 'Crystal', owner 3 Dec 2026); no gradient / Lux / diamond name on any block; stone / natural
+  // only on the Double block ('Natural Stone' / 'Stone', owner 3 Dec 2026)
   for (const b of core.SF_BLOCKS.bracelets) {
     const crystal = /crystal/i.test(b.label + ' ' + b.short)
     assert.equal(crystal, b.subs.length === 1 && CRYSTAL_KEYS.bracelets.includes(b.subs[0]), b.k)
     if (crystal) { assert.ok(CRYSTAL_LABELS.includes(b.label), b.label); assert.ok(CRYSTAL_SHORTS.includes(b.short), b.short) }
-    assert.doesNotMatch(b.label + ' ' + b.short, /\bstone\b|gradient|\blux\b|diamond|natural/i, b.k)
+    assert.doesNotMatch(b.label + ' ' + b.short, /gradient|\blux\b|diamond/i, b.k)
+    const stone = /stone|natural/i.test(b.label + ' ' + b.short)
+    assert.equal(stone, b.subs.length === 1 && STONE_KEYS.bracelets.includes(b.subs[0]), b.k + ' stone')
+    if (stone) { assert.ok(STONE_LABELS.includes(b.label), b.label); assert.ok(STONE_SHORTS.includes(b.short), b.short) }
   }
-  for (const s of core.SF_SUBS.necklaces.concat(core.SF_SUBS.bracelets)) assert.doesNotMatch(s.label, /\bstone\b|natural/i, s.label)
+  for (const s of core.SF_SUBS.necklaces.concat(core.SF_SUBS.bracelets.filter((x) => !STONE_KEYS.bracelets.includes(x.k)))) assert.doesNotMatch(s.label, /\bstone\b|natural/i, s.label)
 })

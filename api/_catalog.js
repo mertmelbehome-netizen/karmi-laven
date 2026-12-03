@@ -57,7 +57,9 @@ export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace']);
 // "Natural Stone" (K&D 2 Dec 2026): allowed in a customer text ONLY for a barcode listed here, each with a written supplier
 // record naming the stone (DN / invoice / spec line). Empty today: the stone categories keep neutral names
 // ("Double Stretch Bracelets", "Chip Necklaces"). Data, not free text; tests/claims.test.mjs enforces it.
-export const NATURAL_STONE_SKUS = Object.freeze([]);
+// 3 Dec 2026 (owner, Mert's own words: 'double stretch dogaltas olsun ismi'): the Double Stretch line is named Natural Stone; its 13 barcodes
+// (cards.json line 'Stretch Double Bracelet'; 0624 is sold as Cube Bead Stretch and is NOT in it) are the owner-named list.
+export const NATURAL_STONE_SKUS = Object.freeze(['7114', '7112', '0562', '1369', '0649', '1361', '0626', '0962', '1368', '1366', '1362', '1359', '1358']);
 
 /** The product page type of a Gradient Edit DB type (never 'Lux'). */
 export function gradientPageType(type) {
