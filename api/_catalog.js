@@ -46,7 +46,9 @@ export function parseGradientData(html) {
 //   'Bead Necklace' -> 'Glass Crystal Bead Necklace' (K&D 2 Dec 2026, category "Crystal Bead Necklaces"): every title in a
 //   "Crystal" category says GLASS crystal (the beads are glass; never genuine / natural / quartz / Swarovski / lead crystal).
 export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace', 'Crystal Necklace': 'Glass Crystal Necklace' });
-export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace' });
+export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace', '1402': 'Mist Starfish Bead Necklace', '1328': 'Seafoam Starfish Bead Necklace' });
+// K&D #172 F3: 1402 (rough grey pieces) and 1328 (plain opaque round beads) are not glass crystal: no material word in title, no material line
+export const NO_GLASS_FAMILY = Object.freeze(['1402', '1328']);
 // Gradient Edit page type by DB type (K&D 2 Dec 2026, categories "Crystal Colour-Fade / Cobra Bracelets"): the DB types say
 // 'Lux', which never reaches a customer title; the title says "Glass Crystal" instead. index.html DATA `type` is NOT changed.
 export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' });
@@ -94,7 +96,7 @@ export function buildCatalog(gradientRows, cards) {
     const bc = String(c.barcode), name = familyPageName(c);
     seen.add(bc);
     out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: LINE_PAGE_NAME[c.line] || c.line,
-      material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
+      material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
       image: c.photo || null, ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
   return out;

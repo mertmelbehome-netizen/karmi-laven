@@ -608,7 +608,7 @@
   // key -> /img/mini/<file>.jpg (2 Dec 2026: every Bracelets block its own photo; the bracelet files carry a 'bracelets-' prefix
   // because 'charm' is a key on both rows). Necklaces: charm = 6180, chip = 6159.
   var SF_MINI = { bracelets: { 'stretch-all': 'bracelets-stretch', double: 'bracelets-stone', charm: 'bracelets-charm', colour: 'bracelets-colour', bangle: 'bracelets-bangle', sparkle: 'bracelets-sparkle' },
-    necklaces: { drop: 'drop', charm: 'charm', chip: 'chip' } };
+    necklaces: { crystal: 'crystal', drop: 'drop', charm: 'charm', chip: 'chip' } };
   function sfMini() {
     $$('.kl-sub[data-subtab]').forEach(function (b) {
       var m = SF_MINI[b.dataset.subtab], k = b.dataset.sub; if (!m || !m[k] || b.querySelector('.kl-mini') || b.hasAttribute('data-block')) return;   // the desktop line row ('All' = the block) stays text-only
