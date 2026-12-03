@@ -124,6 +124,8 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   SHOW.push(...'6084 1317 1361 0626 0962 1368 1366 1362 1359 1358'.split(' '))
   // 3 Dec 2026 (owner): 7 Bead Necklaces + 13 Crystal Necklaces (6081 held: K&D FIX), 4:5 centre-crops of the K&D-passed renders
   SHOW.push(...'1328 1326 6099 1398 7052 1402 7050 7011 7006 7010 7003 7007 7009 7002 7005 7021 7000 6086 6083 1318'.split(' '))
+  // 3 Dec 2026 (K&D): 6081 Mint Reef, rendered by the same rule set (pixel clean-up of the earlier render, no halo at 3x)
+  SHOW.push('6081')
   // 3 Dec 2026 (owner): 4 Charm + 6 Chip Bead necklaces, same plain-ground render method
   SHOW.push(...'6179 1800 6169 6175 6158 6161 6160 1410 0692 1411'.split(' '))
   assert.ok(!CARDS.some((c) => c.barcode === '6093'), '6093 failed the referees')
