@@ -58,7 +58,6 @@ export const GRADIENT = Object.freeze({
   "7015": "Pale Mint", // Lux Bracelet (round-6 render 3 Dec 2026, own count 18, self-checked; K&D re-check pending)
   "7018": "Bright Aqua", // Lux Bracelet (round-6 render 3 Dec 2026, own count 19 + AB glint, self-checked; K&D re-check pending)
   "1796": "White Daisy", // Lux Cobra Bracelet (render 3 Dec 2026, K&D #174 PASS)
-  "1799": "Aurora Clear", // Lux Bracelet (round-7 render 3 Dec 2026, own counts 14/20, layout 1-1-2 from photo, self-checked; K&D pending)
   "6187": "Peach Pink", // Lux Bracelet (round-7 render 3 Dec 2026, 3 cream starfish, own counts 9/6/6/9, self-checked; K&D pending)
 });
 
