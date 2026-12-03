@@ -1986,6 +1986,7 @@ async function checkout(){
       short.forEach(s=>{ const c=cart.find(x=>String(x.bc)===String(s.bc)); if(c) c.qty=Math.max(0,Number(s.available)||0); });
       cart=cart.filter(c=>c.qty>0); save(); updateBag(); renderCart();
       if(j.error==='not_available') toast(cart.length?'Some items are not available online right now — your bag was updated. Please check it and try again.':NA_TXT,6000);
+      else if(short.some(s=>typeof window.klIsCapped==='function' && window.klIsCapped(s.bc) && Number(s.available)>0)) toast('Some quantities are no longer available online.',6000);   // Gradient online cap lowered a quantity (not a sold-out shade)
       else toast(cart.length?'Some shades just sold out — your bag was updated. Please check it and try again.':'Sorry — those shades just sold out.',6000);
       return;
     }
@@ -2382,7 +2383,7 @@ window.klSfUndo=function(){
 
   function isSold(bc){ bc=String(bc); if(!ladder(bc)) return !(loaded && SELLABLE[bc]>0); return SOLD.has(bc); }
   window.klStockReady=function(){ return loaded; };
-  window.klIsSold=isSold; window.klAvail=function(bc){ bc=String(bc); if(!ladder(bc)) return loaded ? (SELLABLE[bc]||0) : 0; return loaded ? (LIVEQTY[bc] ?? 0) : Infinity; };
+  window.klIsCapped=function(bc){ return !!GCAP[String(bc)]; }; window.klIsSold=isSold; window.klAvail=function(bc){ bc=String(bc); if(!ladder(bc)) return loaded ? (SELLABLE[bc]||0) : 0; return loaded ? (LIVEQTY[bc] ?? 0) : Infinity; };
   window.klPrice=function(bc){ var p=PRICEP[String(bc)]; return p>0 ? p/100 : null; };
   window.klStockQty=function(bc){ var q=LIVEQTY[String(bc)]; return typeof q==='number' ? q : 0; };   // real stock (cap vs sold-out on family cards)
 
