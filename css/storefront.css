@@ -334,7 +334,7 @@ html.kl-v2[data-kl-tab="gradient"] #klFam #klBLines{margin-top:8px}   /* Colour 
 .kl-sub .kl-bt{display:inline}
 @media(max-width:620px){
   html.kl-v2 #klBLines{display:none !important}
-  html.kl-v2 #klBSubs{flex-wrap:nowrap; overflow:visible; gap:4px; align-items:flex-start}
+  html.kl-v2 #klBSubs{flex-wrap:nowrap; overflow:visible; gap:2px; align-items:flex-start}
   html.kl-v2 #klBSubs .kl-sub[data-sub="all"], html.kl-v2 #klNSubs .kl-sub[data-sub="all"]{align-self:center}
   html.kl-v2 #klBSubs .kl-sub{flex:1 1 0; min-width:0; justify-content:center; padding:0 4px; font-size:13px; letter-spacing:0;
     white-space:normal; text-align:center; line-height:1.1}
@@ -431,7 +431,7 @@ html.kl-v2{--kl-mini-r:50%}
 .kl-sub.kl-hasmini .kl-mini img{display:block; width:100%; height:100%; object-fit:cover}
 .kl-sub.kl-hasmini[aria-selected=true]{border-color:transparent; box-shadow:none; text-decoration:underline; text-underline-offset:3px}
 .kl-sub.kl-hasmini[aria-selected=true] .kl-mini{border-color:var(--ink)}
-@media(max-width:620px){html.kl-v2 #klBSubs .kl-sub.kl-hasmini, html.kl-v2 #klNSubs .kl-sub.kl-hasmini{padding:4px 2px; justify-content:flex-start}}
+@media(max-width:620px){html.kl-v2 #klBSubs .kl-sub.kl-hasmini, html.kl-v2 #klNSubs .kl-sub.kl-hasmini{padding:4px 0; justify-content:flex-start}}
 /* 5 necklace buttons at 375 px (All + 4 groups) leave ~61 px per button: the 64 px tile shrinks with it, never overflows */
 @media(max-width:620px){
   html.kl-v2 #klNSubs .kl-sub.kl-hasmini .kl-mini{max-width:100%; height:auto; aspect-ratio:1}

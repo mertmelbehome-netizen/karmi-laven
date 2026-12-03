@@ -1,6 +1,6 @@
 // Gradient Edit into Bracelets (26 Nov 2026): the 8 Gradient cards on sale sit in the Bracelets grid (All) and under the
 // Bracelets sub-chips 'Colour, worn softly' (all 8) / 'Classic' / 'Cobra'; the separate last 'Beaded' chip is gone.
-// 2 Dec 2026 (owner): Classic + Cobra merged into ONE chip 'Glass Crystal Bracelets' (phone 'Crystal'); every old style
+// 2 Dec 2026 (owner): Classic + Cobra merged into ONE chip, owner 3 Dec 2026 'Crystal Bracelets' (phone 'Crystal'); every old style
 // link lands on the whole group. The card meta line stays the collection's brand line 'Colour, worn softly' (SF_TITLE).
 // Komuta 26 Nov (D-002 stands, Mert: 'Gradient kalksin'): no visible 'Gradient' word anywhere; 'Beaded' only as the
 // 'Beaded bracelet' card meta; chip label and card line use exactly the same words. Internally the Gradient Edit stays
@@ -80,7 +80,7 @@ test('no separate chip: the chip bar has no gradient button; Bracelets is always
 
 test('chip label and card line: exactly the same words; no visible "Gradient"; "Beaded" only as the card meta', () => {
   const lbl = core.SF_SUBS.bracelets.filter((x) => /^colour/.test(x.k)).map((x) => x.label)
-  assert.deepEqual(lbl, ['Glass Crystal Bracelets'])   // owner + Komuta 2 Dec 2026: Classic + Cobra = ONE group (K&D allow-list)
+  assert.deepEqual(lbl, ['Crystal Bracelets'])   // owner + Komuta 2 Dec 2026: Classic + Cobra = ONE group; owner 3 Dec 2026: label without 'Glass' (K&D allow-list)
   assert.match(HTML, new RegExp('<div class="sub kl-ged">' + CW + '</div>\\r?\\n\\s*<div class="sub"><span class="d" style="background:\\$\\{d\\.swatch\\}"></span>Beaded bracelet</div>'))
   // the card meta = the collection's brand line (index.html may not say 'crystal': tests/no-crystal); the chip names the group
   assert.equal(HTML.match(/<div class="sub kl-ged">([^<]*)<\/div>/)[1], core.SF_TITLE.gradient, 'card line === the brand line, byte for byte')
@@ -88,7 +88,7 @@ test('chip label and card line: exactly the same words; no visible "Gradient"; "
   assert.match(CSS, /html\.kl-v2 \.cbody \.sub\.kl-ged\{display:block;[^}]*text-transform:none;/, 'shown with the chip\'s capitalisation (the card meta css upper-cases)')
   assert.match(CSS, /html\.kl-v2 #klGSubs\{display:none !important\}/, 'one Bracelets row: the in-panel style row is not shown')
   // the line row is desktop-only and wraps (css: #klBLines hidden on phones, the block row's short labels there);
-  // 2 Dec 2026 owner names ('Double Stretch Bracelets' = 24, 'Glass Crystal Bracelets' = 23) -> the cap follows the longest agreed name
+  // 2 Dec 2026 owner names ('Double Stretch Bracelets' = 24, 'Crystal Bracelets' = 17 after owner 3 Dec 2026) -> the cap follows the longest agreed name
   for (const s of core.SF_SUBS.bracelets) assert.ok(s.label.length <= 29, s.label)
   assert.match(CSS, /html\.kl-v2 #klBLines\{display:none !important\}/)
   // every label the families view can show (chips, titles, styles, pre-paint rows) is free of both words
@@ -115,7 +115,7 @@ test('chip label and card line: exactly the same words; no visible "Gradient"; "
   assert.doesNotMatch(HTML, /<img id="heroImg"[^>]*alt="[^"]*beaded/i, 'hero alt: no Beaded')
 })
 
-test('Bracelets sub-chips: Glass Crystal Bracelets counts exactly the pieces on sale (Classic + Cobra); All = family + them', () => {
+test('Bracelets sub-chips: Crystal Bracelets counts exactly the pieces on sale (Classic + Cobra); All = family + them', () => {
   assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.k), ['stretch', 'charm', 'bangle', 'double', 'sparkle', 'colour'])
   const fam = CARDS.filter((c) => c.tab === 'bracelets').map((c) => ({ line: c.line, ok: true }))
   const grad = DATA.filter((d) => ['Lux Bracelet', 'Lux Cobra Bracelet'].includes(d.type)).map((d) => ({ line: d.type, ok: ON_SALE.includes(d.barcode), sub: gsub(d.type) }))

@@ -81,8 +81,8 @@ test('sub-chips: only sub-categories with >= 1 sellable piece; fewer than 2 = no
   assert.deepEqual(core.sfVisibleSubs('bracelets', [{ line: 'Bangle', ok: true }, { line: 'Stretch Bracelet', ok: false }]), [], 'one sub on sale = no row')
   assert.deepEqual(core.sfVisibleSubs('necklaces', [{ line: 'Bead Necklace', ok: true }]), [])
   // order as the owner listed it; the collection last (Komuta 26 Nov 2026, D-002); owner names 2 Dec 2026 (labels only;
-  // keys = URLs unchanged); 2 Dec 2026: Classic + Cobra = ONE group 'Glass Crystal Bracelets'; Double Stretch stays neutral
-  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.label), ['Stretch Bracelets', 'Charm Bracelets', 'Bangles', 'Double Stretch Bracelets', 'Sparkle Bracelets', 'Glass Crystal Bracelets'])
+  // keys = URLs unchanged); 2 Dec 2026: Classic + Cobra = ONE group; owner 3 Dec 2026: 'Crystal Bracelets', and the Double line is 'Natural Stone Bracelets'
+  assert.deepEqual(core.SF_SUBS.bracelets.map((x) => x.label), ['Stretch Bracelets', 'Charm Bracelets', 'Bangles', 'Natural Stone Bracelets', 'Sparkle Bracelets', 'Crystal Bracelets'])
   // the Gradient chips are never reached by a product line (no family bracelet can land there), only by the Gradient items' own subs
   for (const l of ['Stretch Bracelet', 'Lux Bracelet', 'Lux Cobra Bracelet', 'Charm Bracelet', 'Gradient', 'Beaded', 'Colour', '']) assert.ok(!/^colour/.test(core.sfSubOf('bracelets', l) || ''), l)
   const gs = ['colour']
