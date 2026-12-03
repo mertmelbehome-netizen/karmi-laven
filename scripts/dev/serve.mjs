@@ -28,7 +28,7 @@ const RINGS = has('--rings');
 const ringsTable = () => { const r = JSON.parse(readFileSync(join(ROOT, 'ladders.json'), 'utf8')); r.flat_groups.R.enabled = true; return loadLadders(r).table; };
 const LAD = table ? publicLadders(loadLadders(JSON.parse(readFileSync(join(ROOT, 'tests', 'fixtures', `ladders.${table}.json`), 'utf8'))).table) : RINGS ? publicLadders(ringsTable()) : publicLadders();
 // --rings: M1 group per card line (fixture; the live page gets it from the DB online_group)
-const LINE_GROUP = { 'Stretch Bracelet': 'A', 'Stretch Charm Bracelet': 'B', 'Bead Necklace': 'B', 'Charm Necklace': 'C', 'Chip Bead Necklace': 'C', 'Cube Bead Stretch Bracelet': 'C', 'Stretch Double Bracelet': 'C', Bangle: 'C', 'Hair Claw': 'C', 'Sparkle Line': 'C' };
+const LINE_GROUP = { 'Stretch Bracelet': 'A', 'Stretch Charm Bracelet': 'B', 'Bead Necklace': 'B', 'Crystal Necklace': 'B', 'Charm Necklace': 'C', 'Chip Bead Necklace': 'C', 'Cube Bead Stretch Bracelet': 'C', 'Stretch Double Bracelet': 'C', Bangle: 'C', 'Hair Claw': 'C', 'Sparkle Line': 'C' };
 
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 const DATA = JSON.parse(html.slice(html.indexOf('const DATA=') + 11, html.indexOf('}], PRICE=') + 2));

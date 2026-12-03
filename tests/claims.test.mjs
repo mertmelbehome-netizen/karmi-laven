@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { loadCatalog, resolveSlug, NATURAL_STONE_SKUS, GLASS_CRYSTAL } from '../api/_catalog.js'
 import { renderProductPage, offerFor, productJsonLd, describe } from '../api/_product-page.js'
-import { NO_GLASS_TYPE } from '../api/_catalog.js'
+import { NO_GLASS_TYPE, NO_GLASS_FAMILY } from '../api/_catalog.js'
 import { wordingOk, isCrystalLine, CRYSTAL_LABELS, CRYSTAL_SHORTS, CRYSTAL_KEYS, MATERIAL_BAD, STONE_LABELS, STONE_SHORTS, STONE_KEYS } from './fixtures/claims.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
@@ -23,7 +23,7 @@ const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style
 
 test('the fixture itself: Crystal labels pass, loose crystal / stone / Lux / diamond / stronger claims fail', () => {
   for (const l of CRYSTAL_LABELS) assert.ok(wordingOk(l), l)
-  assert.ok(wordingOk('Glass Crystal'))
+  assert.ok(!wordingOk('Glass Crystal'), 'the old phone chip / glass in a group label is gone (owner 3 Dec 2026)')
   assert.ok(wordingOk('Crystal'), 'phone chip of Crystal Bracelets (owner 3 Dec 2026)')
   for (const l of STONE_LABELS.concat(STONE_SHORTS)) assert.ok(wordingOk(l), l + ' (owner 3 Dec 2026)')
   assert.ok(wordingOk('Ice Blue Glass Crystal Cobra Bracelet', { crystalLine: true }))
@@ -44,7 +44,7 @@ test('(a) titles: every Gradient / Bead Necklace page says "Glass Crystal"; no t
     assert.doesNotMatch(x.name, /\blux\b/i, x.name)
     assert.doesNotMatch(x.type || '', /\blux\b/i, x.barcode)
     assert.ok(wordingOk(x.name, { crystalLine: isCrystalLine(x.line), barcode: x.barcode }), x.name)
-    assert.equal(/glass crystal/i.test(x.name), isCrystalLine(x.line) && !NO_GLASS_TYPE[x.barcode], x.name)   // K&D #170 F1: 1251 (plain opaque round beads) is titled without the material words
+    assert.equal(/glass crystal/i.test(x.name), isCrystalLine(x.line) && !NO_GLASS_TYPE[x.barcode] && !NO_GLASS_FAMILY.includes(x.barcode), x.name)   // K&D #170 F1: 1251 (plain opaque round beads) is titled without the material words
     assert.doesNotMatch(x.path, /-lux-/, x.path)
   }
   assert.equal(by['1268'].name, 'Ice Blue Glass Crystal Cobra Bracelet')
@@ -60,7 +60,7 @@ test('(a) titles: every Gradient / Bead Necklace page says "Glass Crystal"; no t
 })
 
 // K&D #169 F2 (3 Dec 2026): 1413 / 1415 have no 'Glass crystal beads' material line (photo shows faceted + round beads, no supplier record); the title may stay.
-const NO_MAT = new Set(['1413', '1415', '1251', '1258', '1264', '1412', '7025'])
+const NO_MAT = new Set(['1413', '1415', '1251', '1258', '1264', '1412', '7025', '1402', '1328'])   // K&D #172 F3: 1402 rough grey, 1328 plain opaque round: no material word
 test('(b) material line "Glass crystal beads" only on glass-crystal pages; nothing stronger anywhere on any page', () => {
   assert.equal(GLASS_CRYSTAL, 'Glass crystal beads')
   for (const x of CAT) {
@@ -78,8 +78,8 @@ test('(c) meta / OG descriptions add no material claim (the only crystal words a
     const h = renderProductPage(x, offerFor(x, null))
     const metas = [...h.matchAll(/<meta (?:name="description"|property="og:description") content="([^"]*)">/g)].map((m) => m[1])
     assert.equal(metas.length, 2, x.barcode)
-    for (const d of metas) assert.doesNotMatch(d.split(x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
-    assert.doesNotMatch(describe(x).split(x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
+    for (const d of metas) assert.doesNotMatch(d.split(x.name).join(' ').split(x.colour || x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
+    assert.doesNotMatch(describe(x).split(x.name).join(' ').split(x.colour || x.name).join(' '), /crystal|glass|stone|quartz|genuine|natural/i, x.barcode)
   }
 })
 
@@ -116,4 +116,14 @@ test('(d) storefront labels: Crystal names only on the glass-crystal categories;
     if (stone) { assert.ok(STONE_LABELS.includes(b.label), b.label); assert.ok(STONE_SHORTS.includes(b.short), b.short) }
   }
   for (const s of core.SF_SUBS.necklaces.concat(core.SF_SUBS.bracelets.filter((x) => !STONE_KEYS.bracelets.includes(x.k)))) assert.doesNotMatch(s.label, /\bstone\b|natural/i, s.label)
+})
+
+// K&D #172 R2: the 1402 / 1328 pages carry no glass / crystal word anywhere (title, crumbs, type line, material, JSON-LD)
+test('1402 / 1328 pages have no "glass" or "crystal" anywhere', () => {
+  for (const bc of NO_GLASS_FAMILY) {
+    const x = CAT.find((y) => y.barcode === bc)
+    assert.ok(x, bc)
+    const h = renderProductPage(x, offerFor(x, null))
+    assert.doesNotMatch(h, /glass|crystal/i, bc)
+  }
 })

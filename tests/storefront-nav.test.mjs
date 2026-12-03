@@ -443,8 +443,9 @@ test('line labels match the real product (Komuta 23 Nov): 6159 Chip Bead Necklac
   assert.equal(by['6180'].line, 'Charm Necklace'); assert.equal(by['6170'].line, 'Charm Necklace')
   // K-069 ring style names given by the lead (31_rings_ui_spec): 'Stone Chip' / 'Raw Stone Look' describe a look, not a
   // material; this exact pair is the only exception (K&D to confirm before the Rings tab goes live)
+  // 3 Dec 2026 (owner): 'Crystal Necklace' is the new till category line (page title says Glass Crystal, api/_catalog.js)
   const RING_LOOK = /^(Stone Chip|Raw Stone Look) Ring$/
-  for (const c of cards) if (!(c.tab === 'rings' && RING_LOOK.test(c.line))) assert.doesNotMatch(c.line, /stone|onyx|quartz|crystal/i, c.barcode)
+  for (const c of cards) if (!(c.tab === 'rings' && RING_LOOK.test(c.line)) && c.line !== 'Crystal Necklace') assert.doesNotMatch(c.line, /stone|onyx|quartz|crystal/i, c.barcode)
 })
 
 test('og-image.jpg exists (was 404) and is a 1200x630 JPEG; alt has no product or material claim', () => {

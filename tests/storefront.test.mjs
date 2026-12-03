@@ -76,7 +76,7 @@ test('flag OFF: the boot switch loads nothing (no extra request, page as before)
 
 test('flag ON: storefront css + js load; ?sf=families works only on localhost or when the server says preview', () => {
   const on = boot({ storefront: { families: true, sold_out: 'last', refresh_s: 60 }, ladders: LIVE })
-  assert.deepEqual(on.added, ['/css/storefront.css?v=chips3', '/js/storefront.js?v=chips4'])
+  assert.deepEqual(on.added, ['/css/storefront.css?v=chips3', '/js/storefront.js?v=chips6'])
   assert.equal(on.cfg.families, true); assert.equal(on.cfg.progress, false)
   assert.equal(boot({ storefront: { families: false, preview: true } }, 'https://karmi-laven-git-feat-x.vercel.app/?sf=families').cfg.families, true)
   // production (incl. prod's *.vercel.app alias): the server says preview:false -> ?sf= does nothing (Komuta 23 Nov)
@@ -84,7 +84,7 @@ test('flag ON: storefront css + js load; ?sf=families works only on localhost or
   assert.equal(boot({ storefront: { families: false } }, 'https://www.karmilaven.com/?sf=families').cfg, undefined)
   assert.equal(boot({}, 'http://127.0.0.1:8790/?sf=families').cfg.families, true)
   const prog = boot({ storefront: { families: false }, ladders: A })
-  assert.deepEqual(prog.added, ['/js/storefront.js?v=chips4'], 'progress line alone: js only, no new styles')
+  assert.deepEqual(prog.added, ['/js/storefront.js?v=chips6'], 'progress line alone: js only, no new styles')
   assert.equal(prog.cfg.progress, true)
 })
 
@@ -217,7 +217,7 @@ test('cards.json: identity only, safe names, no invented photos, no Gradient bar
     assert.ok(['bracelets', 'necklaces', 'hair', 'rings'].includes(c.tab), c.barcode)
     assert.ok(!seen.has(c.barcode), 'unique ' + c.barcode); seen.add(c.barcode)
     assert.ok(!(c.barcode in GRADIENT), 'not a Gradient barcode ' + c.barcode)
-    assert.ok(!FORBIDDEN.test(c.name) && !FORBIDDEN.test(c.line), c.name)
+    assert.ok(!FORBIDDEN.test(c.name) && !FORBIDDEN.test(c.line === 'Crystal Necklace' ? '' : c.line), c.name)   // 3 Dec 2026: the till line 'Crystal Necklace' (owner category), never a name
     assert.ok(!c.name.includes(' · ') && !c.line.includes(' · '), 'Stripe line separator ' + c.name)
     assert.ok(!('price' in c) && !('price_pence' in c) && !('stock' in c), 'prices/stock come live from /api/stock')
     if (!c.photo_qc) assert.equal(c.photo, null, 'no QC photo => no photo path')

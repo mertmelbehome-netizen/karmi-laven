@@ -11,15 +11,15 @@ import { GRADIENT_PAGE_TYPE, GLASS_CRYSTAL_LINES, NATURAL_STONE_SKUS } from '../
 
 // 2 Dec 2026 (owner + Komuta): the Gradient Edit's Classic + Cobra are ONE group (the retired 'Crystal Colour-Fade Bracelets' /
 // 'Crystal Cobra Bracelets' are no longer labels anywhere); owner 3 Dec 2026: its label is 'Crystal Bracelets' (no 'Glass')
-export const CRYSTAL_LABELS = Object.freeze(['Crystal Bracelets', 'Glass Crystal Bead Necklaces'])
-export const CRYSTAL_SHORTS = Object.freeze(['Glass Crystal', 'Crystal'])   // phone chips: Glass Crystal Bead Necklaces ('Glass Crystal'), Crystal Bracelets ('Crystal')
+export const CRYSTAL_LABELS = Object.freeze(['Crystal Bracelets', 'Crystal Necklaces'])
+export const CRYSTAL_SHORTS = Object.freeze(['Crystal'])   // phone chips: Glass Crystal Bead Necklaces ('Glass Crystal'), Crystal Bracelets ('Crystal')
 // owner 3 Dec 2026 ('double stretch dogaltas olsun ismi'): the Double line label / chip may say Natural Stone, exactly these words
 export const STONE_LABELS = Object.freeze(['Natural Stone', 'Natural Stone Bracelets'])
 export const STONE_SHORTS = Object.freeze(['Stone'])
 // the SF_SUBS / block keys allowed to carry a Stone label
 export const STONE_KEYS = Object.freeze({ bracelets: ['double'] })
 // the SF_SUBS keys allowed to carry a Crystal label (tab -> keys)
-export const CRYSTAL_KEYS = Object.freeze({ bracelets: ['colour'], necklaces: ['drop'] })
+export const CRYSTAL_KEYS = Object.freeze({ bracelets: ['colour'], necklaces: ['crystal'] })
 export const NEVER = /\blux\b|diamond/i
 export const STONE = /\bstone\b/i
 export const MATERIAL_BAD = /gemstone|genuine|natural crystal|quartz|swarovski|\blead\b|real crystal|crystal glass|\bk9\b/i

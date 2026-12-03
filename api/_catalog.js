@@ -45,8 +45,10 @@ export function parseGradientData(html) {
 //   NAME_FIX: one-off names keyed by barcode (6180: "Rose, starfish charm Charm Necklace" said "charm" twice).
 //   'Bead Necklace' -> 'Glass Crystal Bead Necklace' (K&D 2 Dec 2026, category "Crystal Bead Necklaces"): every title in a
 //   "Crystal" category says GLASS crystal (the beads are glass; never genuine / natural / quartz / Swarovski / lead crystal).
-export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace' });
-export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace' });
+export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace', 'Crystal Necklace': 'Glass Crystal Necklace' });
+export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace', '1402': 'Mist Starfish Bead Necklace', '1328': 'Seafoam Starfish Bead Necklace' });
+// K&D #172 F3: 1402 (rough grey pieces) and 1328 (plain opaque round beads) are not glass crystal: no material word in title, no material line
+export const NO_GLASS_FAMILY = Object.freeze(['1402', '1328']);
 // Gradient Edit page type by DB type (K&D 2 Dec 2026, categories "Crystal Colour-Fade / Cobra Bracelets"): the DB types say
 // 'Lux', which never reaches a customer title; the title says "Glass Crystal" instead. index.html DATA `type` is NOT changed.
 export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' });
@@ -55,7 +57,7 @@ export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal
 // K&D #170 F1: 1251 holds only plain opaque round beads, so its title carries no 'Glass Crystal' (type without the material word)
 export const NO_GLASS_TYPE = Object.freeze({ '1251': 'Cobra Bracelet' });
 export const GLASS_CRYSTAL = 'Glass crystal beads';
-export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace']);
+export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace', 'Crystal Necklace']);
 // "Natural Stone" (K&D 2 Dec 2026): allowed in a customer text ONLY for a barcode listed here, each with a written supplier
 // record naming the stone (DN / invoice / spec line). Empty today: the stone categories keep neutral names
 // ("Double Stretch Bracelets", "Chip Necklaces"). Data, not free text; tests/claims.test.mjs enforces it.
@@ -93,8 +95,8 @@ export function buildCatalog(gradientRows, cards) {
     if (!c.photo && !c.tile_sellable) continue;   // "Photo coming" and not sellable: no page (same as the card)
     const bc = String(c.barcode), name = familyPageName(c);
     seen.add(bc);
-    out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: LINE_PAGE_NAME[c.line] || c.line,
-      material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
+    out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: NO_GLASS_FAMILY.indexOf(bc) >= 0 ? c.line : (LINE_PAGE_NAME[c.line] || c.line),   // K&D #172 R2: crumbs / p.line of 1402 / 1328 say plain "Bead Necklace"
+      material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
       image: c.photo || null, ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
   return out;
