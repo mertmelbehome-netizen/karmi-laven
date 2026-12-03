@@ -42,7 +42,7 @@ test('one constant: Crystal Necklaces | Bead Necklaces | Bead Chokers | Charm Ne
 })
 
 test('map: every live necklace card sits in a group by its line; Charm Necklace = charm, Chip Bead Necklace = chip; Bead Necklace = Drop', () => {
-  const want = { 6180: 'charm', 6170: 'charm', 6159: 'chip', 7058: 'drop', 7056: 'drop', 6095: 'drop', 6091: 'drop',
+  const want = { 6180: 'charm', 6170: 'charm', 6159: 'chip', 6179: 'charm', 1800: 'charm', 6169: 'charm', 6175: 'charm', 6158: 'chip', 6161: 'chip', 6160: 'chip', 1410: 'chip', '0692': 'chip', 1411: 'chip', 7058: 'drop', 7056: 'drop', 6095: 'drop', 6091: 'drop',
     6084: 'crystal', 1317: 'crystal', 7011: 'crystal', 7006: 'crystal', 7010: 'crystal', 7003: 'crystal', 7007: 'crystal', 7009: 'crystal', 7002: 'crystal', 7005: 'crystal',
     7021: 'crystal', 7000: 'crystal', 6086: 'crystal', 6083: 'crystal', 1318: 'crystal',
     1328: 'drop', 1326: 'drop', 6099: 'drop', 1398: 'drop', 7052: 'drop', 1402: 'drop', 7050: 'drop' }

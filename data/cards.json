@@ -1788,6 +1788,116 @@
    "photo": "/img/fam/1358.jpg",
    "photo_qc": true,
    "ai_image": true
+  },
+  {
+   "barcode": "6179",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Charm Necklace",
+   "name": "Ivory Starfish",
+   "swatch": "#e8e0d2",
+   "photo": "/img/fam/6179.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1800",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Charm Necklace",
+   "name": "Frost Heart",
+   "swatch": "#dfe6ee",
+   "photo": "/img/fam/1800.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "6169",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Charm Necklace",
+   "name": "Blush Heart",
+   "swatch": "#e6b3bd",
+   "photo": "/img/fam/6169.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "6175",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Charm Necklace",
+   "name": "Violet Starfish",
+   "swatch": "#8a6aa8",
+   "photo": "/img/fam/6175.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "6158",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Chip Bead Necklace",
+   "name": "Smoky Lilac",
+   "swatch": "#6c5a73",
+   "photo": "/img/fam/6158.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "6161",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Chip Bead Necklace",
+   "name": "Glacier Blue",
+   "swatch": "#bcd3e6",
+   "photo": "/img/fam/6161.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "6160",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Chip Bead Necklace",
+   "name": "Petal Pink",
+   "swatch": "#e3a9b5",
+   "photo": "/img/fam/6160.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1410",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Chip Bead Necklace",
+   "name": "Misty Grey",
+   "swatch": "#a9afb5",
+   "photo": "/img/fam/1410.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "0692",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Chip Bead Necklace",
+   "name": "Pine Green",
+   "swatch": "#2f7a54",
+   "photo": "/img/fam/0692.jpg",
+   "photo_qc": true,
+   "ai_image": true
+  },
+  {
+   "barcode": "1411",
+   "tab": "necklaces",
+   "family": "Necklace Lux Stone",
+   "line": "Chip Bead Necklace",
+   "name": "Cloud White",
+   "swatch": "#ece8e0",
+   "photo": "/img/fam/1411.jpg",
+   "photo_qc": true,
+   "ai_image": true
   }
  ]
 }
