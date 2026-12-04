@@ -231,71 +231,45 @@ export async function recordOrder(s, { stripeClient = stripe } = {}) {
   return row;
 }
 
-// Reverse a Stripe refund into ops v2: stock return + order status='refunded'/'partial_refund'.
+// Tell ops v2 about a Stripe refund: the order becomes 'refunded', a part refund leaves a note on it. No stock moves from
+// here, ops only wants the session, the charge and the total refunded so far (ops-v2 #1200).
+// Throws when ops did not save it: the handler then answers 500 and Stripe sends the event again (up to 3 days). Before,
+// a refused or lost call was ignored, the order stayed 'paid' and could be packed and sent after the refund. Sending it
+// twice is safe: ops writes one note line per charge and state.
 // charge object: https://stripe.com/docs/api/charges/object
-async function handleRefund(charge) {
-  const appUrl = process.env.OPS_APP_URL;
-  const secret = process.env.WEBHOOK_SECRET;
-  if (!appUrl || !secret) return;
+export const REFUND_TIMEOUT_MS = 8000;
 
-  // Resolve the checkout session from the charge's payment_intent.
-  // Charges on a checkout session have metadata.stripe_session_id or we look it
-  // up via the payment_intent.
+export async function handleRefund(charge, { stripeClient = stripe } = {}) {
+  // Resolve the checkout session: charge metadata, then the payment intent, then a search by payment intent.
+  // A Stripe error is thrown on purpose: "could not look" is not "no order".
   let sessionId = charge.metadata && charge.metadata.stripe_session_id;
   if (!sessionId && charge.payment_intent) {
-    try {
-      const pi = await stripe.paymentIntents.retrieve(charge.payment_intent, { expand: ['latest_charge'] });
-      // Checkout sessions store the session id in the payment_intent metadata (added by checkout.js)
-      sessionId = (pi.metadata && pi.metadata.stripe_session_id) || null;
-      if (!sessionId) {
-        // Last resort: search recent checkout sessions for this payment_intent
-        const sessions = await stripe.checkout.sessions.list({ payment_intent: charge.payment_intent, limit: 1 });
-        sessionId = sessions.data[0] && sessions.data[0].id;
-      }
-    } catch(e) { /* non-fatal */ }
+    const pi = await stripeClient.paymentIntents.retrieve(charge.payment_intent);
+    sessionId = (pi.metadata && pi.metadata.stripe_session_id) || null;
+    if (!sessionId) {
+      const sessions = await stripeClient.checkout.sessions.list({ payment_intent: charge.payment_intent, limit: 1 });
+      sessionId = (sessions.data[0] && sessions.data[0].id) || null;
+    }
   }
-  if (!sessionId) return; // can't tie back to order — skip
+  if (!sessionId) return { skipped: 'no checkout session' }; // not a website order
 
-  // Reconstruct line items from the original session so we know per-barcode qty.
-  let lineItems = [];
-  try {
-    const li = await stripe.checkout.sessions.listLineItems(sessionId, { limit: 100, expand: ['data.price.product'] });
-    lineItems = li.data || [];
-  } catch(e) { /* fall through — ops will use stored order.items */ }
+  const appUrl = process.env.OPS_APP_URL, secret = process.env.WEBHOOK_SECRET;
+  if (!appUrl || !secret) throw new Error('OPS_APP_URL or WEBHOOK_SECRET not set');
 
-  const byBc = new Map();
-  for (const li of lineItems) {
-    const desc = li.description || '';
-    const sep = desc.indexOf(' · ');
-    const pm = (li.price && li.price.product && li.price.product.metadata) || {};
-    const bc = pm.bc ? String(pm.bc).trim() : (sep > 0 ? desc.slice(0, sep).trim() : '');
-    const name = pm.bc ? desc : (sep > 0 ? desc.slice(sep + 3).trim() : desc);
-    const qty = li.quantity || 1;
-    const revenue = (li.amount_total || 0) / 100;
-    const k = bc || name;
-    const e = byBc.get(k) || { bc, name, qty: 0, revenue: 0 };
-    e.qty += qty; e.revenue = Math.round((e.revenue + revenue) * 100) / 100;
-    byBc.set(k, e);
-  }
-  const items = [...byBc.values()];
-
-  const refundAmount = (charge.amount_refunded || 0) / 100;
-
-  try {
-    await fetch(`${appUrl}/api/orders/refund`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${secret}`,
-      },
-      body: JSON.stringify({
-        stripe_session_id: sessionId,
-        charge_id: charge.id,
-        items: items.length ? items : undefined, // undefined → ops uses order.items
-        refund_amount: refundAmount,
-      }),
-    });
-  } catch(e) { /* swallow — Stripe will retry the webhook */ }
+  const resp = await fetch(`${appUrl}/api/orders/refund`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${secret}` },
+    body: JSON.stringify({
+      stripe_session_id: sessionId,
+      charge_id: charge.id,
+      refund_amount: (charge.amount_refunded || 0) / 100,
+    }),
+    signal: AbortSignal.timeout(REFUND_TIMEOUT_MS),
+  });
+  const answer = await resp.json().catch(() => null);
+  if (!resp.ok || !answer || answer.ok !== true) throw new Error(`ops refund answered ${resp.status}`);
+  if (answer.warning) console.warn('[stripe-webhook] refund:', answer.warning, sessionId);
+  return answer;
 }
 
 // Order paid after the Christmas cut-off or beyond the 13–15 Dec total (command centre, 22 Nov): NO automatic refund.
@@ -501,14 +475,15 @@ return async function handler(req, res) {
     }
   }
 
-  // ── charge.refunded → reverse stock + mark order refunded in ops v2 ──────────
-  // Fires on every Stripe refund (full or partial). We forward the charge's
-  // payment_intent → resolve session_id from the charge object, pass line items
-  // (reconstructed from the original session) to the ops refund endpoint.
-  // The ops RPC fn_online_refund_event is idempotent — same charge_id+barcode
-  // can be sent multiple times safely.
+  // ── charge.refunded → the order is marked refunded in ops v2 (full or part refund) ──
   if (event.type === 'charge.refunded') {
-    await handleRefund(event.data.object);
+    try {
+      await handleRefund(event.data.object, { stripeClient });
+    } catch (e) {
+      console.error('[stripe-webhook] refund NOT saved, asking Stripe to retry:', event.data.object.id, e.message);
+      await opsAgentRun({ routine: 'karmi:webhook-refund', status: 'error', meta: { charge_id: event.data.object.id, error: e.message } });
+      return res.status(500).json({ error: 'refund not saved, retry' });
+    }
   }
 
   // ── checkout.session.expired → free the online caps reservation early (it also expires on its own after 40 min).

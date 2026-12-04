@@ -86,7 +86,7 @@ per-order barcode breakdown, customer email/phone/address (on paid orders).
    hide/disable sold-out colours; stop overselling.
 4. **Shipping email + tracking** — add `tracking_number` to `online_orders`; on
    "Siparişi Tamamla" send branded "order shipped" email (Zoho) to the customer.
-5. **Refund sync** — Stripe `charge.refunded` webhook → ops v2 `refund` movement (stock back).
+5. **Refund sync** — Stripe `charge.refunded` webhook → the order is marked refunded in ops v2 (stock comes back when a manager says the pieces are back). If ops does not save it, the webhook answers 500 and Stripe sends it again.
 
 **P3 — growth**
 6. **Newsletter capture** (footer email field) → list (Supabase/Zoho/Mailchimp).
