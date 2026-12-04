@@ -118,6 +118,8 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   SHOW.push(...'1470 1133 1480 0649 1848 1849 1850 1851 1852 1858 1859 1860 1863 1865 1864 1854'.split(' '))
   // 30 Nov 2026 (Komuta: names decided by Komuta, K&D-checked): the 7 former placeholder-named cards, now real names (Aqua Clover, Lilac Maple Leaf, Lilac & Pink Starfish, Ice Blue Butterfly, Mint Leaf, Marble Green, Marble Green & Amber)
   SHOW.push(...'2025 2003 2007 2026 2030 0562 1369'.split(' '))
+  // 4 Dec 2026 (Mert): the 5 hair claws get the product-only render too
+  SHOW.push(...'03010013 03010035 03010009 03010025 03010002'.split(' '))
   // 2 Dec 2026 (Mert: same rule set for every card image): 5 new Bangles + 2 Stretch Bracelets rendered from their ops photos (product-only, champagne satin, no label), ai_image true
   SHOW.push(...'80041 80029 80042 80033 80031 1372 1371'.split(' '))
   SHOW.push(...'0999 1018 81028 81050 81048'.split(' '))
