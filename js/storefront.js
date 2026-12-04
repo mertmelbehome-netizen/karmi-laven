@@ -741,7 +741,7 @@
     var line = sfPriceLine(c.barcode, window), key = sfPoolKey(L(), !!c.grad, line.p), w = window.klWindow, R = isRing(c.barcode) ? ringTexts() : null;
     return sfFamCard(c, st, { line: line, badge: sfFromBadge(L(), key), ship: R ? R.ship : cardShipText(), shipKey: R ? 'ringship' : null, note: R ? R.design : null, dis: stockErr,
       full: inBag(c.barcode) >= (window.klAvail ? window.klAvail(c.barcode) : 0),
-      why: w && w.open === false ? (w.message || 'Online orders are closed right now.') : 'This piece is fully reserved for now.' });
+      why: w && w.open === false ? (w.message || 'Online orders are closed right now.') : (window.klAvail && window.klAvail(c.barcode) > 0 ? 'This piece is fully reserved for now.' : 'Not available online right now.') });
   }
   function renderFam(has) {
     if (tab === 'gifts') return renderGifts(has);
