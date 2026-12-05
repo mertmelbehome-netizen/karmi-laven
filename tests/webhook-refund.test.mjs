@@ -56,7 +56,7 @@ test('ops refuses, fails, is lost or answers something else: 500 and one error r
     const r = await refund(o)
     assert.equal(r.status, 500, JSON.stringify(o))
     assert.equal(r.runs.length, 1)
-    assert.equal(r.runs[0].body.routine, 'karmi:webhook-refund')
+    assert.equal(r.runs[0].body.routine, 'adhoc:karmi-webhook-refund')
     assert.equal(r.runs[0].body.meta.charge_id, 'ch_1')
   }
 })
