@@ -4,7 +4,7 @@
 //   anything else -> 404 page
 // No import.meta (Vercel compiles api/*.js to CommonJS: import.meta once took checkout down).
 import { loadCatalog, resolveSlug } from './_catalog.js';
-import { offerFor, renderProductPage, renderNotFound } from './_product-page.js';
+import { offerFor, renderProductPage, renderNotFound, relatedItems } from './_product-page.js';
 import { liveStock } from './_live.js';
 
 let deps = { catalog: () => loadCatalog(), live: liveStock };
@@ -28,5 +28,5 @@ export default async function handler(req, res) {
   const offer = offerFor(hit.item, live);
   // stock is not second-critical (api/stock: 30 s); a page without live data is retried soon
   res.setHeader('Cache-Control', offer.known ? 'public, s-maxage=120, stale-while-revalidate=600' : 'public, s-maxage=30');
-  return res.status(200).send(renderProductPage(hit.item, offer));
+  return res.status(200).send(renderProductPage(hit.item, offer, relatedItems(hit.item, deps.catalog())));
 }

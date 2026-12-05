@@ -12,7 +12,7 @@ import { pageFns, pageData } from './fixtures/page-snapshot.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const HTML = read('../index.html')
-const visible = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
+const visible = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/href="\/p\/[^"]*"/g, ' ')   // 5 Dec 2026 (SEO PR-1): product-page URLs are addresses, not copy; their slugs carry the product name (K&D allow-list on the pages)
 
 test('no "crystal" in visible index.html (outside <script>/<style>), incl. meta/alt attributes; no "designed" claim', () => {
   assert.doesNotMatch(visible(HTML), /crystal/i)
