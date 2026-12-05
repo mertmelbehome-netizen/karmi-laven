@@ -215,7 +215,7 @@ test('hair and rings: no photos, so no gallery in any state (no gallery image be
 // ---------- 4. Gradient modal + page wiring ----------
 
 test('modal: #mImg and the openModal(bc) card text unchanged (index.html parses them); gallery only with 2+ QC photos', () => {
-  assert.equal(count(HTML, /<div class="mimg"><img id="mImg" alt="product"><\/div>/g), 1, 'static modal markup as before')
+  assert.equal(count(HTML, /<div class="mimg"><img id="mImg" alt=""><\/div>/g), 1, 'static modal markup as before')
   assert.match(HTML, /<div class="imgwrap" onclick="openModal\('\$\{d\.barcode\}'\)">/)
   assert.match(HTML, /iw\.getAttribute\('onclick'\)\|\|''\)\.match\(\/'\(\[\^'\]\+\)'\/\)/, 'm1ApplyPage barcode parse')
   assert.match(HTML, /iw0\.getAttribute\('onclick'\)\|\|''\)\.match\(\/'\(\[\^'\]\+\)'\/\)/, 'applyAll barcode parse')

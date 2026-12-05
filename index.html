@@ -574,7 +574,7 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Karmi Laven">
 <meta property="og:url" content="https://www.karmilaven.com/">
-<meta property="og:title" content="Karmi Laven — Bracelets &amp; Necklaces · Colour, worn softly · from £1.50 each when you buy any 10+ items">
+<meta property="og:title" content="Karmi Laven — Bracelets &amp; Necklaces · Colour, worn softly">
 <meta property="og:description" content="Faceted bead shades — find your colour. £3.99 UK delivery, free on orders of £30 or more.">
 <meta property="og:image" content="https://www.karmilaven.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -582,7 +582,7 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
 <meta property="og:image:alt" content="Karmi Laven: colour, worn softly. Bracelets and necklaces.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@karmilaven">
-<meta name="twitter:title" content="Karmi Laven — Bracelets &amp; Necklaces · Colour, worn softly · from £1.50 each when you buy any 10+ items">
+<meta name="twitter:title" content="Karmi Laven — Bracelets &amp; Necklaces · Colour, worn softly">
 <meta name="twitter:description" content="Faceted bead shades. Find your colour. £3.99 UK delivery, free on orders of £30 or more.">
 <meta name="twitter:image" content="https://www.karmilaven.com/og-image.jpg">
 </head>
@@ -614,7 +614,7 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
 <section class="kl-hs" id="klHero" role="region" aria-roledescription="carousel" aria-label="Offer and collections" data-kl-car>
   <div class="kl-track" aria-live="polite">
     <div class="kl-slide kl-hs-s1" role="group" aria-roledescription="slide" aria-label="1 of 3">
-      <img src="/img/gradient/1268.jpg" width="900" height="794" loading="eager" fetchpriority="high" decoding="async" alt="Karmi Laven bracelet, worn">
+      <img src="/img/gradient/1268.jpg" width="900" height="794" loading="eager" fetchpriority="high" decoding="async" alt="Ice Blue bracelet, worn">
       <div class="kl-hs-panel">
         <p class="kl-hs-offer" data-kl-m1="bar"><b class="bm-pct">Instant 70% off</b> <span class="bm-when">when you buy any 10+ items</span> <span class="bm-from">From £1.50 each</span> <span class="bm-how">No code needed.</span></p>
         <div class="kl-hp" id="klHeroPrice"><div class="kl-hp-single">Single pieces £5 / £8 / £13</div><div class="kl-hp-dlv" data-kl="ship">£3.99 UK delivery, free on orders of £30 or more</div></div>
@@ -651,7 +651,7 @@ body.has-bar{padding-bottom:var(--bar-h,84px)} html.has-bar{scroll-padding-botto
     <div class="spectrum fadein d4" id="spectrum"></div>
   </div>
   <div class="hero-img fadein d2">
-    <img id="heroImg" src="/img/gradient/1268.jpg" fetchpriority="high" decoding="async" alt="Karmi Laven bracelet, worn">
+    <img id="heroImg" src="/img/gradient/1268.jpg" fetchpriority="high" decoding="async" alt="Ice Blue bracelet, worn">
     <div class="cap"><div class="n" id="heroName">Ice Blue</div><div class="s">Colour, worn softly</div></div>
   </div>
 </header>
@@ -1006,7 +1006,7 @@ try{ if(window.__klSfPre&&window.klSfL){ klSfL.sfLayout(document, null, klSfL.vi
 <div class="ovl" id="ovl"></div>
 
 <div class="modal" id="modal">
-  <div class="mimg"><img id="mImg" alt="product"></div>
+  <div class="mimg"><img id="mImg" alt=""></div>
   <div class="mbody">
     <button class="mclose" onclick="closeModal()" aria-label="Close">✕</button>
     <div class="meyebrow"><span class="d" id="mDot"></span>Karmi Laven · Colour, worn softly</div>
@@ -1211,7 +1211,7 @@ function klPreSold(){   // before the first live answer only; never after it
 }
 document.getElementById('spectrum').style.background='linear-gradient(90deg,'+DATA.map(d=>d.swatch).join(',')+')';
 // hero = 1268 Ice Blue: the only Gradient render that passed 2 independent referees (23 Nov); 1074 has no real photo to verify
-const hero=DATA.find(d=>d.barcode==='1268')||DATA[0]; document.getElementById('heroImg').src=hero.img; document.getElementById('heroName').textContent=hero.color_en;
+const hero=DATA.find(d=>d.barcode==='1268')||DATA[0]; document.getElementById('heroImg').src=hero.img; document.getElementById('heroImg').alt=imgAlt(hero); document.getElementById('heroName').textContent=hero.color_en;
 
 const seen=new Set(), colours=[];
 DATA.filter(d=>LADDER_TYPES.indexOf(d.type)>=0).forEach(d=>{if(!seen.has(d.color_en)){seen.add(d.color_en);colours.push({name:d.color_en,hex:d.swatch,bc:d.barcode,img:d.img});}});
@@ -2181,7 +2181,7 @@ var SHOW_REVIEWS = false;
 {
   "@context": "https://schema.org/",
   "@graph": [
-    { "@type": "Organization", "@id": "https://www.karmilaven.com/#org", "name": "Karmi Laven", "url": "https://www.karmilaven.com/", "email": "hello@karmilaven.com", "parentOrganization": { "@type": "Organization", "name": "Melbe Home UK Ltd" }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "GB", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility", "merchantReturnLink": "https://www.karmilaven.com/shipping-returns.html#returns" } },
+    { "@type": "Organization", "@id": "https://www.karmilaven.com/#org", "name": "Karmi Laven", "url": "https://www.karmilaven.com/", "email": "hello@karmilaven.com", "sameAs": ["https://www.instagram.com/karmilaven/"], "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": "hello@karmilaven.com", "areaServed": "GB", "availableLanguage": "en-GB" }, "parentOrganization": { "@type": "Organization", "name": "Melbe Home UK Ltd" }, "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "GB", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility", "merchantReturnLink": "https://www.karmilaven.com/shipping-returns.html#returns" } },
     { "@type": "WebSite", "@id": "https://www.karmilaven.com/#site", "name": "Karmi Laven", "url": "https://www.karmilaven.com/", "inLanguage": "en-GB", "publisher": { "@id": "https://www.karmilaven.com/#org" } }
   ]
 }

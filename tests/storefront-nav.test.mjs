@@ -422,7 +422,7 @@ test('G9 exception: 1470 stays sellable as a colour tile; modal + bag thumbnail 
   assert.equal(c.tile_sellable, true)
   assert.match(SF, /photoOk: !!\(c\.photo && c\.photo_qc\) \|\| \(c\.tab !== 'rings' && c\.tile_sellable === true\),/)   // rings: photo first (K-069)
   assert.match(SF, /aria-label="' \+ sfEsc\(c\.name\) \+ ' colour tile, not a photo"/)
-  assert.doesNotMatch(html, /<img id="mImg" alt="product">[\s\S]*?mi\.alt=undefined/)
+  assert.doesNotMatch(html, /<img id="mImg" alt="">[\s\S]*?mi\.alt=undefined/)
   assert.match(html, /mi\.alt=imgAlt\(d\);/)
   assert.match(html, /<img src="\$\{d\.img\}" alt="\$\{imgAlt\(d\)\}">/)
   const imgAlt = new Function(html.match(/function imgAlt\(d\)\{[^\n]*\}/)[0] + '; return imgAlt;')()
