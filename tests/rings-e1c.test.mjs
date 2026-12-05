@@ -141,8 +141,11 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // re-pinned 1 Dec 2026 ON PURPOSE (feat/merchant-return-policy, Google Merchant): the only change in record(OFF) is the JSON-LD block
 // (hasMerchantReturnPolicy + shipping deliveryTime added to the AggregateOffer); every visible text unchanged (index.html diff = +15/-1 lines inside the ld+json script)
 // re-pinned 1 Dec 2026 ON PURPOSE again (feat/jsonld-org-policy, K&D N1): hasMerchantReturnPolicy also on the Organization node; JSON-LD only, no visible text change
-const PIN_OFF = 'addd98917e1a27431ba1cbaed32f9eaadd28c43396100d096804e2fb6b88c061'
-const PIN_FALLBACK = 'addd98917e1a27431ba1cbaed32f9eaadd28c43396100d096804e2fb6b88c061'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned 5 Dec 2026 ON PURPOSE (SEO PR-2, O&W list 5 Dec): diffed record(OFF) against origin/master ca8a8af on LF files: the ONLY
+// changes are og:title + twitter:title (= the page title, without ' · from £1.50 each when you buy any 10+ items') and the
+// Organization JSON-LD (sameAs Instagram + contactPoint); meta description, every visible text, price, bag line and hint byte-identical
+const PIN_OFF = '6b70f5c9d7f43997454827e102ffc0a9fc2a9d466f29df1850b5ac8b7a299d79'
+const PIN_FALLBACK = '6b70f5c9d7f43997454827e102ffc0a9fc2a9d466f29df1850b5ac8b7a299d79'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)

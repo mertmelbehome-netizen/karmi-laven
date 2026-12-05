@@ -57,7 +57,7 @@ test('modal: add button + "14-day returns" link in one bar, pinned to the modal 
   assert.match(HTML, /\.modal \.mimg\{height:45vh; width:auto; max-width:100%; aspect-ratio:4\/5; justify-self:center\}/)
   assert.match(HTML, /\.modal \.madd-bar\{position:sticky; bottom:0;/)
   assert.match(HTML, /\.modal \.mret\{[^}]*min-height:44px; font-size:13px/)
-  assert.match(HTML, /<img id="mImg" alt="product">/, 'gallery #97 hook kept')
+  assert.match(HTML, /<img id="mImg" alt="">/, 'gallery #97 hook kept')
   // the returns link lands on the real returns text, and the period it names is the page's own
   const SR = read('../shipping-returns.html')
   assert.match(SR, /<h2 id="returns">Returns &amp; Refunds<\/h2>/)
