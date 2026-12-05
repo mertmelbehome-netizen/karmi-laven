@@ -238,6 +238,8 @@ export async function recordOrder(s, { stripeClient = stripe } = {}) {
 // twice is safe: ops writes one note line per charge and state.
 // charge object: https://stripe.com/docs/api/charges/object
 export const REFUND_TIMEOUT_MS = 8000;
+// A refund for an order ops does not know yet is sent again while the charge is younger than this.
+const ORDER_WAIT_MS = 3 * 24 * 3600 * 1000;
 
 export async function handleRefund(charge, { stripeClient = stripe } = {}) {
   // Resolve the checkout session: charge metadata, then the payment intent, then a search by payment intent.
@@ -269,6 +271,14 @@ export async function handleRefund(charge, { stripeClient = stripe } = {}) {
   const answer = await resp.json().catch(() => null);
   if (!resp.ok || !answer || answer.ok !== true) throw new Error(`ops refund answered ${resp.status}`);
   if (answer.warning) console.warn('[stripe-webhook] refund:', answer.warning, sessionId);
+  if (answer.warning === 'order_not_found') {
+    // The order itself may still be waiting for a Stripe retry of checkout.session.completed: while the charge is
+    // young, ask Stripe to send the refund again (Stripe retries for up to 3 days). An older one is written down for
+    // the ops health check (karmi_refund_not_saved) instead of being dropped without a trace.
+    const young = charge.created && Date.now() - charge.created * 1000 < ORDER_WAIT_MS;
+    if (young) throw new Error('ops does not know the order yet');
+    await opsAgentRun({ routine: 'karmi:webhook-refund', status: 'error', meta: { charge_id: charge.id, error: 'order_not_found' } });
+  }
   return answer;
 }
 
