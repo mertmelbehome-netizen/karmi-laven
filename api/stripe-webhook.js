@@ -277,7 +277,7 @@ export async function handleRefund(charge, { stripeClient = stripe } = {}) {
     // the ops health check (karmi_refund_not_saved) instead of being dropped without a trace.
     const young = charge.created && Date.now() - charge.created * 1000 < ORDER_WAIT_MS;
     if (young) throw new Error('ops does not know the order yet');
-    await opsAgentRun({ routine: 'karmi:webhook-refund', status: 'error', meta: { charge_id: charge.id, error: 'order_not_found' } });
+    await opsAgentRun({ routine: 'adhoc:karmi-webhook-refund', status: 'error', meta: { charge_id: charge.id, error: 'order_not_found' } });
   }
   return answer;
 }
@@ -491,7 +491,7 @@ return async function handler(req, res) {
       await handleRefund(event.data.object, { stripeClient });
     } catch (e) {
       console.error('[stripe-webhook] refund NOT saved, asking Stripe to retry:', event.data.object.id, e.message);
-      await opsAgentRun({ routine: 'karmi:webhook-refund', status: 'error', meta: { charge_id: event.data.object.id, error: e.message } });
+      await opsAgentRun({ routine: 'adhoc:karmi-webhook-refund', status: 'error', meta: { charge_id: event.data.object.id, error: e.message } });
       return res.status(500).json({ error: 'refund not saved, retry' });
     }
   }
