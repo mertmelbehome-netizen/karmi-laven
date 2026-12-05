@@ -58,6 +58,7 @@ test('ops refuses, fails, is lost or answers something else: 500 and one error r
     assert.equal(r.runs.length, 1)
     assert.equal(r.runs[0].body.routine, 'adhoc:karmi-webhook-refund')
     assert.equal(r.runs[0].body.meta.charge_id, 'ch_1')
+    assert.equal(r.runs[0].body.meta.refund_amount, 5.99, 'the running refunded total, so ops can tell a second refund from the first')
   }
 })
 
@@ -88,7 +89,7 @@ test('an order ops does not know yet: a young charge is sent again, an older one
     r = await refund({ charge, ops: unknown })
     assert.equal(r.status, 200)
     assert.equal(r.runs.length, 1)
-    assert.deepEqual(r.runs[0].body.meta, { charge_id: 'ch_1', error: 'order_not_found' })
+    assert.deepEqual(r.runs[0].body.meta, { charge_id: 'ch_1', error: 'order_not_found', refund_amount: 5.99 })
   }
   r = await refund({ charge: at(0.1) })
   assert.equal(r.status, 200, 'a young charge of a known order is saved at once')
