@@ -183,6 +183,7 @@ function loadGroupTable(raw) {
  * changes them; ring texts are added by the page on purpose (Rings tab).
  *   "flat_groups": { "R": { "label": "Rings", "unit_name": "ring", "each": 400, "min_qty": 5,
  *                           "counts_to_tier": false, "counts_to_free_shipping": true, "enabled": false } }
+ * A dark group may have "each": null (no price yet, e.g. the gift box G of 5 Dec 2026); it can only be enabled with a price.
  */
 function loadFlatGroups(rawFlat, groups, maxUnits) {
   const fl = rawFlat === undefined || rawFlat === null ? {} : rawFlat;
@@ -194,7 +195,9 @@ function loadFlatGroups(rawFlat, groups, maxUnits) {
     if (Object.prototype.hasOwnProperty.call(groups, k)) throw new Error(`${where}: key is also a ladder group`);
     if (!isObj(f)) throw new Error(`${where} is not an object`);
     if (typeof f.enabled !== 'boolean') throw new Error(`${where}: enabled must be true or false`);
-    if (!isPosInt(f.each)) throw new Error(`${where}: each must be a positive integer (pence)`);
+    // each: null is allowed ONLY while the group ships dark (5 Dec 2026, gift box G: no price in any file before the owner's list);
+    // enabling a group without a price makes the table invalid = fail closed.
+    if (!(f.each === null && f.enabled === false) && !isPosInt(f.each)) throw new Error(`${where}: each must be a positive integer (pence)${f.each === null ? ' before enabled: true' : ''}`);
     if (!Number.isInteger(f.min_qty) || f.min_qty < 1 || f.min_qty > maxUnits) throw new Error(`${where}: min_qty must be 1..${maxUnits}`);
     if (f.counts_to_tier !== false) throw new Error(`${where}: counts_to_tier must be false (true is not implemented)`);
     if (typeof f.counts_to_free_shipping !== 'boolean') throw new Error(`${where}: counts_to_free_shipping must be true or false`);
