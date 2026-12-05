@@ -863,7 +863,7 @@ test('webhook handler: test-mode guard, live regression, forged body, no-barcode
     r = await send(createWebhookHandler({ stripe: mk([{ description: 'Mystery', quantity: 1, amount_total: 599, price: { product: {} } }]) }), event(true))
     assert.equal(r.status, 200)
     const run = calls.find((c) => c.url.endsWith('/rest/v1/agent_runs'))
-    assert.deepEqual(run.body, { routine: 'karmi:webhook-no-bc', status: 'error', meta: { session_id: 'cs_live_1', name: 'Mystery' } })
+    assert.deepEqual(run.body, { routine: 'adhoc:karmi-webhook-no-bc', status: 'error', meta: { session_id: 'cs_live_1', name: 'Mystery' } })
     const alert = calls.find((c) => c.url === 'https://ops.test/api/orders/notify')
     assert.equal(alert.body.detail, 'Online order line without a barcode: Mystery (session cs_live_1)')
     assert.ok(!JSON.stringify(alert.body).includes('buyer@example.com'))
