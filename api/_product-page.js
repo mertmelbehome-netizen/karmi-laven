@@ -122,6 +122,7 @@ header{padding:22px 0;text-align:center}
 header a{font-family:'Herr Von Muellerhoff',cursive;font-size:48px;color:#34302a;text-decoration:none;line-height:.9}
 nav.crumbs{font-size:12px;letter-spacing:.08em;color:#766d5e;margin:6px 0 18px}
 nav.crumbs a{color:#85672f;text-decoration:none}
+nav.more{font-size:13px;line-height:1.9;color:#766d5e;padding-bottom:30px}nav.more h2{font-size:15px;margin:0 0 6px}nav.more a{color:#85672f;text-decoration:none}
 .pdp{display:grid;grid-template-columns:1fr;gap:24px;padding-bottom:40px}
 @media(min-width:760px){.pdp{grid-template-columns:1fr 1fr;gap:40px}}
 .pimg img,.pimg .tile{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;background:#fffefb}
@@ -168,7 +169,15 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 }
 
 /** The product page. */
-export function renderProductPage(item, offer) {
+/** Up to n other pages of the same product type (plain links; the page graph for crawlers). Identity only: no price, no stock. */
+export function relatedItems(item, list, n = 8) {
+  const same = (list || []).filter((x) => x.barcode !== item.barcode && x.tab === item.tab && (x.type || x.line) === (item.type || item.line));
+  const at = same.findIndex((x) => x.barcode > item.barcode);
+  const rot = at < 0 ? same : same.slice(at).concat(same.slice(0, at));   // start after this item: every page gets a different set
+  return rot.slice(0, n);
+}
+
+export function renderProductPage(item, offer, related = []) {
   const canonical = SITE + item.path;
   const sold = offer.known && offer.pricePence;
   const noindex = offer.known && !offer.pricePence;   // not sold online: page answers, but stays out of the index
@@ -204,7 +213,8 @@ ${item.material ? `<p class="mat">${esc(item.material)}</p>\n` : ''}${priceHtml}
 <a class="cta" href="/">Shop this piece</a>
 </div>
 </article>
-</main>
+${related.length ? `<nav class="more" aria-label="More ${esc(item.type || item.line)}s"><h2>More ${esc(item.type || item.line)}s</h2><p>${related.map((x) => `<a href="${esc(x.path)}">${esc(x.name)}</a>`).join(' · ')}</p></nav>
+` : ''}</main>
 ${footerHtml(sold ? offer.ship : null)}
 </body>
 </html>
