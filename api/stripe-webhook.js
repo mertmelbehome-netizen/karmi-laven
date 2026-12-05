@@ -112,7 +112,7 @@ export async function recordOrder(s, { stripeClient = stripe } = {}) {
   // stock: keep the order, log loudly so it is fixed by hand.
   for (const it of items) if (!it.bc) {
     console.warn('[stripe-webhook] line item without a barcode (no metadata.bc, no legacy prefix):', s.id, it.name);
-    await opsAgentRun({ routine: 'karmi:webhook-no-bc', status: 'error', meta: { session_id: s.id, name: it.name } });
+    await opsAgentRun({ routine: 'adhoc:karmi-webhook-no-bc', status: 'error', meta: { session_id: s.id, name: it.name } });
     // Owner-queue alert, same path as the late-order / cap-overshoot alarms (push via /api/orders/notify). No PII.
     await pushNotify('Online order line without a barcode', `Online order line without a barcode: ${it.name} (session ${s.id})`);
   }
