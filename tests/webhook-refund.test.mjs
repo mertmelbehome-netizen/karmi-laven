@@ -76,3 +76,21 @@ test('a charge without a checkout session, or an order ops does not know, is not
   r = await refund({ ops: { status: 200, body: { ok: true, warning: 'order_not_found', results: [] } } })
   assert.equal(r.status, 200)
 })
+
+test('an order ops does not know yet: a young charge is sent again, an older one is written down once', async () => {
+  const unknown = { status: 200, body: { ok: true, warning: 'order_not_found', results: [] } }
+  const at = (days) => ({ ...CHARGE, created: Math.floor(Date.now() / 1000 - days * 86400) })
+  let r = await refund({ charge: at(0.1), ops: unknown })
+  assert.equal(r.status, 500)
+  assert.equal(r.runs.length, 1)
+  assert.equal(r.runs[0].body.meta.charge_id, 'ch_1')
+  for (const charge of [at(3.1), CHARGE]) {
+    r = await refund({ charge, ops: unknown })
+    assert.equal(r.status, 200)
+    assert.equal(r.runs.length, 1)
+    assert.deepEqual(r.runs[0].body.meta, { charge_id: 'ch_1', error: 'order_not_found' })
+  }
+  r = await refund({ charge: at(0.1) })
+  assert.equal(r.status, 200, 'a young charge of a known order is saved at once')
+  assert.equal(r.runs.length, 0)
+})
