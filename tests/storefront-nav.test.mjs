@@ -481,5 +481,8 @@ test('meta description: dispatch time and delivery time are not merged into one 
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   const d = html.match(/<meta name="description" content="([^"]*)">/)[1]
   assert.doesNotMatch(d, /Shipped in 2–5 days/)
-  assert.match(d, /Ships within 1–2 business days; UK delivery usually 2–5 business days after dispatch\./)
+  // 6 Dec 2026 (SEO, Komuta): the meta description is cut to <=160 characters and no longer carries the timing sentence;
+  // if it ever mentions dispatch / delivery times again they must stay two separate statements.
+  assert.ok(d.length <= 160, 'meta description length ' + d.length)
+  if (/Ships within/.test(d)) assert.match(d, /Ships within 1–2 business days; UK delivery usually 2–5 business days after dispatch\./)
 })
