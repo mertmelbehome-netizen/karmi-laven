@@ -144,8 +144,11 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // re-pinned 5 Dec 2026 ON PURPOSE (SEO PR-2, O&W list 5 Dec): diffed record(OFF) against origin/master ca8a8af on LF files: the ONLY
 // changes are og:title + twitter:title (= the page title, without ' · from £1.50 each when you buy any 10+ items') and the
 // Organization JSON-LD (sameAs Instagram + contactPoint); meta description, every visible text, price, bag line and hint byte-identical
-const PIN_OFF = '6b70f5c9d7f43997454827e102ffc0a9fc2a9d466f29df1850b5ac8b7a299d79'
-const PIN_FALLBACK = '6b70f5c9d7f43997454827e102ffc0a9fc2a9d466f29df1850b5ac8b7a299d79'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned 6 Dec 2026 ON PURPOSE (SEO, Komuta decision 6 Dec): the ONLY change vs origin/master 5499de2 is the <meta name="description">, cut to <=160 characters:
+// 'Bracelets and necklaces from £1.50 each when you buy any 10+ items (Instant 70% off every item, any mix). £3.99 UK delivery, free on orders of £30 or more.'
+// (the 70% sentence and the delivery fee/threshold are kept word for word; the three price steps and the timing sentence left the meta only)
+const PIN_OFF = '6e4eab479444dc933a9f74f96506ab7ed283937a9457ce97c94705acd32c4cac'
+const PIN_FALLBACK = '6e4eab479444dc933a9f74f96506ab7ed283937a9457ce97c94705acd32c4cac'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)
@@ -200,7 +203,7 @@ test('rings ON: every 10+ / 10 or more / any mix claim says "non-ring items" (pr
   assert.equal(nine[4][0], '£8 each for 1–9 items · Instant 70% off every non-ring item when your bag has 10+ non-ring items (£2.40 each)')
   assert.match(r.bags[10].lines.progress, /^Add 1 more non-ring item for 70% off every non-ring item/)
   assert.match(r.bags[11].lines.progress, /^Add 4 more non-ring items /)
-  assert.match(r.meta[0], /£3\.90 each when you buy any 10\+ non-ring items \((Instant 70% off every item, any mix)\); £5, £8 or £13 each for 1–9 non-ring items\. .* £3\.99 UK delivery, free on orders of £30 or more\.$/)   // static meta sentence (owner 25 Nov 2026)
+  assert.match(r.meta[0], /^Bracelets and necklaces from £1\.50 each when you buy any 10\+ non-ring items \(Instant 70% off every item, any mix\)\. £3\.99 UK delivery, free on orders of £30 or more\.$/)   // static meta sentence (owner 25 Nov 2026)
   // 5 rings + 3 items: counted rings, delivery line of its own; 9 B + 3 rings = 12 items: delivery free
   assert.equal(r.bags[10].foot[1][1], '<span class="free">FREE ✓</span>')
 })
