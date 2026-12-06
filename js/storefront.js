@@ -909,7 +909,8 @@
 
   /* ---------------- data ---------------- */
   // ring barcodes are asked for only while the served table has an enabled flat group (K-069 dark = the request as before)
-  function famBcs() { var r = typeof window.m1FlatKeys === 'function' && window.m1FlatKeys().length > 0; return FAM.filter(function (c) { return c.tab !== 'rings' || r; }).map(function (c) { return c.barcode; }); }
+  // rings tab: ring groups only (gift boxes, addon_only, are a bag add-on: js/giftbox.js)
+  function famBcs() { var r = typeof window.m1RingKeys === 'function' && window.m1RingKeys().length > 0; return FAM.filter(function (c) { return c.tab !== 'rings' || r; }).map(function (c) { return c.barcode; }); }
   function refresh() {
     if (typeof window.klRefreshStock !== 'function') return Promise.resolve(false);
     return window.klRefreshStock(famBcs()).then(function (ok) {
