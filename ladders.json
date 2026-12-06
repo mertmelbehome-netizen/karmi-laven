@@ -50,7 +50,7 @@
     "necklace_lux_stone": "C",
     "diamond": "C"
   },
-  "_doc_flat_groups": "K-069 (23 Nov 2026): rings = their own category, £4 each, min 5 per order, NOT on the 10+ ladder; rings never count toward the 10+ price; K-070 (Mert 24 Nov 2026): rings DO count toward free delivery (since 25 Nov 2026: their price counts toward the 30.00 spend threshold). SHIPS DARK: enabled false = left out of the loaded table, /api/stock and every page text. Turn on = enabled true + DB karmi_online_products.online_group 'R' on ring products. See api/_pricing.js loadFlatGroups. G (5 Dec 2026): the empty KL gift box, SHIPS DARK with each null (no price in any file before the owner's list; enabling it without a price fails closed); counts_to_free_shipping false is the proposal until the owner answers; min_qty 1; never on the 10+ ladder.",
+  "_doc_flat_groups": "K-069 (23 Nov 2026): rings = their own category, £4 each, min 5 per order, NOT on the 10+ ladder; rings never count toward the 10+ price; K-070 (Mert 24 Nov 2026): rings DO count toward free delivery (since 25 Nov 2026: their price counts toward the 30.00 spend threshold). SHIPS DARK: enabled false = left out of the loaded table, /api/stock and every page text. Turn on = enabled true + DB karmi_online_products.online_group 'R' on ring products. See api/_pricing.js loadFlatGroups. Gift boxes (K-179, Mert 6 Dec 2026, relayed by Komuta: two sizes, small £2, large £4): two flat groups S (200) and L (400); keys are ONE letter because the DB group key is one letter (karmi_online_groups CHECK ^[A-Z]$, karmi_online_products.online_group FK), one price per group, SHIP DARK (enabled false) until K-180 (do boxes count toward free delivery? false here is the proposal and must be confirmed in the enable PR) and stock exist; min_qty 1; never on the 10+ ladder. A dark group may carry each null (no price yet); enabling without a price fails closed.",
   "flat_groups": {
     "R": {
       "label": "Rings",
@@ -61,10 +61,19 @@
       "counts_to_free_shipping": true,
       "enabled": false
     },
-    "G": {
-      "label": "Gift boxes",
+    "S": {
+      "label": "Small gift boxes",
       "unit_name": "box",
-      "each": null,
+      "each": 200,
+      "min_qty": 1,
+      "counts_to_tier": false,
+      "counts_to_free_shipping": false,
+      "enabled": false
+    },
+    "L": {
+      "label": "Large gift boxes",
+      "unit_name": "box",
+      "each": 400,
       "min_qty": 1,
       "counts_to_tier": false,
       "counts_to_free_shipping": false,
