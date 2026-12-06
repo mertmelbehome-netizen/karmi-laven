@@ -2,7 +2,7 @@ import Stripe from 'stripe';
 import { randomUUID } from 'crypto';
 import { fetchAvailable, shortages } from './_stock-lib.js';
 import { GRADIENT, isGradient } from './_gradient.js';
-import { priceUnits, freeShipping, shippingFeeP, LADDERS, MODE_GROUPS, previewLadders, previewAllowed, lineGroup, cartSummary, flatMinShortfall, shipBasis, groupSingleP } from './_pricing.js';
+import { priceUnits, freeShipping, shippingFeeP, LADDERS, MODE_GROUPS, previewLadders, previewAllowed, lineGroup, cartSummary, flatMinShortfall, shipBasis, groupSingleP, addonExcess, displayExempt, anyDisplayExempt } from './_pricing.js';
 import { reserve, attach, release, gradientFallback, resolveStaleHolds, MSG_UNAVAILABLE } from './_caps-lib.js';
 import { fromBody, toMetadata } from './_attribution.js';
 
@@ -102,13 +102,17 @@ export function createHandler({
         }
       }
 
+      let deferredHidden = [];
       // 1b) Display rule (owner 27 Nov 2026): every product in the bag must be shown (display > 0 AND stockroom > 0 in the
       //     store). Same function as /api/stock. Fail OPEN when the data cannot be read (the caps check below stays the guard).
       {
         const sh = await fetchAvailable(Object.keys(cartQty), db);
         if (sh.ok) {
           const hidden = Object.keys(cartQty).filter((bc) => sh.shown && sh.shown[bc] === false);
-          if (hidden.length) return res.status(409).json({ error: 'not_available', message: MSG_UNAVAILABLE, items: hidden.map((bc) => ({ bc })) });
+          // display_rule false groups (gift boxes) are known only from the DB line (after the reserve): with such a group
+          // enabled the check waits for step 3; without one it refuses here exactly as before.
+          if (hidden.length && groupMode && anyDisplayExempt(table)) deferredHidden = hidden;
+          else if (hidden.length) return res.status(409).json({ error: 'not_available', message: MSG_UNAVAILABLE, items: hidden.map((bc) => ({ bc })) });
         } else {
           console.warn('checkout display rule skipped (fail open):', sh.error);
         }
@@ -180,6 +184,18 @@ export function createHandler({
         if (short.length) {
           if (held) await release(ref, db);
           return res.status(400).json({ error: short[0].reason, reason: short[0].reason, message: short[0].message, items: short });
+        }
+        // 1b deferred: a hidden product is refused unless its group is display-exempt (gift boxes)
+        const still = deferredHidden.filter((bc) => !units.some((u) => u.bc === bc && displayExempt(u.group, table)));
+        if (still.length) {
+          if (held) await release(ref, db);
+          return res.status(409).json({ error: 'not_available', message: MSG_UNAVAILABLE, items: still.map((bc) => ({ bc })) });
+        }
+        // K-181: gift boxes only with other items, never more boxes than items
+        const over = addonExcess(units, table);
+        if (over.length) {
+          if (held) await release(ref, db);
+          return res.status(400).json({ error: 'addon_max', reason: 'addon_max', message: over[0].message, items: over });
         }
       }
       let amount;

@@ -95,7 +95,7 @@ test('gating: a ring card without a QC photo is never sellable and never in the 
   const cards = RINGS.map((c) => ({ ...c, st: 'photo' })).concat([{ tab: 'bracelets', st: 'single' }])
   assert.deepEqual(core.sfVisibleTabs(cards, (c) => c.st), ['bracelets', 'gradient'])
   assert.deepEqual(core.sfVisibleTabs([{ tab: 'rings', st: 'single' }], (c) => c.st), ['bracelets', 'rings', 'gradient'], 'turn on = photo + R enabled (Bracelets always: it holds the Gradient Edit)')
-  assert.match(SF, /function famBcs\(\) \{ var r = typeof window\.m1FlatKeys === 'function' && window\.m1FlatKeys\(\)\.length > 0; return FAM\.filter\(function \(c\) \{ return c\.tab !== 'rings' \|\| r; \}\)/)
+  assert.match(SF, /function famBcs\(\) \{ var r = typeof window\.m1RingKeys === 'function' && window\.m1RingKeys\(\)\.length > 0; return FAM\.filter\(function \(c\) \{ return c\.tab !== 'rings' \|\| r; \}\)/)
   // pre-paint chip bar: Rings after Hair, before the Gradient Edit (owner 26 Nov 2026: Beaded last); never painted from memory
   const LAYOUT = HTML.match(/\/\*KL-SF-LAYOUT-START\*\/([\s\S]*?)\/\*KL-SF-LAYOUT-END\*\//)[1]
   const L = new Function(`${LAYOUT}; return { SFL_TABS, SFL_CHIP };`)()
@@ -287,8 +287,8 @@ test('sub-chips: spec hashes and labels (no unverified material words), hash rou
 })
 
 test('E1b/E1c + K-070: "any 10+ non-ring items" on 10+ price claims, "free with any 10+ items (rings included)" on delivery, ONLY while rings are on', () => {
-  assert.match(HTML, /function klRingsNote\(\)\{ try\{ return \(typeof m1FlatKeys==='function' && m1FlatKeys\(\)\.length\) \? ' non-ring' : ''; \}catch\(e\)\{ return ''; \} \}/)
-  assert.match(HTML, /function klRingsShipNote\(\)\{ try\{ return \(typeof m1FlatKeys==='function' && m1FlatKeys\(\)\.length\) \? ' \(rings included\)' : ''; \}catch\(e\)\{ return ''; \} \}/)
+  assert.match(HTML, /function klRingsNote\(\)\{ try\{ return \(typeof m1RingKeys==='function' && m1RingKeys\(\)\.length\) \? ' non-ring' : ''; \}catch\(e\)\{ return ''; \} \}/)
+  assert.match(HTML, /function klRingsShipNote\(\)\{ try\{ return \(typeof m1RingKeys==='function' && m1RingKeys\(\)\.length\) \? ' \(rings included\)' : ''; \}catch\(e\)\{ return ''; \} \}/)
   const on = page(publicLadders(ON)), off = page(publicLadders(OFF24))
   assert.match(on.shipSentence(), /free with any 10\+ items \(rings included\)$/)
   assert.equal(on.cardShipText(), '+ £1.49 UK delivery · free with any 10+ items (rings included)')

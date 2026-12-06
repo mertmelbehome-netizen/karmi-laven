@@ -415,6 +415,12 @@ footer .logo2{font-family:'Cormorant Garamond',serif; font-weight:500; font-size
 .ci-q input{width:42px; height:26px; border:1px solid var(--hair); background:var(--paper); text-align:center; font-family:'Jost'; font-size:13px; color:var(--ink)}
 .ci-q .ci-x{width:auto; height:auto; border:none; color:var(--soft); text-decoration:underline; font-size:12px; margin-left:auto; padding:0}
 .cart-foot{border-top:1px solid var(--hair); padding:12px 24px 22px}
+/* gift box add-on row under the bag lines (js/giftbox.js; only while /api/stock serves an enabled addon_only group) */
+.cart-addon{border-top:1px solid var(--hair); padding:10px 24px 12px; font-size:13px; color:var(--ink)}
+.cart-addon .ga-b{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 6px}
+.cart-addon .ga-add{min-height:44px; padding:0 14px; border:1px solid var(--gold); border-radius:999px; background:var(--paper); color:var(--ink); font:inherit; cursor:pointer}
+.cart-addon .ga-add[disabled]{opacity:.45; cursor:default}
+.cart-addon .ga-n{color:var(--soft); font-size:12px}
 .shipbar{height:5px; background:var(--hair); border-radius:5px; overflow:hidden; margin-bottom:8px}
 .shipbar i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--gold)); width:0; transition:width .4s}
 .cart-sub{display:flex; justify-content:space-between; font-size:15px; margin-bottom:5px}
@@ -1041,6 +1047,7 @@ try{ if(window.__klSfPre&&window.klSfL){ klSfL.sfLayout(document, null, klSfL.vi
 <aside class="cart" id="cart">
   <div class="cart-head"><span>Your bag</span><button onclick="closeCart()" aria-label="Close bag">✕</button></div>
   <div class="cart-items" id="cartItems"></div>
+  <div class="cart-addon" id="cartAddon" hidden></div>
   <div class="cart-foot">
     <div class="shipbar"><i id="shipFill"></i></div>
     <div class="cart-ship" id="cartShip" data-kl-progress aria-live="polite">£3.99 UK delivery, free on orders of £30 or more</div>
@@ -1513,8 +1520,8 @@ function shipSentence(){ if(SHIP.freeP===null) return SHIP.feeP===0 ? 'Free UK d
 // condition is generated: tier text, FAQ, bag, progress, hero, meta). Rings DO count toward free delivery, so every
 // free-delivery claim says 'free with any 10+ items (rings included)' (klRingsShipNote, after ' items').
 // OFF = '' = every text byte-for-byte as before (tests/rings-e1c.test.mjs).
-function klRingsNote(){ try{ return (typeof m1FlatKeys==='function' && m1FlatKeys().length) ? ' non-ring' : ''; }catch(e){ return ''; } }
-function klRingsShipNote(){ try{ return (typeof m1FlatKeys==='function' && m1FlatKeys().length) ? ' (rings included)' : ''; }catch(e){ return ''; } }
+function klRingsNote(){ try{ return (typeof m1RingKeys==='function' && m1RingKeys().length) ? ' non-ring' : ''; }catch(e){ return ''; } }
+function klRingsShipNote(){ try{ return (typeof m1RingKeys==='function' && m1RingKeys().length) ? ' (rings included)' : ''; }catch(e){ return ''; } }
 // announcement bar (rules v2 R2', K&D 26 Nov 2026): fee + free threshold in ONE sentence, '£30 or more' (the engine frees at subtotal >= threshold)
 function barSentence(){ return (SHIP.freeP!==null&&!SHIP.freeQty&&SHIP.feeP>0) ? gbpP(SHIP.feeP)+' UK delivery · free on orders of '+gbpShort(SHIP.freeP)+' or more' : shipSentence(); }
 function cardShipText(){ if(SHIP.freeP===null) return SHIP.feeP===0 ? 'Free UK delivery' : '+ '+gbpP(SHIP.feeP)+' UK delivery'+(SHIP.freeQty?' · free with any '+SHIP.freeQty+'+ items'+klRingsShipNote():''); return SHIP.feeP===0 ? 'Free UK delivery' : '+ '+gbpP(SHIP.feeP)+' UK delivery'+(SHIP.freeQty?' · free on orders of '+gbpShort(SHIP.freeP)+'+ or '+SHIP.freeQty+'+ items':', free on orders of '+gbpShort(SHIP.freeP)+' or more'); }
@@ -1545,6 +1552,8 @@ function m1On(){ return !!m1T(); }
 function m1Flat(k){ const t=m1T(), F=t&&t.flat_groups, f=(typeof k==='string'&&F&&Object.prototype.hasOwnProperty.call(F,k))?F[k]:null;
   return (f&&f.enabled===true&&Number.isInteger(f.each)&&f.each>0&&Number.isInteger(f.min_qty)&&f.min_qty>0&&typeof f.unit_name==='string')?f:null; }
 function m1FlatKeys(){ const t=m1T(); return t&&t.flat_groups?Object.keys(t.flat_groups).filter(k=>m1Flat(k)).sort():[]; }
+// rings-type flat groups only: add-on groups (gift boxes, addon_only, K-181) never change the ring / 'non-ring' wording
+function m1RingKeys(){ return m1FlatKeys().filter(k=>m1Flat(k).addon_only!==true); }
 function m1FlatOf(bc){ const g=m1Group(bc); return g&&m1Flat(g)?g:null; }
 // Group of a barcode: Gradient Edit -> gradient_group; any other -> /api/stock online_group (window.klGroup); none = not sold.
 function m1Group(bc){ const t=m1T(); if(!t) return null;
@@ -1583,15 +1592,15 @@ function m1BagDelivery(s, units){ if(!s||!(s.tier_units<s.units)) return deliver
   return {feeP:s.shipping_pence, totalP:s.charged_pence+s.shipping_pence, free:s.units>0&&s.shipping_pence===0}; }
 // Ring copy (K-069 + K-070/K-071, 31_rings_ui_spec): added on purpose, never picked up by the
 // FAQ / meta / JSON-LD texts (those read `groups` only). No %, no 'save', no strike-through; never the generic 10+ free line.
-function m1RingTexts(g){ const f=m1Flat(g||m1FlatKeys()[0]); if(!f) return null; const u=f.unit_name, us=u+'s';
+function m1RingTexts(g){ const f=m1Flat(g||m1RingKeys()[0]); if(!f) return null; const u=f.unit_name, us=/(x|s|ch|sh)$/.test(u)?u+'es':u+'s';
   return { price: gbpShort(f.each*f.min_qty)+' for any '+f.min_qty+' '+us+' · '+gbpShort(f.each)+' each · minimum '+f.min_qty,
     priceHtml: '<span class="m1s"><span class="m1p">'+gbpShort(f.each*f.min_qty)+'</span> for any '+f.min_qty+' '+us+'</span><span class="m1t"> · '+gbpShort(f.each)+' each · minimum '+f.min_qty+'</span>',
     // K-070/K-071 (Mert, 24 Nov 2026): rings count toward free delivery (not toward 70%); blind pick within the ring type
     ship: SHIP.feeP===0?'Free UK delivery':'+ '+gbpP(SHIP.feeP)+' UK delivery'+(SHIP.freeQty?'; free with any '+SHIP.freeQty+'+ items ('+us+' included)':(SHIP.freeP!==null?', free on orders of '+gbpShort(SHIP.freeP)+' or more':'')),
     design: 'We pick — every '+u+' is different, designs vary',
-    short: function(add){ return 'Add '+add+' more '+u+(add===1?'':'s')+' to check out (minimum '+f.min_qty+')'; },
-    group: f.label+' (min '+f.min_qty+')',
-    sub: function(q){ return q+' '+u+(q===1?'':'s')+' · '+gbpP(q*f.each); } }; }
+    short: function(add){ return 'Add '+add+' more '+(add===1?u:us)+' to check out (minimum '+f.min_qty+')'; },
+    group: f.label+(f.min_qty>1?' (min '+f.min_qty+')':''),
+    sub: function(q){ return q+' '+(q===1?u:us)+' · '+gbpP(q*f.each); } }; }
 // K-046 (owner, 23 Nov): a percentage is shown ONLY for a group whose discount, computed from its own prices, is an exact
 // whole number equal to the table's ui.percent_claim (= api/_pricing.js pctOff). No literal figure in this code.
 function m1Pct(gr){ const t=m1T(), c=t&&t.ui?t.ui.percent_claim:null; if(!gr||!Number.isInteger(c)) return null;
@@ -1620,7 +1629,7 @@ function m1Lines(lines){
   // the basis leaves out flat-group units that do not count toward free delivery (= server shipBasis)
   const spGap=(SHIP.freeP!==null&&s.shipping_pence>0)?SHIP.freeP-(s.charged_pence-s.groups.reduce((a,g)=>{ const f=m1Flat(g.group); return a+(f&&f.counts_to_free_shipping!==true?g.qty*g.each_charged:0); },0)):null;
   let freeToo=false;
-  const R=s.tier_units<s.units?m1RingTexts():null, lg=R?s.groups.filter(g=>!m1Flat(g.group)):s.groups;
+  const lg=s.groups.filter(g=>!m1Flat(g.group));   // flat groups (rings, gift boxes) never take part in the 10+ lines
   const N=klRingsNote(), nr=N?N+' item'+(s.to_unlock===1?'':'s'):'';   // rings ON: 'Add N more non-ring items' (rings never count toward 10+)
   if(s.flat_short) out.rings=s.flat_short.map(x=>{ const T=m1RingTexts(x.group); return T?T.short(x.add):x.message; });
   if(s.tier_unlocked){
@@ -1773,7 +1782,7 @@ function m1Foot(){
   else band.textContent=R&&SHIP.freeQty&&SHIP.feeP?'Free UK delivery with any '+SHIP.freeQty+'+ items'+sn+' · otherwise '+gbpP(SHIP.feeP):shipSentence();
   // bar under the band: toward the 10+ price while the band shows that line; otherwise toward free delivery (owner 25 Nov 2026:
   // free on orders of £30 or more on the basket paid), so a full bar never sits next to 'Add £x for free delivery'
-  document.getElementById('shipFill').style.width=(!L.progress&&SHIP.freeP!==null ? (dlv.free?100:Math.min(100, s.charged_pence/SHIP.freeP*100)) : Math.min(100, (R?s.tier_units:q)/s.tier_from*100))+'%';
+  document.getElementById('shipFill').style.width=(!L.progress&&SHIP.freeP!==null ? (dlv.free?100:Math.min(100, s.charged_pence/SHIP.freeP*100)) : Math.min(100, (s.tier_units!==undefined?s.tier_units:q)/s.tier_from*100))+'%';
   const box=document.getElementById('cartM1');
   if(L.applied){ box.innerHTML='<span class="m1on">✓ '+L.applied+'</span><span class="m1promo">'+L.promo+'</span>'; box.hidden=false; }
   else if(q&&s.tier_units!==0){ const hs=m1Hints(s); if(hs.length===0){ box.innerHTML=''; box.hidden=true; } else { if(hs.length===1) box.textContent=hs[0].text; else box.innerHTML=hs.map(x=>'<div>'+gbpShort(x.group.single)+' items: '+x.text+'</div>').join(''); box.hidden=false; } }   // U5: each group in the bag states its own prices (was: always the Gradient group)
@@ -2379,7 +2388,7 @@ klViewStart();
   window.klSF={families:fam, progress:prog, sold_out:sf.sold_out==='last'?'last':'hide', refresh_s:Number(sf.refresh_s)||60};
   // css/storefront.css is linked statically in <head> (pre-paint layout); added here only if that link is missing
   if(fam&&!(document.querySelector&&document.querySelector('link[href^="/css/storefront.css"]'))){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='/css/storefront.css?v=chips3'; document.head.appendChild(l); }
-  var s=document.createElement('script'); s.src='/js/storefront.js?v=chips7'; s.async=true; document.body.appendChild(s);
+  var s=document.createElement('script'); s.src='/js/storefront.js?v=chips8'; s.async=true; document.body.appendChild(s);
 };
 /* families OFF (or /api/stock failed) after the pre-paint families layout: back to today's old page, once */
 window.klSfUndo=function(){
@@ -2557,5 +2566,6 @@ window.klSfUndo=function(){
 })();
 </script>
 <script src="/js/product-links.js?v=chips5" defer></script>
+<script src="/js/giftbox.js?v=1" defer></script>
 </body>
 </html>

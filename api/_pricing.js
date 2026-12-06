@@ -203,7 +203,23 @@ function loadFlatGroups(rawFlat, groups, maxUnits) {
     if (typeof f.counts_to_free_shipping !== 'boolean') throw new Error(`${where}: counts_to_free_shipping must be true or false`);
     if (typeof f.label !== 'string' || !f.label.trim()) throw new Error(`${where}: label must be text`);
     if (typeof f.unit_name !== 'string' || !/^[a-z]{1,24}$/.test(f.unit_name)) throw new Error(`${where}: unit_name must be a lower-case word (e.g. 'ring')`);
-    if (f.enabled) out[k] = Object.freeze({ each: f.each, minQty: f.min_qty, label: f.label, unitName: f.unit_name, countsShip: f.counts_to_free_shipping });
+    // Add-on groups (gift boxes, K-179/K-181, 6 Dec 2026): addon_only true = sold only from the bag's add-on row with other
+    // items (never more add-on units than other units: addonExcess), never a product page; `barcodes` = the products the row
+    // offers (each needs DB karmi_online_products.online_group = this key). display_rule false = the 27 Nov display rule
+    // (display > 0 AND stockroom > 0) does not apply: packing material is not on a shop stand; DB stock still limits it.
+    // Both fields are optional; absent = the group behaves exactly as before (rings R).
+    const addon = f.addon_only === undefined ? false : f.addon_only;
+    if (typeof addon !== 'boolean') throw new Error(`${where}: addon_only must be true or false`);
+    const disp = f.display_rule === undefined ? true : f.display_rule;
+    if (typeof disp !== 'boolean') throw new Error(`${where}: display_rule must be true or false`);
+    if (!addon && f.barcodes !== undefined) throw new Error(`${where}: barcodes are only for addon_only groups`);
+    const bcs = addon ? (f.barcodes === undefined ? [] : f.barcodes) : [];
+    if (!Array.isArray(bcs) || bcs.some((b) => typeof b !== 'string' || !/^[A-Za-z0-9-]{1,32}$/.test(b)) || new Set(bcs).size !== bcs.length) {
+      throw new Error(`${where}: barcodes must be a list of distinct barcodes`);
+    }
+    if (addon && f.enabled && !bcs.length) throw new Error(`${where}: an enabled addon_only group needs its barcodes`);
+    if (f.enabled) out[k] = Object.freeze({ each: f.each, minQty: f.min_qty, label: f.label, unitName: f.unit_name, countsShip: f.counts_to_free_shipping,
+      ...(addon ? { addonOnly: true, barcodes: Object.freeze([...bcs]) } : {}), ...(disp ? {} : { displayRule: false }) });
   }
   return Object.freeze(out);
 }
@@ -436,6 +452,26 @@ export function flatMinShortfall(units, table = LADDERS) {
     });
   }
   return out;
+}
+
+/** true when k is an enabled flat group the display rule does not apply to (display_rule false, gift boxes). */
+export function displayExempt(k, table = LADDERS) {
+  const t = need(table);
+  return anyFlat(t) && hasOwn(t.flatGroups, k) && t.flatGroups[k].displayRule === false;
+}
+/** true when the table has an enabled group with display_rule false (checkout then defers the display check). */
+export const anyDisplayExempt = (table = LADDERS) => anyFlat(need(table)) && Object.values(table.flatGroups).some((f) => f.displayRule === false);
+
+/** Add-on rule (gift boxes, K-181): add-on units (addon_only groups) may not outnumber the other units of the bag.
+ *  Returns [] when fine, else one entry { reason: 'addon_max', qty, max, message }. units = priced units ({ladder, group}). */
+export function addonExcess(units, table = LADDERS) {
+  const t = need(table);
+  if (!anyFlat(t)) return [];
+  let add = 0, other = 0;
+  for (const u of units) { const k = groupKey(u, t); if (k !== null && hasOwn(t.flatGroups, k) && t.flatGroups[k].addonOnly) add++; else other++; }
+  if (add === 0 || add <= other) return [];
+  return [{ reason: 'addon_max', qty: add, max: other,
+    message: other ? `Gift boxes go with the items in your bag: at most ${other} box${other === 1 ? '' : 'es'} for ${other} item${other === 1 ? '' : 's'}` : 'Gift boxes can only be added to an order with other items' }];
 }
 
 /**
@@ -700,6 +736,7 @@ export function publicLadders(table = LADDERS) {
     const flat = anyFlat(table) ? {
       flat_groups: Object.fromEntries(Object.entries(table.flatGroups).map(([k, f]) => [k, {
         label: f.label, unit_name: f.unitName, each: f.each, min_qty: f.minQty, counts_to_tier: false, counts_to_free_shipping: f.countsShip, enabled: true,
+        ...(f.addonOnly ? { addon_only: true, barcodes: [...f.barcodes] } : {}), ...(f.displayRule === false ? { display_rule: false } : {}),
       }])),
     } : {};
     return {

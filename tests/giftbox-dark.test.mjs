@@ -12,11 +12,11 @@ import { readFileSync } from 'node:fs'
 import { LADDERS, loadLadders, publicLadders, priceUnits, shipBasis, shippingFeeP, flatMinShortfall, cartSummary, progress } from '../api/_pricing.js'
 
 const RAW = JSON.parse(readFileSync(new URL('../ladders.json', import.meta.url), 'utf8'))
-const BOX = (label, each) => ({ label, unit_name: 'box', each, min_qty: 1, counts_to_tier: false, counts_to_free_shipping: false, enabled: false })
+const BOX = (label, each) => ({ label, unit_name: 'box', each, min_qty: 1, counts_to_tier: false, counts_to_free_shipping: false, addon_only: true, display_rule: false, barcodes: [], enabled: false })
 const withoutBoxes = () => { const r = structuredClone(RAW); delete r.flat_groups.S; delete r.flat_groups.L; return r }
 const enabled = (ship = false, rings = false) => {
   const r = structuredClone(RAW)
-  for (const k of ['S', 'L']) { r.flat_groups[k].enabled = true; r.flat_groups[k].counts_to_free_shipping = ship }
+  for (const k of ['S', 'L']) { r.flat_groups[k].enabled = true; r.flat_groups[k].counts_to_free_shipping = ship; r.flat_groups[k].barcodes = ['TEST-' + k] }
   if (rings) r.flat_groups.R.enabled = true
   return loadLadders(r).table
 }

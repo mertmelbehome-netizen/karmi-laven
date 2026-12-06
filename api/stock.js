@@ -98,6 +98,13 @@ export default async function handler(req, res) {
     //    tests/stock-nobc.test.mjs.
     const asked = (req.query?.bc || '')
       .split(',').map((s) => s.trim()).filter(Boolean).slice(0, 200);
+    // Add-on products (gift boxes, addon_only flat groups, K-181): the bag's add-on row needs their stock, price and group,
+    // but they are no card, so the page never names them: added to every ?bc= request, only while such a group is enabled.
+    if (asked.length && ladderView && ladderView.flat_groups) {
+      for (const f of Object.values(ladderView.flat_groups)) {
+        if (f && f.addon_only === true && Array.isArray(f.barcodes)) for (const b of f.barcodes) if (!asked.includes(b)) asked.push(b);
+      }
+    }
     const want = asked.length ? asked : Object.keys(GRADIENT);
 
     // 2) barcode -> product_id (product_barcodes, karmi barcodes are multi-barcode) AND product_id -> stockroom_count.
@@ -179,6 +186,7 @@ export default async function handler(req, res) {
             } else if (flat) {
               online_group[bc] = g;
               price_pence[bc] = flat.each; // flat price: what checkout charges, whatever the till price
+              if (flat.display_rule === false) shown[bc] = true; // gift boxes: packing material, no stand (DB stock still limits)
             } else sellable[bc] = 0;
             continue;
           }
