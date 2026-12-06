@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { LADDERS, loadLadders, publicLadders } from '../api/_pricing.js'
+import { blocks, pageData } from './fixtures/page-snapshot.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const SRC = read('../js/giftbox.js'), RAW = JSON.parse(read('../ladders.json')), HTML = read('../index.html')
@@ -76,4 +77,27 @@ test('page: the row container and the deferred script are in index.html; ring wo
   assert.match(HTML, /<div class="cart-addon" id="cartAddon" hidden><\/div>/)
   assert.match(HTML, /<script src="\/js\/giftbox\.js\?v=1" defer><\/script>/)
   assert.match(HTML, /function m1RingKeys\(\)\{ return m1FlatKeys\(\)\.filter\(k=>m1Flat\(k\)\.addon_only!==true\); \}/)
+})
+
+// K-180: boxes never count toward free delivery, so a bag of £24 items + £8 boxes (subtotal £32) still pays delivery;
+// the spend lines say why ("gift boxes not included"). No box in the bag = the lines exactly as before.
+test('bag spend lines: "(gift boxes not included)" only while a box is in the bag', () => {
+  const view = onView(), DATA = pageData(HTML), BY = {}
+  for (const d of DATA) BY[d.barcode] = d
+  const PRICE = Number(HTML.match(/\],\s*PRICE=([\d.]+);/)[1])
+  const LADDER_TYPES = JSON.parse(HTML.match(/const LADDER_TYPES=(\[[^\]]*\]);/)[1].replace(/'/g, '"'))
+  const group = { RB: 'B', [SBC]: 'S', [LBC]: 'L' }
+  BY.RB = { barcode: 'RB', type: 'Stretch Charm Bracelet', color_en: 'X' }
+  const window = { klPrice: () => null, klGroup: (bc) => group[bc] || null, klLadders: view }
+  const b = blocks(HTML)
+  const p = new Function('BY', 'LADDER_TYPES', 'PRICE', 'window', `${b.pricing}\n${b.delivery}\n${b.m1}\n; return { applyLadderShipping, m1Lines, m1Summary, klBoxShipNote };`)(BY, LADDER_TYPES, PRICE, window)
+  p.applyLadderShipping(view)
+  const items = [{ bc: 'RB', qty: 3 }]
+  assert.equal(p.m1Lines(items).delivery, 'Add £6.00 for free delivery')
+  assert.equal(p.klBoxShipNote(items), '')
+  const withBoxes = [{ bc: 'RB', qty: 3 }, { bc: LBC, qty: 2 }]
+  assert.equal(p.m1Summary(withBoxes).charged_pence, 3200)
+  assert.equal(p.m1Summary(withBoxes).shipping_pence, 399)
+  assert.equal(p.m1Lines(withBoxes).delivery, 'Add £6.00 for free delivery (gift boxes not included)')
+  assert.match(HTML, /shipSentence\(\)\+klBoxShipNote\(\)\+'<\/span>'/)
 })
