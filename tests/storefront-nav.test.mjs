@@ -486,3 +486,9 @@ test('meta description: dispatch time and delivery time are not merged into one 
   assert.ok(d.length <= 160, 'meta description length ' + d.length)
   if (/Ships within/.test(d)) assert.match(d, /Ships within 1–2 business days; UK delivery usually 2–5 business days after dispatch\./)
 })
+
+test('meta description: the "from £X each" price is the lowest 10+ price in ladders.json (K&D #192 N2)', () => {
+  const d = read('../index.html').match(/<meta name="description" content="([^"]*)">/)[1]
+  const min = Math.min(...Object.values(JSON.parse(read('../ladders.json')).groups).map((g) => g.tier_each))
+  assert.equal(d.match(/from £(\d+\.\d{2}) each/)[1], (min / 100).toFixed(2))
+})

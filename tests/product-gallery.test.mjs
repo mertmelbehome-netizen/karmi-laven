@@ -73,7 +73,7 @@ const gal = (over = {}) => ({ barcode: 'G1', name: 'Rose', line: 'Beaded Bracele
 // 27 Nov 2026 (owner): the label is gone altogether (footer line instead). legacy(h, c, st) re-adds the OLD top-of-body label to an
 // AI single-photo render, so the ONLY allowed difference to the golden is that the label is absent.
 const LEG_LBL = '<small class="kl-ai">AI-styled image</small>'
-const legacy = (h0, c, st) => { const h = h0.split('Natural Stone Bracelet').join('Stretch Double Bracelet'); return legacy0(h, c, st) }   // owner 3 Dec 2026 (K&D N4): the Stretch Double line is SHOWN as Natural Stone, golden hashes keep the old text
+const legacy = (h0, c, st) => { const h = h0.split('Natural Stone Bracelet').join('Stretch Double Bracelet').split('<p class="kl-stt">Unavailable</p>').join('<p class="kl-stt">Limit reached</p>'); return legacy0(h, c, st) }   // 7 Dec 2026 (K&D N2): the 'cap' heading is 'Unavailable';    // owner 3 Dec 2026 (K&D N4): the Stretch Double line is SHOWN as Natural Stone, golden hashes keep the old text
 const legacy0 = (h, c, st) => (!NOCAR.test(h) && c.ai_image && c.photo && st !== 'photo' ? h.replace('</div><div class="cbody">', '</div><div class="cbody">' + LEG_LBL) : h)
 test('single photo / no photos: sfFamCard output is byte-identical to the pre-gallery render except the AI label, which is gone (75 cards x 5 states x 4 options)', () => {
   assert.equal(Object.keys(GOLD.sha256_24).length, GOLD.inputs.length * GOLD.states.length * GOLD.opts.length)

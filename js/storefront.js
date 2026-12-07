@@ -372,7 +372,7 @@
       } else if (st === 'soldout') {
         body = '<p class="kl-stt">Sold out</p>';
       } else if (st === 'cap') {
-        body = '<p class="kl-stt">Limit reached</p><p class="kl-why">' + sfEsc(o.why || '') + '</p><button type="button" class="add" data-kl-add data-bc="' + sfEsc(c.barcode) + '" disabled aria-disabled="true">Add to bag</button>';
+        body = '<p class="kl-stt">Unavailable</p><p class="kl-why">' + sfEsc(o.why || '') + '</p><button type="button" class="add" data-kl-add data-bc="' + sfEsc(c.barcode) + '" disabled aria-disabled="true">Add to bag</button>';
       }
     }
     return '<article class="card in kl-card' + (st === 'soldout' ? ' kl-soldout' : '') + '" data-kl-card data-kl-state="' + st + '"' + (st === 'photo' ? ' data-kl-photo="pending"' : '') + ' data-bc="' + sfEsc(c.barcode) + '">'
@@ -741,7 +741,7 @@
     var line = sfPriceLine(c.barcode, window), key = sfPoolKey(L(), !!c.grad, line.p), w = window.klWindow, R = isRing(c.barcode) ? ringTexts() : null;
     return sfFamCard(c, st, { line: line, badge: sfFromBadge(L(), key), ship: R ? R.ship : cardShipText(), shipKey: R ? 'ringship' : null, note: R ? R.design : null, dis: stockErr,
       full: inBag(c.barcode) >= (window.klAvail ? window.klAvail(c.barcode) : 0),
-      why: w && w.open === false ? (w.message || 'Online orders are closed right now.') : (window.klAvail && window.klAvail(c.barcode) > 0 ? 'This piece is fully reserved for now.' : 'Not available online right now.') });
+      why: w && w.open === false ? (w.message || 'Online orders are closed right now.') : 'Not available online right now.' });
   }
   function renderFam(has) {
     if (tab === 'gifts') return renderGifts(has);
