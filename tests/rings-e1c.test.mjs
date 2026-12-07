@@ -147,8 +147,10 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // re-pinned 6 Dec 2026 ON PURPOSE (SEO, Komuta decision 6 Dec): the ONLY change vs origin/master 5499de2 is the <meta name="description">, cut to <=160 characters:
 // 'Bracelets and necklaces from £1.50 each when you buy any 10+ items (Instant 70% off every item, any mix). £3.99 UK delivery, free on orders of £30 or more.'
 // (the 70% sentence and the delivery fee/threshold are kept word for word; the three price steps and the timing sentence left the meta only)
-const PIN_OFF = '6e4eab479444dc933a9f74f96506ab7ed283937a9457ce97c94705acd32c4cac'
-const PIN_FALLBACK = '6e4eab479444dc933a9f74f96506ab7ed283937a9457ce97c94705acd32c4cac'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned 7 Dec 2026 ON PURPOSE (fix/bag-delivery-once): diffed record(OFF) and record(null) against origin/master a2e5a2a on LF files:
+// the ONLY change is the bag band (#cartShip) no longer repeating 'Add £x for free delivery' (said once, above Secure Checkout)
+const PIN_OFF = 'b57376b5b983fed39c66e673d2022106bd2bf3ad5f78d99972e750310d97d8df'
+const PIN_FALLBACK = 'b57376b5b983fed39c66e673d2022106bd2bf3ad5f78d99972e750310d97d8df'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)
