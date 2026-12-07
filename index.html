@@ -1781,7 +1781,7 @@ function m1Foot(){
   const band=document.getElementById('cartShip');
   if(L.progress) band.innerHTML=(typeof nudgeBtn==='function'?nudgeBtn():'<button class="nudge-add" type="button" onclick="nudgeAddOne()">Add to bag</button>');   // K&D (26 Nov): the 'Add N more' text is said ONCE, above Secure Checkout (CTSI §20); the band keeps the bar + the Add button
   else if(dlv.free) band.innerHTML='✓ <b>Free UK delivery</b>';
-  else if(L.delivery) band.textContent=L.delivery;   // spend threshold (owner 25 Nov 2026): 'Add £x for free delivery'
+  else if(L.delivery) band.textContent='';   // 'Add £x for free delivery' (owner 25 Nov 2026) is said ONCE, above Secure Checkout (#cartM1Near below), like 'Add N more'; the band keeps the bar
   else band.textContent=R&&SHIP.freeQty&&SHIP.feeP?'Free UK delivery with any '+SHIP.freeQty+'+ items'+sn+' · otherwise '+gbpP(SHIP.feeP):shipSentence();
   // bar under the band: toward the 10+ price while the band shows that line; otherwise toward free delivery (owner 25 Nov 2026:
   // free on orders of £30 or more on the basket paid), so a full bar never sits next to 'Add £x for free delivery'

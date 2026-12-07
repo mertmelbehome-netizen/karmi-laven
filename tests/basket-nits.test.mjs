@@ -101,6 +101,15 @@ test('nit 3: at 9 items the bag drawer says "Add 1 more" once, above Secure Chec
   assert.equal(near.hidden, false)
 })
 
+test('nit 3b: at 10 items the free delivery nudge is said once, above Secure Checkout; the band does not repeat it', () => {
+  const { p, doc } = page(); p.setCart([{ bc: A, qty: 10 }]); p.updateBag()
+  p.m1Foot()
+  assert.equal(doc.getElementById('cartShip').textContent, '')
+  const near = doc.getElementById('cartM1Near')
+  assert.equal((near.innerHTML.match(/Add £[\d.]+ for free delivery/g) || []).length, 1)
+  assert.equal(near.hidden, false)
+})
+
 // ---------- (4) 10+ -> below 10 notice ----------
 const toastOf = (doc) => doc.getElementById('toast')
 test('nit 4: removing one item 10 -> 9 shows "Now 9 items: add 1 more for the 10+ price" in an aria-live toast', () => {
