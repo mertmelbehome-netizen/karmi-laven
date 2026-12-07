@@ -101,6 +101,14 @@ test('nit 3: at 9 items the bag drawer says "Add 1 more" once, above Secure Chec
   assert.equal(near.hidden, false)
 })
 
+test('nit 3c: the bar is hidden only when the band has no caption (10 items), shown again at 9 and with free delivery', () => {
+  const { p, doc } = page()
+  for (const [qty, hidden] of [[10, true], [9, false], [10, true], [20, false]]) {
+    p.setCart([{ bc: A, qty }]); p.updateBag(); p.m1Foot()
+    assert.equal(doc.getElementById('shipBar').hidden, hidden, `qty ${qty}`)
+  }
+})
+
 test('nit 3b: at 10 items the free delivery nudge is said once, above Secure Checkout; the band does not repeat it', () => {
   const { p, doc } = page(); p.setCart([{ bc: A, qty: 10 }]); p.updateBag()
   p.m1Foot()
