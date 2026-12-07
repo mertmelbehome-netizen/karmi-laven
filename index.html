@@ -1049,7 +1049,7 @@ try{ if(window.__klSfPre&&window.klSfL){ klSfL.sfLayout(document, null, klSfL.vi
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-addon" id="cartAddon" hidden></div>
   <div class="cart-foot">
-    <div class="shipbar"><i id="shipFill"></i></div>
+    <div class="shipbar" id="shipBar"><i id="shipFill"></i></div>
     <div class="cart-ship" id="cartShip" data-kl-progress aria-live="polite">£3.99 UK delivery, free on orders of £30 or more</div>
     <div class="cart-m1" id="cartM1" aria-live="polite" hidden></div>
     <div class="cart-sub"><span>Subtotal</span><span id="cartSub">£0.00</span></div>
@@ -1785,6 +1785,7 @@ function m1Foot(){
   else band.textContent=R&&SHIP.freeQty&&SHIP.feeP?'Free UK delivery with any '+SHIP.freeQty+'+ items'+sn+' · otherwise '+gbpP(SHIP.feeP):shipSentence();
   // bar under the band: toward the 10+ price while the band shows that line; otherwise toward free delivery (owner 25 Nov 2026:
   // free on orders of £30 or more on the basket paid), so a full bar never sits next to 'Add £x for free delivery'
+  document.getElementById('shipBar').hidden=!L.progress&&!dlv.free&&!!L.delivery;   // empty band (above) = no caption: no bar either (K&D #194 N1)
   document.getElementById('shipFill').style.width=(!L.progress&&SHIP.freeP!==null ? (dlv.free?100:Math.min(100, s.charged_pence/SHIP.freeP*100)) : Math.min(100, (s.tier_units!==undefined?s.tier_units:q)/s.tier_from*100))+'%';
   const box=document.getElementById('cartM1');
   if(L.applied){ box.innerHTML='<span class="m1on">✓ '+L.applied+'</span><span class="m1promo">'+L.promo+'</span>'; box.hidden=false; }
