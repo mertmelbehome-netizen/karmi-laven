@@ -57,11 +57,11 @@ export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal
 // K&D #170 F1 / #169 F1: 1251 (plain opaque round beads) and 1796 (frosted cylinders) hold no faceted glass, so its title carries no 'Glass Crystal' (type without the material word)
 export const NO_GLASS_TYPE = Object.freeze({ '1251': 'Cobra Bracelet', '1796': 'Cobra Bracelet' });
 // Gradient Edit pieces that share colour AND type got the same page name (7 pairs/triples, Online & Wholesale 9 Dec 2026): the charm is what tells them apart,
-// so the name carries it. Keyed by barcode; looked at in the card photos (1082/1304 in the real ops photos: 1304 has gold beads either side of the starfish).
+// so the name carries it. Keyed by barcode; looked at in the card photos (1082/1304 in the real ops photos: 1082 has the larger starfish, 1304 the smaller (both have gold beads beside it)).
 // Old URLs end in the same barcode and 301 to the new one. 'Evil eye' is never written (Karmi no-nazar rule): those two say Star.
 export const GRADIENT_NAME = Object.freeze({
   '1074': 'Champagne Glass Crystal Starfish Bracelet', '1049': 'Champagne Glass Crystal Heart Bracelet',
-  '1082': 'Baby Green Glass Crystal Starfish Bracelet', '1304': 'Baby Green Glass Crystal Gold Bead Starfish Bracelet',
+  '1082': 'Baby Green Glass Crystal Large Starfish Bracelet', '1304': 'Baby Green Glass Crystal Petite Starfish Bracelet',
   '1077': 'Dusty Rose Glass Crystal Starfish Bracelet', '1068': 'Dusty Rose Glass Crystal Daisy Bracelet',
   '1062': 'Baby Pink Glass Crystal Daisy Bracelet', '1059': 'Baby Pink Glass Crystal Heart Bracelet',
   '1045': 'Clear Glass Crystal Heart Bracelet', '1070': 'Clear Glass Crystal Daisy Bracelet', '1307': 'Clear Glass Crystal Starfish Bracelet',
