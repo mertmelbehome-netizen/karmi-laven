@@ -36,3 +36,14 @@ test('product page: first and last item of a type still get a related set', () =
   const list = loadCatalog()
   for (const it of [list[0], list[list.length - 1]]) assert.ok(relatedItems(it, list).length > 0 || list.filter((x) => x.type === it.type).length < 2)
 })
+
+test('product page: "Shop this piece" points at that piece on the home page, and the home page reads it', () => {
+  const it = loadCatalog().find((x) => x.barcode === '1074')
+  assert.ok(renderProductPage(it, offerFor(it, null), []).includes('<a class="cta" href="/#piece-1074">Shop this piece</a>'))
+  for (const off of [{ known: true, pricePence: 800, inStock: false }, { known: true, pricePence: null }]) {   // sold out / not sold online: no such card to point at
+    const h = renderProductPage(it, off, [])
+    assert.ok(h.includes('<a class="cta" href="/">See what is in stock</a>') && !h.includes('Shop this piece'))
+  }
+  const js = readFileSync(new URL('../js/storefront.js', import.meta.url), 'utf8')
+  assert.ok(js.includes('/^#piece-([A-Za-z0-9]+)$/.exec(location.hash)'))
+})

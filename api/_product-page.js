@@ -210,7 +210,7 @@ export function renderProductPage(item, offer, related = []) {
 <p class="line">${esc(item.type || item.line)}</p>
 ${item.material ? `<p class="mat">${esc(item.material)}</p>\n` : ''}${priceHtml}
 <p class="desc">${esc(describe(item))}</p>
-<a class="cta" href="/">Shop this piece</a>
+${!offer.known || (sold && offer.inStock) ? `<a class="cta" href="/#piece-${esc(item.barcode)}">Shop this piece</a>` : '<a class="cta" href="/">See what is in stock</a>'}
 </div>
 </article>
 ${related.length ? `<nav class="more" aria-label="More ${esc(item.type || item.line)}s"><h2>More ${esc(item.type || item.line)}s</h2><p>${related.map((x) => `<a href="${esc(x.path)}">${esc(x.name)}</a>`).join(' · ')}</p></nav>

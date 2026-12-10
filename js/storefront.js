@@ -959,15 +959,31 @@
     var cs = FAM.filter(function (c) { return c.tab === 'bracelets' && !c.grad && sfLeadSrc(c); }).slice(0, 4);
     if (cs.length) g.innerHTML = sfPreviewHTML(cs);
   }
+  /* '#piece-<barcode>' = the product page's "Shop this piece" (10 Dec 2026): open that piece's tab and bring its card
+   * into view. No card on show (sold out and hidden) = the shopper stays at the top of its tab. */
+  function showPiece(bc) {
+    var f = FAMBY[bc];
+    setTab(f ? f.tab : isGrad(bc) ? 'gradient' : landingTab(), false, 'all');
+    var card = $$('[data-kl-card][data-bc="' + bc + '"]').filter(function (c) { return c.offsetParent !== null; })[0];
+    if (!card) { scrollToTabs(); return; }
+    var go = function () {
+      var bar = $('.kl-tabbar');
+      window.scrollTo(0, Math.max(0, card.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 0) - 12));
+    };
+    card.style.outline = '2px solid currentColor'; card.style.outlineOffset = '3px';
+    go(); setTimeout(go, 600);   // once more after the images above have taken their height
+  }
   function start() {
     hook(); bindEvents();
     if (!CFG.families) { renderCart(); return; }
     buildShell();
     loadCards().then(function () { try { renderPreview(); } catch (e) {} return refresh(); }, function () { stockErr = true; }).catch(function () { stockErr = true; }).then(function () {   // a refresh() that rejects still reaches the render (the preview must never stay at 'Loading prices')
       try { render(DATA); } catch (e) {}
+      var piece = /^#piece-([A-Za-z0-9]+)$/.exec(location.hash);   // read first: setTab rewrites the hash
       var ph = sfParseHash(location.hash);   // '#bracelets-bangle' opens Bracelets with Bangle selected
       setTab(ph ? ph.tab : landingTab(), false, ph ? ph.sub : 'all');
       if (ph) scrollToTabs();
+      if (piece) showPiece(piece[1]);
       var s = Math.max(15, Number(CFG.refresh_s) || 60);
       setInterval(function () { if (document.visibilityState !== 'hidden') refresh(); }, s * 1000);   // K-07 without reload
     });
