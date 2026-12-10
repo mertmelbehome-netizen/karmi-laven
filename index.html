@@ -1681,8 +1681,10 @@ function m1Lines(lines){
 function m1ExampleOf(lines, g, groups){ const e=m1Example(lines, g); return e&&groups>1 ? gbpShort(m1T().groups[g].single)+' '+e : e; }
 // S7: 10+ price on, delivery still charged: how many more (of the cheapest in-bag line) make it free, and the new total.
 // Priced by the engine on the bag with those units added; no room to add them online = say nothing.
+// S7 (new total in words) waits for the lawyer's answer on "your total is £X" (LEGAL-CHECK, 10 Dec): off until then
+const M1_FREE_STEP=false;
 function m1FreeStep(s){
-  if(!s.tier_unlocked||!(s.shipping_pence>0)||SHIP.freeP===null) return '';
+  if(!M1_FREE_STEP||!s.tier_unlocked||!(s.shipping_pence>0)||SHIP.freeP===null) return '';
   const lg=s.groups.filter(g=>!m1Flat(g.group)); if(!lg.length) return '';
   const g=lg.reduce((a,b)=>b.tier_each<a.tier_each?b:a);
   // any colour of that group with room can fill the gap: the bag's own lines first (latest first), then the rest of the shop

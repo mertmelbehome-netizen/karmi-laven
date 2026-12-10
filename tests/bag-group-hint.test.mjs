@@ -41,7 +41,7 @@ function fnSrc(src, name) {
 }
 const el = () => ({ textContent: '', innerHTML: '', hidden: false, style: {}, disabled: false, attrs: {},
   setAttribute(k, v) { this.attrs[k] = String(v) }, getAttribute(k) { return this.attrs[k] ?? null }, removeAttribute(k) { delete this.attrs[k] } })
-function page() {
+function page(freeStep = false) {
   const BY = {}
   for (const d of pageData(HTML)) BY[d.barcode] = d
   for (const bc of [A, A2, C, C2]) BY[bc] = { barcode: bc, type: bc[0] === '6' ? 'Stretch Bracelet' : 'Sparkle Line', color_en: NAME[bc] }
@@ -52,7 +52,7 @@ function page() {
   const b = blocks(HTML)
   const glue = ['m1Foot', 'm1LineText', 'itemWord'].map((n) => fnSrc(HTML, n)).join('\n')
   const p = new Function('BY', 'LADDER_TYPES', 'PRICE', 'window', 'document', 'NA_TXT',
-    `let cart=[];\n${b.pricing}\n${b.delivery}\n${b.m1}\n${glue}\n; return { win: window, setCart: (c) => { cart = c }, applyLadderShipping, m1Foot, m1LineText, m1Summary };`)(BY, LADDER_TYPES, PRICE, window, doc, 'n/a')
+    `let cart=[];\n${b.pricing}\n${b.delivery}\n${b.m1.replace('M1_FREE_STEP=false', 'M1_FREE_STEP=' + freeStep)}\n${glue}\n; return { win: window, setCart: (c) => { cart = c }, applyLadderShipping, m1Foot, m1LineText, m1Summary };`)(BY, LADDER_TYPES, PRICE, window, doc, 'n/a')
   p.applyLadderShipping(VIEW)
   return { p, doc }
 }
@@ -159,7 +159,14 @@ test('no hints (hs.length === 0) hides the hint box', () => {
 })
 
 // S7: at 10+ with delivery still charged the bag says how many more make it free, and the total (= server)
-test('S7 free-delivery step: any line of the cheapest group with room fills the gap; total = api/checkout.js', async () => {
+test('S7 is switched off until the legal answer: 10+ below free delivery states only the amount to add', () => {
+  p.setCart([{ bc: A, qty: 12 }]); p.m1Foot()
+  const near = doc.getElementById('cartM1Near').innerHTML
+  assert.ok(near.includes('for free delivery') && !near.includes('your total is'), near)
+})
+
+test('S7 free-delivery step (switch on): any line of the cheapest group with room fills the gap; total = api/checkout.js', async () => {
+  const { p, doc } = page(true)
   const near = () => doc.getElementById('cartM1Near').innerHTML
   for (const [lines, caps] of [[[[A, 12]], {}], [[[A, 11], [A2, 1]], { [A2]: 1 }], [[[A2, 1], [A, 11]], { [A]: 11 }]]) {
     p.win.klAvail = (bc) => caps[bc] ?? 99
