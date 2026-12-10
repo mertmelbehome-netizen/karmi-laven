@@ -52,7 +52,7 @@ function page() {
   const b = blocks(HTML)
   const glue = ['m1Foot', 'm1LineText', 'itemWord'].map((n) => fnSrc(HTML, n)).join('\n')
   const p = new Function('BY', 'LADDER_TYPES', 'PRICE', 'window', 'document', 'NA_TXT',
-    `let cart=[];\n${b.pricing}\n${b.delivery}\n${b.m1}\n${glue}\n; return { setCart: (c) => { cart = c }, applyLadderShipping, m1Foot, m1LineText, m1Summary };`)(BY, LADDER_TYPES, PRICE, window, doc, 'n/a')
+    `let cart=[];\n${b.pricing}\n${b.delivery}\n${b.m1}\n${glue}\n; return { win: window, setCart: (c) => { cart = c }, applyLadderShipping, m1Foot, m1LineText, m1Summary };`)(BY, LADDER_TYPES, PRICE, window, doc, 'n/a')
   p.applyLadderShipping(VIEW)
   return { p, doc }
 }
@@ -156,4 +156,21 @@ test('"Now £" never appears in index.html (no was/now wording)', () => {
 
 test('no hints (hs.length === 0) hides the hint box', () => {
   assert.ok(HTML.includes("if(hs.length===0){ box.innerHTML=''; box.hidden=true; }"))
+})
+
+// S7: at 10+ with delivery still charged the bag says how many more make it free, and the total (= server)
+test('S7 free-delivery step: any line of the cheapest group with room fills the gap; total = api/checkout.js', async () => {
+  const near = () => doc.getElementById('cartM1Near').innerHTML
+  for (const [lines, caps] of [[[[A, 12]], {}], [[[A, 11], [A2, 1]], { [A2]: 1 }], [[[A2, 1], [A, 11]], { [A]: 11 }]]) {
+    p.win.klAvail = (bc) => caps[bc] ?? 99
+    p.setCart(lines.map(([bc, qty]) => ({ bc, qty })))
+    p.m1Foot()
+    const sv = await server([{ bc: lines.find(([bc]) => !(bc in caps))?.[0] ?? A2, qty: 20 }])
+    assert.equal(sv.ship, 0)
+    assert.ok(near().includes('with 8 more') && near().includes('your total is ' + gbp(sv.total)), near())
+  }
+  p.win.klAvail = () => 12   // no room anywhere in the bag: say nothing about a step
+  p.setCart([{ bc: A, qty: 12 }]); p.m1Foot()
+  assert.ok(near().includes('for free delivery') && !near().includes('your total is'), near())
+  delete p.win.klAvail
 })

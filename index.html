@@ -435,8 +435,9 @@ footer .logo2{font-family:'Cormorant Garamond',serif; font-weight:500; font-size
 .cart-pre{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); margin-bottom:10px}
 .cart-checkout{width:100%; font-family:'Jost'; font-weight:400; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
   color:var(--bg); background:var(--ink); border:none; padding:16px 0; cursor:pointer; transition:.3s}
-/* S6: 'Add N more' + Secure Checkout stay on screen together while the rest of the footer scrolls under them */
-.cart .cart-go{position:sticky; bottom:0; z-index:1; background:var(--paper); padding-top:2px}
+/* S6: total, 'Add N more' and Secure Checkout stay on screen together while the rest of the footer scrolls under them */
+.cart .cart-go{position:sticky; bottom:0; z-index:1; background:var(--paper)}
+#cart .cart-foot{padding-bottom:0} #cart .cart-foot>:last-child{margin-bottom:22px}
 .cart-checkout:hover{opacity:.88} .cart-checkout:disabled{opacity:.4; cursor:default}
 .cart-wallet{text-align:center; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-top:10px}
 .cart-ship b{color:var(--accent); font-weight:600}
@@ -1056,9 +1057,9 @@ try{ if(window.__klSfPre&&window.klSfL){ klSfL.sfLayout(document, null, klSfL.vi
     <div class="cart-m1" id="cartM1" aria-live="polite" hidden></div>
     <div class="cart-sub"><span>Subtotal</span><span id="cartSub">£0.00</span></div>
     <div class="cart-shipline" id="cartShipLine"><span>UK delivery</span><span id="cartShipVal">£3.99</span></div>
-    <div class="cart-total"><span>Total inc. delivery</span><span id="cartTotal">£0.00</span></div>
     <div class="cart-pre" id="cartPre">Ships within 1–2 business days; delivery usually 2–5 business days after dispatch</div>
     <div class="cart-go">
+      <div class="cart-total"><span>Total inc. delivery</span><span id="cartTotal">£0.00</span></div>
       <div class="cart-m1near" id="cartM1Near" aria-live="polite" hidden></div>
       <button class="cart-checkout" id="checkoutBtn" onclick="checkout()">Secure Checkout →</button>
     </div>
@@ -1684,10 +1685,15 @@ function m1FreeStep(s){
   if(!s.tier_unlocked||!(s.shipping_pence>0)||SHIP.freeP===null) return '';
   const lg=s.groups.filter(g=>!m1Flat(g.group)); if(!lg.length) return '';
   const g=lg.reduce((a,b)=>b.tier_each<a.tier_each?b:a);
-  const line=cart.filter(c=>m1Group(c.bc)===g.group&&c.qty>0).pop(); if(!line) return '';
-  const room=(typeof window.klAvail==='function'?window.klAvail(line.bc):Infinity)-line.qty;
-  for(let n=1;n<=Math.min(room,20);n++){ const a=m1Summary(cart.map(c=>c.bc===line.bc?{bc:c.bc,qty:c.qty+n}:{bc:c.bc,qty:c.qty})), d=m1BagDelivery(a, a.units);
-    if(d.free) return ': with '+n+' more (e.g. '+m1ExampleOf(cart, g.group, lg.length)+') your total is '+gbpP(d.totalP); }
+  // any colour of that group with room can fill the gap: the bag's own lines first (latest first), then the rest of the shop
+  const avail=bc=>typeof window.klAvail==='function'?window.klAvail(bc):Infinity;
+  const pool=cart.map(c=>c.bc).reverse().concat(typeof colours!=='undefined'?colours.map(c=>c.bc):[]).filter(bc=>m1Group(bc)===g.group);
+  const bag=cart.map(c=>({bc:c.bc,qty:c.qty})), added=[];
+  for(let n=1;n<=20;n++){
+    const bc=pool.find(x=>((bag.find(c=>c.bc===x)||{qty:0}).qty)<avail(x)); if(!bc) return '';
+    const line=bag.find(c=>c.bc===bc); if(line) line.qty++; else bag.push({bc,qty:1}); added.push({bc,qty:1});
+    const a=m1Summary(bag), d=m1BagDelivery(a, a.units);
+    if(d.free) return ': with '+n+' more (e.g. '+m1ExampleOf(added, g.group, lg.length)+') your total is '+gbpP(d.totalP); }
   return '';
 }
 // Card / modal price (S1): "£8 each · £2.40 each when you buy any 10 or more items" (K-047 'any 10 items').
