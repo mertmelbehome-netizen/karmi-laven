@@ -41,7 +41,7 @@ function fnSrc(src, name) {
 }
 const el = () => ({ textContent: '', innerHTML: '', hidden: false, style: {}, disabled: false, attrs: {},
   setAttribute(k, v) { this.attrs[k] = String(v) }, getAttribute(k) { return this.attrs[k] ?? null }, removeAttribute(k) { delete this.attrs[k] } })
-function page() {
+function page(freeStep = false) {
   const BY = {}
   for (const d of pageData(HTML)) BY[d.barcode] = d
   for (const bc of [A, A2, C, C2]) BY[bc] = { barcode: bc, type: bc[0] === '6' ? 'Stretch Bracelet' : 'Sparkle Line', color_en: NAME[bc] }
@@ -52,7 +52,7 @@ function page() {
   const b = blocks(HTML)
   const glue = ['m1Foot', 'm1LineText', 'itemWord'].map((n) => fnSrc(HTML, n)).join('\n')
   const p = new Function('BY', 'LADDER_TYPES', 'PRICE', 'window', 'document', 'NA_TXT',
-    `let cart=[];\n${b.pricing}\n${b.delivery}\n${b.m1}\n${glue}\n; return { setCart: (c) => { cart = c }, applyLadderShipping, m1Foot, m1LineText, m1Summary };`)(BY, LADDER_TYPES, PRICE, window, doc, 'n/a')
+    `let cart=[];\n${b.pricing}\n${b.delivery}\n${b.m1.replace('M1_FREE_STEP=false', 'M1_FREE_STEP=' + freeStep)}\n${glue}\n; return { win: window, setCart: (c) => { cart = c }, applyLadderShipping, m1Foot, m1LineText, m1Summary };`)(BY, LADDER_TYPES, PRICE, window, doc, 'n/a')
   p.applyLadderShipping(VIEW)
   return { p, doc }
 }
@@ -103,12 +103,18 @@ for (const [name, lines] of Object.entries(BASKETS)) {
     const groups = [...new Set(cart.map((c) => GRP(c.bc)))]
     if (units < 10) {
       // a hint per group in the bag: exactly that group's own prices, nothing from another group
-      const shown = groups.length === 1 ? [box.textContent] : [...box.innerHTML.matchAll(/<div>(.*?)<\/div>/g)].map((m) => m[1])
+      let shown = groups.length === 1 ? [box.textContent] : [...box.innerHTML.matchAll(/<div>(.*?)<\/div>/g)].map((m) => m[1])
+      if (groups.length > 1) {
+        // S9: the offer sentence once, then one price line per group
+        assert.equal(shown.shift(), 'Instant 70% off every item when your bag has 10+ items')
+        assert.equal(box.innerHTML.split('70% off').length, 2)
+        shown = shown.map((s) => s.replace(/^(£\d+) each for 1–9 items · (£[\d.]+) each at 10\+ items$/, '$1 each for 1–9 items · Instant 70% off every item when your bag has 10+ items ($2 each)'))
+      }
       assert.equal(shown.length, groups.length)
       for (const g of groups) {
         const t = shown.find((s) => s.includes(HINT[g]))
         assert.ok(t, g + ' hint missing: ' + shown.join(' | '))
-        if (groups.length > 1) assert.ok(t.startsWith(SINGLE[g] + ' items: '), t)
+        if (groups.length > 1) assert.ok(t.startsWith(SINGLE[g] + ' each for '), t)
         for (const o of ALL.filter((x) => x !== g)) {
           assert.ok(!t.includes(HINT[o]), g + ' line shows ' + o + ' price: ' + t)
           assert.ok(!t.includes('(' + TIER[o] + ' each)'), t)
@@ -150,4 +156,34 @@ test('"Now £" never appears in index.html (no was/now wording)', () => {
 
 test('no hints (hs.length === 0) hides the hint box', () => {
   assert.ok(HTML.includes("if(hs.length===0){ box.innerHTML=''; box.hidden=true; }"))
+})
+
+// S7: at 10+ with delivery still charged the bag says how many more make it free, and the total (= server)
+test('S7 is switched off until the legal answer: 10+ below free delivery states only the amount to add', () => {
+  p.setCart([{ bc: A, qty: 12 }]); p.m1Foot()
+  const near = doc.getElementById('cartM1Near').innerHTML
+  assert.ok(near.includes('for free delivery') && !near.includes('your total is'), near)
+})
+
+test('S7 free-delivery step (switch on): any line of the cheapest group with room fills the gap; total = api/checkout.js', async () => {
+  const { p, doc } = page(true)
+  const near = () => doc.getElementById('cartM1Near').innerHTML
+  for (const [lines, caps] of [[[[A, 12]], {}], [[[A, 11], [A2, 1]], { [A2]: 1 }], [[[A2, 1], [A, 11]], { [A]: 11 }]]) {
+    p.win.klAvail = (bc) => caps[bc] ?? 99
+    p.setCart(lines.map(([bc, qty]) => ({ bc, qty })))
+    p.m1Foot()
+    const sv = await server([{ bc: lines.find(([bc]) => !(bc in caps))?.[0] ?? A2, qty: 20 }])
+    assert.equal(sv.ship, 0)
+    assert.ok(near().includes('with 8 more') && near().includes('your total is ' + gbp(sv.total)), near())
+  }
+  p.win.klAvail = (bc) => bc === A ? 12 : 0   // nothing buyable anywhere: say nothing about a step
+  p.setCart([{ bc: A, qty: 12 }]); p.m1Foot()
+  assert.ok(near().includes('for free delivery') && !near().includes('your total is'), near())
+  // the bag's only line of the cheapest group is at its cap: another colour of that group, not in the bag, fills the gap
+  p.win.klAvail = (bc) => bc === A ? 2 : 99
+  p.setCart([{ bc: A, qty: 2 }, { bc: B, qty: 10 }]); p.m1Foot()
+  const sv2 = await server([{ bc: A, qty: 2 }, { bc: B, qty: 10 }, { bc: A2, qty: 2 }])
+  assert.equal(sv2.ship, 0)
+  assert.ok(near().includes('with 2 more') && near().includes('your total is ' + gbp(sv2.total)), near())
+  delete p.win.klAvail
 })

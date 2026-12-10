@@ -233,7 +233,7 @@ test('E1 (b): a bag with rings says the 10+ count is for non-ring items; 1-4 rin
   const p = page(publicLadders(ON))
   let L = p.m1Lines([{ bc: 'RB', qty: 9 }, { bc: RING, qty: 3 }])
   assert.deepEqual(L.rings, ['Add 2 more rings to check out (minimum 5)'])
-  assert.match(L.progress, /^Add 1 more non-ring item for 70% off every non-ring item/)
+  assert.match(L.progress, /^Add 1 more non-ring item(?: \(e\.g\. [^)]*\))? for 70% off every non-ring item/)
   L = p.m1Lines([{ bc: 'RA', qty: 6 }, { bc: RING, qty: 5 }])
   assert.deepEqual(L.rings, []); assert.match(L.progress, /^Add 4 more non-ring items/)
   L = p.m1Lines([{ bc: RING, qty: 4 }])

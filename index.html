@@ -435,6 +435,9 @@ footer .logo2{font-family:'Cormorant Garamond',serif; font-weight:500; font-size
 .cart-pre{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); margin-bottom:10px}
 .cart-checkout{width:100%; font-family:'Jost'; font-weight:400; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
   color:var(--bg); background:var(--ink); border:none; padding:16px 0; cursor:pointer; transition:.3s}
+/* S6: total, 'Add N more' and Secure Checkout stay on screen together while the rest of the footer scrolls under them */
+.cart .cart-go{position:sticky; bottom:0; z-index:1; background:var(--paper)}
+#cart .cart-foot{padding-bottom:0} #cart .cart-foot>:last-child{margin-bottom:22px}
 .cart-checkout:hover{opacity:.88} .cart-checkout:disabled{opacity:.4; cursor:default}
 .cart-wallet{text-align:center; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-top:10px}
 .cart-ship b{color:var(--accent); font-weight:600}
@@ -1054,10 +1057,12 @@ try{ if(window.__klSfPre&&window.klSfL){ klSfL.sfLayout(document, null, klSfL.vi
     <div class="cart-m1" id="cartM1" aria-live="polite" hidden></div>
     <div class="cart-sub"><span>Subtotal</span><span id="cartSub">£0.00</span></div>
     <div class="cart-shipline" id="cartShipLine"><span>UK delivery</span><span id="cartShipVal">£3.99</span></div>
-    <div class="cart-total"><span>Total inc. delivery</span><span id="cartTotal">£0.00</span></div>
     <div class="cart-pre" id="cartPre">Ships within 1–2 business days; delivery usually 2–5 business days after dispatch</div>
-    <div class="cart-m1near" id="cartM1Near" aria-live="polite" hidden></div>
-    <button class="cart-checkout" id="checkoutBtn" onclick="checkout()">Secure Checkout →</button>
+    <div class="cart-go">
+      <div class="cart-total"><span>Total inc. delivery</span><span id="cartTotal">£0.00</span></div>
+      <div class="cart-m1near" id="cartM1Near" aria-live="polite" hidden></div>
+      <button class="cart-checkout" id="checkoutBtn" onclick="checkout()">Secure Checkout →</button>
+    </div>
     <div class="cart-trustline">🔒 Secure payment · 14-day returns · A UK brand with shops in Watford and Guildford</div>
     <div class="cart-storeproof">Part of <b>Melbe Home</b> · shops in Watford &amp; Guildford</div>
     <div class="cart-wallet">Apple Pay &amp; Google Pay at checkout</div>
@@ -1625,6 +1630,10 @@ function m1Example(lines, g){ for(let i=lines.length-1;i>=0;i--){ const c=lines[
 function m1Hint(gr){ const ni=klRingsNote(), from=m1T().cart_qty_tier.from;
   return gbpShort(gr.single)+' each for 1–'+(from-1)+' items · '+(m1Pct(gr)!==null?'Instant '+m1Pct(gr)+'% off every'+ni+' item when your bag has '+from+'+'+ni+' items ('+gbpShort(gr.tier_each)+' each)':gbpShort(gr.tier_each)+' each when your bag has '+from+' or more'+ni+' items'); }
 function m1Hints(s){ const t=m1T(); return s.groups.filter(g=>!m1Flat(g.group)).map(g=>({group:t.groups[g.group], key:g.group, text:m1Hint(t.groups[g.group])})); }
+// S9: two or more price groups with the same owner-approved % = the offer sentence once, then one short price line per group.
+function m1HintsHtml(hs){ const from=m1T().cart_qty_tier.from, ni=klRingsNote(), ps=hs.map(x=>m1Pct(x.group));
+  if(ps[0]===null||!ps.every(p=>p===ps[0])) return hs.map(x=>'<div>'+gbpShort(x.group.single)+' items: '+x.text+'</div>').join('');
+  return '<div>Instant '+ps[0]+'% off every'+ni+' item when your bag has '+from+'+'+ni+' items</div>'+hs.map(x=>'<div>'+gbpShort(x.group.single)+' each for 1–'+(from-1)+' items · '+gbpShort(x.group.tier_each)+' each at '+from+'+'+ni+' items</div>').join(''); }
 function m1Lines(lines){
   const s=m1Summary(lines), out={progress:null, applied:null, promo:null};
   if(!s.units) return out;
@@ -1652,14 +1661,14 @@ function m1Lines(lines){
     if(sg!==null&&sg>0&&sg<s.to_unlock) out.delivery='Add '+sg+' more item'+(sg===1?'':'s')+klRingsShipNote()+' for free delivery';
     const pf=s.pct_off!==null?' for '+s.pct_off+'% off every'+klRingsNote()+' item':'';
     if(pf){   // = engine progress() with ui.percent_claim
-      const eg=s.unlock_lowers_total&&s.to_unlock>1?m1Example(lines, s.unlock_group):null;
+      const eg=s.unlock_lowers_total?m1ExampleOf(lines, s.unlock_group, lg.length):null;
       out.progress = !s.unlock_lowers_total ? 'Add '+s.to_unlock+' more'+nr+pf+' (from '+gbpP(s.unlock_tier_each_pence)+' each)'+(freeToo?' and free UK delivery':'')
-        : s.to_unlock===1 ? 'Add 1 more'+nr+pf+': total drops to '+gbpP(s.unlock_total_pence)+fd
+        : s.to_unlock===1 ? 'Add 1 more'+nr+(eg?' (e.g. '+eg+')':'')+pf+': total drops to '+gbpP(s.unlock_total_pence)+fd
         : 'Add '+s.to_unlock+' more'+nr+(eg?' (e.g. '+eg+')':'')+pf+': your total becomes '+gbpP(s.unlock_total_pence)+fd;
     } else if(s.unlock_lowers_total){
       // CTSI §20 / Komuta: the shopper does not have to work out the value; the figure is THIS cart at the threshold
-      const eg=m1Example(lines, s.unlock_group);
-      out.progress = s.to_unlock===1 ? 'Add 1 more'+nr+': total drops to '+gbpP(s.unlock_total_pence)+fd
+      const eg=m1ExampleOf(lines, s.unlock_group, lg.length);
+      out.progress = s.to_unlock===1 ? 'Add 1 more'+nr+(eg?' (e.g. '+eg+')':'')+': total drops to '+gbpP(s.unlock_total_pence)+fd
         : 'Add '+s.to_unlock+' more'+nr+(eg?' (e.g. '+eg+')':'')+': your total becomes '+gbpP(s.unlock_total_pence)+fd;
     } else {
       out.progress='Add '+s.to_unlock+' more'+nr+' to unlock '+s.tier_from+'+ prices (from '+gbpP(s.unlock_tier_each_pence)+' each)'+(freeToo?' and free UK delivery':'');
@@ -1667,6 +1676,27 @@ function m1Lines(lines){
   }
   if(spGap!==null&&spGap>0&&!out.delivery&&!freeToo) out.delivery='Add '+gbpP(spGap)+' for free delivery'+klBoxShipNote(lines);
   return out;
+}
+// S10: with more than one price group in the bag the example carries its price ('£5 Stretch Bracelets'), so the total is traceable.
+function m1ExampleOf(lines, g, groups){ const e=m1Example(lines, g); return e&&groups>1 ? gbpShort(m1T().groups[g].single)+' '+e : e; }
+// S7: 10+ price on, delivery still charged: how many more (of the cheapest in-bag line) make it free, and the new total.
+// Priced by the engine on the bag with those units added; no room to add them online = say nothing.
+// S7 (new total in words) waits for the lawyer's answer on "your total is £X" (LEGAL-CHECK, 10 Dec): off until then
+const M1_FREE_STEP=false;
+function m1FreeStep(s){
+  if(!M1_FREE_STEP||!s.tier_unlocked||!(s.shipping_pence>0)||SHIP.freeP===null) return '';
+  const lg=s.groups.filter(g=>!m1Flat(g.group)); if(!lg.length) return '';
+  const g=lg.reduce((a,b)=>b.tier_each<a.tier_each?b:a);
+  // any colour of that group with room can fill the gap: the bag's own lines first (latest first), then the rest of the shop
+  const avail=bc=>typeof window.klAvail==='function'?window.klAvail(bc):Infinity;
+  const pool=cart.map(c=>c.bc).reverse().concat(Object.keys(BY)).filter(bc=>m1Group(bc)===g.group);
+  const bag=cart.map(c=>({bc:c.bc,qty:c.qty})), added=[];
+  for(let n=1;n<=20;n++){
+    const bc=pool.find(x=>((bag.find(c=>c.bc===x)||{qty:0}).qty)<avail(x)); if(!bc) return '';
+    const line=bag.find(c=>c.bc===bc); if(line) line.qty++; else bag.push({bc,qty:1}); added.push({bc,qty:1});
+    const a=m1Summary(bag), d=m1BagDelivery(a, a.units);
+    if(d.free) return ': with '+n+' more (e.g. '+m1ExampleOf(added, g.group, lg.length)+') your total is '+gbpP(d.totalP); }
+  return '';
 }
 // Card / modal price (S1): "£8 each · £2.40 each when you buy any 10 or more items" (K-047 'any 10 items').
 // with an exact owner-approved percentage (K-046) the tier part reads "<pct>% off when you buy any 10+ items (£2.40 each)"
@@ -1789,13 +1819,13 @@ function m1Foot(){
   document.getElementById('shipFill').style.width=(!L.progress&&SHIP.freeP!==null ? (dlv.free?100:Math.min(100, s.charged_pence/SHIP.freeP*100)) : Math.min(100, (s.tier_units!==undefined?s.tier_units:q)/s.tier_from*100))+'%';
   const box=document.getElementById('cartM1');
   if(L.applied){ box.innerHTML='<span class="m1on">✓ '+L.applied+'</span><span class="m1promo">'+L.promo+'</span>'; box.hidden=false; }
-  else if(q&&s.tier_units!==0){ const hs=m1Hints(s); if(hs.length===0){ box.innerHTML=''; box.hidden=true; } else { if(hs.length===1) box.textContent=hs[0].text; else box.innerHTML=hs.map(x=>'<div>'+gbpShort(x.group.single)+' items: '+x.text+'</div>').join(''); box.hidden=false; } }   // U5: each group in the bag states its own prices (was: always the Gradient group)
+  else if(q&&s.tier_units!==0){ const hs=m1Hints(s); if(hs.length===0){ box.innerHTML=''; box.hidden=true; } else { if(hs.length===1) box.textContent=hs[0].text; else box.innerHTML=m1HintsHtml(hs); box.hidden=false; } }   // U5: each group in the bag states its own prices (was: always the Gradient group)
   else { box.innerHTML=''; box.hidden=true; }
   document.getElementById('cartPre').textContent=itemWord(q)+' · ships within 1–2 business days';
   // CTSI §20 (K&D): the same 'Add N more' line again right above Secure Checkout, the last screen before payment.
   // K-069: 1-4 rings = 'Add N more rings to check out (minimum 5)' above Secure Checkout, and checkout is disabled (the server refuses it too)
   const near=document.getElementById('cartM1Near'), rl=L.rings||[];
-  if(near){ if(rl.length||L.delivery){ near.innerHTML=rl.concat(L.progress?[L.progress]:[], L.delivery?[L.delivery]:[]).map(x=>'<span class="kl-near">'+x+'</span>').join(''); near.hidden=false; } else { near.textContent=L.progress||''; near.hidden=!L.progress; } }
+  if(near){ if(rl.length||L.delivery){ near.innerHTML=rl.concat(L.progress?[L.progress]:[], L.delivery?[L.delivery+m1FreeStep(s)]:[]).map(x=>'<span class="kl-near">'+x+'</span>').join(''); near.hidden=false; } else { near.textContent=L.progress||''; near.hidden=!L.progress; } }
   const cb=document.getElementById('checkoutBtn'); cb.disabled=!cart.length||rl.length>0;
   if(rl.length) cb.setAttribute('aria-describedby','cartM1Near'); else cb.removeAttribute('aria-describedby');
 }

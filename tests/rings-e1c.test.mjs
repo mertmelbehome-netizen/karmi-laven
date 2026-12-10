@@ -149,8 +149,11 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // (the 70% sentence and the delivery fee/threshold are kept word for word; the three price steps and the timing sentence left the meta only)
 // re-pinned 7 Dec 2026 ON PURPOSE (fix/bag-delivery-once): diffed record(OFF) and record(null) against origin/master a2e5a2a on LF files:
 // the ONLY change is the bag band (#cartShip) no longer repeating 'Add £x for free delivery' (said once, above Secure Checkout)
-const PIN_OFF = 'b57376b5b983fed39c66e673d2022106bd2bf3ad5f78d99972e750310d97d8df'
-const PIN_FALLBACK = 'b57376b5b983fed39c66e673d2022106bd2bf3ad5f78d99972e750310d97d8df'   // M1_FALLBACK = publicLadders(ladders.json)
+// re-pinned 10 Dec 2026 ON PURPOSE (fix/bag-rules-s6-s10, basket rules S7/S9/S10): diffed record(OFF) and record(null) against
+// origin/master dce06da: ONLY bag lines changed: "(e.g. …)" on every stated new total (with its price when 2+ price groups),
+// the 70% sentence once for a mixed bag. The 10+ "with N more … your total is £X" step is switched off (M1_FREE_STEP, legal check)
+const PIN_OFF = '6ba9e0bd936491247912da5adc742a7203e462b119ffa2d637fc31998d748b5a'
+const PIN_FALLBACK = '6ba9e0bd936491247912da5adc742a7203e462b119ffa2d637fc31998d748b5a'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)
@@ -203,7 +206,7 @@ test('rings ON: every 10+ / 10 or more / any mix claim says "non-ring items" (pr
   const nine = r.bags[3].foot   // 9 B, no ring in the bag: the bag still says rings don't count
   assert.equal(nine[1][1], '<span class="note">£1.49 UK delivery · free with any 10+ items (rings included)</span>')
   assert.equal(nine[4][0], '£8 each for 1–9 items · Instant 70% off every non-ring item when your bag has 10+ non-ring items (£2.40 each)')
-  assert.match(r.bags[10].lines.progress, /^Add 1 more non-ring item for 70% off every non-ring item/)
+  assert.match(r.bags[10].lines.progress, /^Add 1 more non-ring item(?: \(e\.g\. [^)]*\))? for 70% off every non-ring item/)
   assert.match(r.bags[11].lines.progress, /^Add 4 more non-ring items /)
   assert.match(r.meta[0], /^Bracelets and necklaces from £1\.50 each when you buy any 10\+ non-ring items \(Instant 70% off every item, any mix\)\. £3\.99 UK delivery, free on orders of £30 or more\.$/)   // static meta sentence (owner 25 Nov 2026)
   // 5 rings + 3 items: counted rings, delivery line of its own; 9 B + 3 rings = 12 items: delivery free

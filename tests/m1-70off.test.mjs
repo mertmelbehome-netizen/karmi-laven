@@ -114,8 +114,8 @@ test('#4 bag 1–9: "Add N more for 70% off every item", N = 10 − all units; p
   // owner 25 Nov 2026: a 10+ bag under £30 pays £3.99, so the unlock line never promises free delivery and names the fee
   assert.equal(M([{ bc: G1, qty: 1 }]), 'Add 9 more for 70% off every item (from £2.40 each)')
   assert.equal(M([{ bc: G1, qty: 3 }]), 'Add 7 more for 70% off every item (from £2.40 each)')
-  assert.equal(M([{ bc: G1, qty: 9 }]), 'Add 1 more for 70% off every item: total drops to £24.00 + £3.99 delivery')
-  assert.equal(M([{ bc: 'SA', qty: 2 }, { bc: G1, qty: 1 }, { bc: 'SC', qty: 1 }]), 'Add 6 more (e.g. Stretch Bracelets) for 70% off every item: your total becomes £18.30 + £3.99 delivery')
+  assert.equal(M([{ bc: G1, qty: 9 }]), 'Add 1 more (e.g. Bead bracelets) for 70% off every item: total drops to £24.00 + £3.99 delivery')   // S10: a stated total names what it assumes
+  assert.equal(M([{ bc: 'SA', qty: 2 }, { bc: G1, qty: 1 }, { bc: 'SC', qty: 1 }]), 'Add 6 more (e.g. £5 Stretch Bracelets) for 70% off every item: your total becomes £18.30 + £3.99 delivery')
   assert.equal(p.m1Lines([{ bc: G1, qty: 1 }]).delivery, 'Add £22.00 for free delivery')
   for (let g = 0; g <= 9; g++) for (let a = 0; a <= 4; a++) for (let c = 0; c <= 3; c++) {
     const n = g + a + c
