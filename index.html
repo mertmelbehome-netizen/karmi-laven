@@ -1687,7 +1687,7 @@ function m1FreeStep(s){
   const g=lg.reduce((a,b)=>b.tier_each<a.tier_each?b:a);
   // any colour of that group with room can fill the gap: the bag's own lines first (latest first), then the rest of the shop
   const avail=bc=>typeof window.klAvail==='function'?window.klAvail(bc):Infinity;
-  const pool=cart.map(c=>c.bc).reverse().concat(typeof colours!=='undefined'?colours.map(c=>c.bc):[]).filter(bc=>m1Group(bc)===g.group);
+  const pool=cart.map(c=>c.bc).reverse().concat(Object.keys(BY)).filter(bc=>m1Group(bc)===g.group);
   const bag=cart.map(c=>({bc:c.bc,qty:c.qty})), added=[];
   for(let n=1;n<=20;n++){
     const bc=pool.find(x=>((bag.find(c=>c.bc===x)||{qty:0}).qty)<avail(x)); if(!bc) return '';

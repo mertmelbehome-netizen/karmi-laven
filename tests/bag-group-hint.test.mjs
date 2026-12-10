@@ -169,8 +169,14 @@ test('S7 free-delivery step: any line of the cheapest group with room fills the 
     assert.equal(sv.ship, 0)
     assert.ok(near().includes('with 8 more') && near().includes('your total is ' + gbp(sv.total)), near())
   }
-  p.win.klAvail = () => 12   // no room anywhere in the bag: say nothing about a step
+  p.win.klAvail = (bc) => bc === A ? 12 : 0   // nothing buyable anywhere: say nothing about a step
   p.setCart([{ bc: A, qty: 12 }]); p.m1Foot()
   assert.ok(near().includes('for free delivery') && !near().includes('your total is'), near())
+  // the bag's only line of the cheapest group is at its cap: another colour of that group, not in the bag, fills the gap
+  p.win.klAvail = (bc) => bc === A ? 2 : 99
+  p.setCart([{ bc: A, qty: 2 }, { bc: B, qty: 10 }]); p.m1Foot()
+  const sv2 = await server([{ bc: A, qty: 2 }, { bc: B, qty: 10 }, { bc: A2, qty: 2 }])
+  assert.equal(sv2.ship, 0)
+  assert.ok(near().includes('with 2 more') && near().includes('your total is ' + gbp(sv2.total)), near())
   delete p.win.klAvail
 })
