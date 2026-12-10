@@ -103,12 +103,18 @@ for (const [name, lines] of Object.entries(BASKETS)) {
     const groups = [...new Set(cart.map((c) => GRP(c.bc)))]
     if (units < 10) {
       // a hint per group in the bag: exactly that group's own prices, nothing from another group
-      const shown = groups.length === 1 ? [box.textContent] : [...box.innerHTML.matchAll(/<div>(.*?)<\/div>/g)].map((m) => m[1])
+      let shown = groups.length === 1 ? [box.textContent] : [...box.innerHTML.matchAll(/<div>(.*?)<\/div>/g)].map((m) => m[1])
+      if (groups.length > 1) {
+        // S9: the offer sentence once, then one price line per group
+        assert.equal(shown.shift(), 'Instant 70% off every item when your bag has 10+ items')
+        assert.equal(box.innerHTML.split('70% off').length, 2)
+        shown = shown.map((s) => s.replace(/^(£\d+) each for 1–9 items · (£[\d.]+) each at 10\+ items$/, '$1 each for 1–9 items · Instant 70% off every item when your bag has 10+ items ($2 each)'))
+      }
       assert.equal(shown.length, groups.length)
       for (const g of groups) {
         const t = shown.find((s) => s.includes(HINT[g]))
         assert.ok(t, g + ' hint missing: ' + shown.join(' | '))
-        if (groups.length > 1) assert.ok(t.startsWith(SINGLE[g] + ' items: '), t)
+        if (groups.length > 1) assert.ok(t.startsWith(SINGLE[g] + ' each for '), t)
         for (const o of ALL.filter((x) => x !== g)) {
           assert.ok(!t.includes(HINT[o]), g + ' line shows ' + o + ' price: ' + t)
           assert.ok(!t.includes('(' + TIER[o] + ' each)'), t)

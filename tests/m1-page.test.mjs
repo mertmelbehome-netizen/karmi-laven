@@ -109,7 +109,7 @@ test('M1 cart lines (Komuta rule): figure from THIS cart; "drops/becomes" only w
   assert.equal(L(3).progress, 'Add 7 more (e.g. Bead bracelets): your total becomes £24.00 with free delivery')
   assert.equal(L(5).progress, 'Add 5 more (e.g. Bead bracelets): your total becomes £24.00 with free delivery')
   assert.equal(L(8).progress, 'Add 2 more (e.g. Bead bracelets): your total becomes £24.00 with free delivery')
-  assert.deepEqual(L(9), { progress: 'Add 1 more: total drops to £24.00 with free delivery', applied: null, promo: null })
+  assert.deepEqual(L(9), { progress: 'Add 1 more (e.g. Bead bracelets): total drops to £24.00 with free delivery', applied: null, promo: null })
   assert.deepEqual(L(10), { progress: null, applied: '10+ price applied: £2.40 each', promo: 'Promo codes can’t be used with the 10+ price.' })
   assert.equal(L(14).applied, '10+ price applied: £2.40 each')
   // mixed 10: different 10+ prices -> no single "each" figure
@@ -118,8 +118,8 @@ test('M1 cart lines (Komuta rule): figure from THIS cart; "drops/becomes" only w
   const M = (lines) => p.m1Lines(lines).progress
   assert.equal(M([{ bc: 'SA', qty: 1 }]), 'Add 9 more to unlock 10+ prices (from £1.50 each) and free UK delivery')
   assert.equal(M([{ bc: 'SA', qty: 1 }, { bc: G1, qty: 1 }]), 'Add 8 more to unlock 10+ prices (from £1.50 each) and free UK delivery')
-  assert.equal(M([{ bc: 'SA', qty: 1 }, { bc: G1, qty: 1 }, { bc: 'SC', qty: 1 }]), 'Add 7 more (e.g. Stretch Bracelets): your total becomes £18.30 with free delivery')
-  assert.equal(M([{ bc: 'SA', qty: 2 }, { bc: G1, qty: 1 }, { bc: 'SC', qty: 1 }]), 'Add 6 more (e.g. Stretch Bracelets): your total becomes £18.30 with free delivery')
+  assert.equal(M([{ bc: 'SA', qty: 1 }, { bc: G1, qty: 1 }, { bc: 'SC', qty: 1 }]), 'Add 7 more (e.g. £5 Stretch Bracelets): your total becomes £18.30 with free delivery')
+  assert.equal(M([{ bc: 'SA', qty: 2 }, { bc: G1, qty: 1 }, { bc: 'SC', qty: 1 }]), 'Add 6 more (e.g. £5 Stretch Bracelets): your total becomes £18.30 with free delivery')
   assert.equal(M([{ bc: 'SC', qty: 3 }]), 'Add 7 more (e.g. Bangles): your total becomes £39.00 with free delivery')
   assert.equal(M([{ bc: 'SC', qty: 2 }]), 'Add 8 more to unlock 10+ prices (from £3.90 each) and free UK delivery')
   // a cart without group A never shows the generic £15.00
