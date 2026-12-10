@@ -152,8 +152,8 @@ const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex')
 // re-pinned 10 Dec 2026 ON PURPOSE (fix/bag-rules-s6-s10, basket rules S7/S9/S10): diffed record(OFF) and record(null) against
 // origin/master dce06da: ONLY bag lines changed: "(e.g. …)" on every stated new total (with its price when 2+ price groups),
 // "with N more … your total is £X" after "Add £x for free delivery" at 10+, and the 70% sentence once for a mixed bag
-const PIN_OFF = ''
-const PIN_FALLBACK = ''   // M1_FALLBACK = publicLadders(ladders.json)
+const PIN_OFF = 'a899cc01837582a30ce39919f932a1da2375182c65026e85c3724e0be9b84c93'
+const PIN_FALLBACK = 'a899cc01837582a30ce39919f932a1da2375182c65026e85c3724e0be9b84c93'   // M1_FALLBACK = publicLadders(ladders.json)
 
 test('rings OFF (ladders.json today + first paint): every page text byte-for-byte = master (sha pin)', () => {
   assert.equal(RAW.flat_groups.R.enabled, false)
