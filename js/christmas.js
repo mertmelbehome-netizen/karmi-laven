@@ -47,6 +47,16 @@
   var XM_FAQ_Q = 'Last order date for Christmas?';
   /*KL-XMAS-CORE-END*/
 
+  /*KL-XMAS-DISPATCH-START*/
+  // Christmas dispatch line (22 Dec 2026, Mert: the shop stays open all through Christmas). 25 and 28 Dec are bank
+  // holidays, so "ships within 1-2 business days" is not true for orders placed in these days. They ship from
+  // Tuesday 29 December. Pure date rule on the London calendar day: it starts and ends by itself, nothing in the DB.
+  var XD_FROM = '2026-12-24', XD_TO = '2026-12-28';
+  var XD_SHORT = 'Orders placed over Christmas ship from Tuesday 29 December';
+  var XD_LONG = 'Orders placed from Thursday 24 to Monday 28 December ship from Tuesday 29 December (25 and 28 December are bank holidays); delivery usually takes 2\u20135 business days after dispatch.';
+  function xdActive(now) { var d = xmLondonToday(now || new Date()); return d >= XD_FROM && d <= XD_TO; }
+  /*KL-XMAS-DISPATCH-END*/
+
   if (!W || !W.document) return;
   var doc = W.document;
   var CSS = '.kl-xmas{font-size:13px;line-height:1.55;color:#5c554a;font-weight:400;letter-spacing:.01em}'
@@ -91,6 +101,58 @@
     line('klXmasShip', 'kl-xmas-ship', 'p', long, doc.querySelector('[data-kl-xmas-anchor]'));
   }
   W.klXmasApply = function (c) { try { apply(c); } catch (e) { /* no notice */ } };
+
+  // Dispatch line: announce bar, delivery line, bag, FAQ, Shipping & Returns. Active only on the London days XD_FROM..XD_TO;
+  // outside them it restores the normal wording, so it needs no clean-up.
+  var XD_NORMAL = 'Ships within 1\u20132 business days \u00b7 ';
+  function dispatchApply(now) {
+    try {
+      var on = xdActive(now), an = doc.querySelector('.announce .an-ship');
+      if (an) an.textContent = on ? XD_SHORT + ' \u00b7 ' : XD_NORMAL;
+      ['klXdHero', 'klXdBag', 'klXdFaq', 'klXdShip'].forEach(drop);
+      if (!on) return;
+      style();
+      line('klXdHero', 'kl-xmas kl-xmas-hero', 'div', XD_SHORT, doc.querySelector('.hero .launchfee') || doc.querySelector('#klInfo .launchfee'));
+      line('klXdBag', 'kl-xmas kl-xmas-bag', 'div', XD_SHORT, doc.getElementById('cartPre'));
+      line('klXdShip', 'kl-xmas-ship', 'p', XD_LONG, doc.querySelector('[data-kl-xmas-anchor]'));
+      var grid = doc.querySelector('.gtknow-grid');
+      if (grid) {
+        var f = doc.createElement('div'); f.id = 'klXdFaq'; f.className = 'faq kl-xmas-faq';
+        var q = doc.createElement('p'); q.className = 'faq-q'; q.textContent = 'When will my Christmas order ship?';
+        var a = doc.createElement('p'); a.className = 'faq-a'; a.textContent = XD_LONG;
+        f.appendChild(q); f.appendChild(a);
+        var qs = grid.querySelectorAll('.faq-q'), at = null;
+        for (var i = 0; i < qs.length; i++) if (/^When will my order arrive/.test(qs[i].textContent)) at = qs[i].parentNode;
+        if (at) after(at, f); else grid.appendChild(f);
+      }
+    } catch (e) { /* no change */ }
+  }
+  // The page's other "ships within 1-2 business days" sentences (bag line, product card, FAQ, delivery list) would
+  // contradict the line above while it is active: rewrite them in place (and again when the page re-renders them).
+  var XD_RE = /(ships?|ship from our Watford shop|dispatch)( within| in) 1[\u2013-]2 business days/i, XD_SEL = '.announce .an-ship,#cartPre,.cart-pre,.ship24,#mStock,.faq-a,.gtknow-grid p,li', xdBusy = false, xdObs = null;
+  function xdRewrite() {
+    if (xdBusy || !xdActive()) return;
+    xdBusy = true;
+    try {
+      var els = doc.querySelectorAll(XD_SEL);
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (e.id === 'klXdFaq' || e.closest && e.closest('#klXdFaq, #klXdShip')) continue;
+        for (var n = e.firstChild; n; n = n.nextSibling) {
+          if (n.nodeType === 3 && XD_RE.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(XD_RE, function (m, v) { return /^dispatch/i.test(v) ? 'dispatch from Tuesday 29 December' : v.replace(/ within$| in$/, '') + ' from Tuesday 29 December'; });
+        }
+      }
+    } catch (e) { /* ignore */ } finally { xdBusy = false; }
+  }
+  function xdWatch() {
+    if (xdObs || !xdActive() || typeof W.MutationObserver !== 'function' || !doc.body) return;
+    var t = null;
+    xdObs = new W.MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; xdRewrite(); }, 50); });
+    xdObs.observe(doc.body, { childList: true, subtree: true, characterData: true });
+    xdRewrite();
+  }
+  W.klXmasDispatch = function (now) { dispatchApply(now); xdRewrite(); xdWatch(); };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { W.klXmasDispatch(); }); else W.klXmasDispatch();
 
   // Pages without the live-stock loader ask /api/stock themselves (short timeout; any failure = no notice).
   var me = doc.currentScript;
