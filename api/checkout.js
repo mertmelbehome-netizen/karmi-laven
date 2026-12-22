@@ -1,3 +1,4 @@
+import { xdActive } from './_xmas-dispatch.js';
 import Stripe from 'stripe';
 import { randomUUID } from 'crypto';
 import { fetchAvailable, shortages } from './_stock-lib.js';
@@ -236,8 +237,8 @@ export function createHandler({
       const sb = shipBasis(units, amount, table);
       const freeShip = freeShipping(sb.amountP, sb.units, table);
       const shipping_options = [ freeShip
-        ? { shipping_rate_data: { display_name: 'Free UK shipping', type: 'fixed_amount', fixed_amount: { amount: 0, currency: 'gbp' }, delivery_estimate:{minimum:{unit:'business_day',value:2},maximum:{unit:'business_day',value:5}} } }
-        : { shipping_rate_data: { display_name: 'UK standard shipping', type: 'fixed_amount', fixed_amount: { amount: shippingFeeP(sb.amountP, sb.units, table), currency: 'gbp' }, delivery_estimate:{minimum:{unit:'business_day',value:2},maximum:{unit:'business_day',value:5}} } } ];
+        ? { shipping_rate_data: { display_name: 'Free UK shipping', type: 'fixed_amount', fixed_amount: { amount: 0, currency: 'gbp' }, ...(xdActive() ? {} : { delivery_estimate:{minimum:{unit:'business_day',value:2},maximum:{unit:'business_day',value:5}} }) } }
+        : { shipping_rate_data: { display_name: 'UK standard shipping', type: 'fixed_amount', fixed_amount: { amount: shippingFeeP(sb.amountP, sb.units, table), currency: 'gbp' }, ...(xdActive() ? {} : { delivery_estimate:{minimum:{unit:'business_day',value:2},maximum:{unit:'business_day',value:5}} }) } } ];
       const origin = req.headers.origin || 'https://karmilaven.com';
       // Promotion codes apply to the whole Stripe session, so they stay on ONLY for Gradient-Edit-only carts
       // (plan §3.3 / K&D 3b).
