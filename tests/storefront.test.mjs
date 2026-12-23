@@ -76,7 +76,7 @@ test('flag OFF: the boot switch loads nothing (no extra request, page as before)
 
 test('flag ON: storefront css + js load; ?sf=families works only on localhost or when the server says preview', () => {
   const on = boot({ storefront: { families: true, sold_out: 'last', refresh_s: 60 }, ladders: LIVE })
-  assert.deepEqual(on.added, ['/css/storefront.css?v=chips5', '/js/storefront.js?v=chips10'])
+  assert.deepEqual(on.added, ['/css/storefront.css?v=chips6', '/js/storefront.js?v=chips10'])
   assert.equal(on.cfg.families, true); assert.equal(on.cfg.progress, false)
   assert.equal(boot({ storefront: { families: false, preview: true } }, 'https://karmi-laven-git-feat-x.vercel.app/?sf=families').cfg.families, true)
   // production (incl. prod's *.vercel.app alias): the server says preview:false -> ?sf= does nothing (Komuta 23 Nov)

@@ -275,6 +275,16 @@ html.kl-v2 .bagbtn{transition:border-color .25s}
 html.kl-v2 .cbody .add:focus-visible, html.kl-v2 .bagbtn:focus-visible, html.kl-v2 .stickybar .sbtn:focus-visible,
 html.kl-v2 .cart-checkout:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 html.kl-v2 button, html.kl-v2 [role=tab], html.kl-v2 a{touch-action:manipulation; -webkit-tap-highlight-color:rgba(52,48,42,.08)}
+/* pressed state (design review item 5): the 'scale' property, not transform, so buttons that centre themselves with a
+   transform (sticky bar, pills) do not jump; no hover dependency; reduced motion keeps the colour change only */
+html.kl-v2 button:not(:disabled):active, html.kl-v2 .btn:active, html.kl-v2 a.btn:active, html.kl-v2 [role=tab]:active{scale:.97; opacity:.88; transition-property:scale, opacity; transition-duration:.08s}
+@media (prefers-reduced-motion:reduce){html.kl-v2 button:not(:disabled):active, html.kl-v2 .btn:active, html.kl-v2 a.btn:active, html.kl-v2 [role=tab]:active{scale:1}}
+/* tap targets (design review item 6): inline text links get a 44 px hit area through an invisible ::after, so the text, line
+   spacing and layout do not move. The card name link and the footer links were 18-22 px high.
+   Left out on purpose: the cookie banner's Learn more link (its 44 px area covered the top of the Reject button; declining must be as easy as
+   accepting) and the all-pieces text list at the page foot (lines 25 px apart, areas would overlap). */
+html.kl-v2 .nm a.kl-plink, html.kl-v2 .fbot a{position:relative}
+html.kl-v2 .nm a.kl-plink::after, html.kl-v2 .fbot a::after{content:""; position:absolute; left:-4px; right:-4px; top:50%; height:44px; transform:translateY(-50%)}
 /* bag: drawer scroll stays in the drawer; tighter line rhythm so more lines show above the totals; 44 px qty field;
    totals on one baseline */
 html.kl-v2 .cart-items{overscroll-behavior:contain}
