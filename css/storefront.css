@@ -470,3 +470,27 @@ html.kl-v2:not([data-kl-live]) #klInfo{margin-top:100vh; animation:klLive 0s lin
 html.kl-v2:not([data-kl-live]) #klInfo ~ section{animation-delay:2.5s !important}
 html.kl-v2:not([data-kl-live]) #klInfo{animation-delay:2.5s, 8s !important}
 }
+
+/* ---- motion PR 3, A: swipe from colour to colour (js/colourswipe.js; Charm Bracelets view only) ----
+   Fixed heights on purpose: the box is reserved by css before the script fills it (CLS 0). Slide width W = min(250px, 62vw);
+   box = W*1.25 (photo) + 40 (name) + 44 (counter / dots row) + 28 (padding). Only opacity moves (the colour wash). */
+html.kl-v2.kl-cs-on .kl-cs{grid-column:1/-1; margin:0 0 14px; min-height:calc(min(250px,62vw)*1.25 + 112px)}
+html.kl-v2 .kl-cs[hidden]{display:none}
+html.kl-v2 .kl-cs-in{position:relative; overflow:hidden; border:1px solid var(--hair); background:var(--paper); padding:14px 0; height:calc(min(250px,62vw)*1.25 + 112px)}
+html.kl-v2 .kl-cs-w{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .3s ease-out}
+html.kl-v2 .kl-cs-w.on{opacity:.2}
+html.kl-v2 .kl-cs-t{position:relative; display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+  scrollbar-width:none; padding:0 calc((100% - min(250px,62vw))/2); -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y}
+html.kl-v2 .kl-cs-t::-webkit-scrollbar{display:none}
+html.kl-v2 .kl-cs-t:focus-visible, html.kl-v2 .kl-cs-s:focus-visible, html.kl-v2 .kl-cs-d:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+html.kl-v2 .kl-cs-s{flex:0 0 min(250px,62vw); scroll-snap-align:center; scroll-snap-stop:always; display:block; padding:0; margin:0; border:0; background:none; font:inherit; color:var(--ink); text-align:center; cursor:pointer}
+html.kl-v2 .kl-cs-im{display:block; width:100%; aspect-ratio:4/5; overflow:hidden; background:var(--paper)}
+html.kl-v2 .kl-cs-im img{display:block; width:100%; height:100%; object-fit:cover}
+html.kl-v2 .kl-cs-n{display:block; height:40px; line-height:40px; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+html.kl-v2 .kl-cs-f{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; height:44px; font-size:13px; color:var(--soft)}
+html.kl-v2 .kl-cs-ds{display:flex; justify-content:center}
+html.kl-v2 .kl-cs-d{position:relative; width:44px; height:44px; margin:0; padding:0; border:0; background:none; cursor:pointer}
+html.kl-v2 .kl-cs-d::after{content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--ink); opacity:.28}
+html.kl-v2 .kl-cs-d[aria-current="true"]::after{opacity:.9}
+html.kl-v2 .kl-cs-f:has(.kl-cs-ds) .kl-cs-c{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){html.kl-v2 .kl-cs-w{transition:none}}
