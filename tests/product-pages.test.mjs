@@ -36,11 +36,11 @@ test('slug: ASCII, lowercase, hyphens; path = /p/<slug(name)>-<lowercase barcode
   assert.equal(productPath('', '1268'), '/p/1268')
 })
 
-test('catalogue: every Gradient DATA row + photo/tile-sellable cards; no hair, no rings; paths unique and end in the barcode', () => {
+test('catalogue: every Gradient DATA row + photo/tile-sellable cards (hair included since 23 Dec); no rings; paths unique and end in the barcode', () => {
   assert.equal(CAT.filter((x) => x.kind === 'gradient').length, DATA.length)
-  const fam = CARDS.filter((c) => !['hair', 'rings'].includes(c.tab) && (c.photo || c.tile_sellable))
+  const fam = CARDS.filter((c) => c.tab !== 'rings' && (c.photo || c.tile_sellable))
   assert.equal(CAT.filter((x) => x.kind === 'family').length, fam.length)
-  assert.ok(!CAT.some((x) => x.tab === 'hair' || x.tab === 'rings'))
+  assert.ok(!CAT.some((x) => x.tab === 'rings') && CAT.some((x) => x.tab === 'hair'))
   const paths = CAT.map((x) => x.path)
   assert.equal(new Set(paths).size, paths.length)
   for (const x of CAT) {
