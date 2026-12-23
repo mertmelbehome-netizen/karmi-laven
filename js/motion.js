@@ -31,13 +31,14 @@
 
   var CSS = '.kl-fly{position:fixed;left:0;top:0;z-index:70;pointer-events:none;margin:0;overflow:hidden;border-radius:6px;will-change:transform,opacity}' +
     '.kl-fly img{display:block;width:100%;height:100%;object-fit:cover}' +
-    '.kl-tray{padding:10px 0 2px}.kl-tray[hidden]{display:none}' +
+    '.kl-tray{padding:2px 0 1px}.kl-tray[hidden]{display:none}' +
     '.kl-tray .kt-row{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}' +
-    '.kl-tray .kt-s{aspect-ratio:4/5;border:1px dashed rgba(0,0,0,.28);border-radius:4px;overflow:hidden;background:transparent}' +
+    '.kl-tray .kt-s{aspect-ratio:1.15;border:1px dashed rgba(0,0,0,.28);border-radius:4px;overflow:hidden;background:transparent}' +
     '.kl-tray .kt-s.on{border:1px solid rgba(0,0,0,.18)}' +
     '.kl-tray .kt-s img,.kl-tray .kt-s i{display:block;width:100%;height:100%;object-fit:cover}' +
-    '.kl-tray .kt-t{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--ink)}' +
-    '.kl-tray .kt-t b{font-weight:500}'
+    '.kl-tray .kt-t{display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-size:12px;color:var(--ink)}' +
+    '.kl-tray .kt-t b{font-weight:500}' +
+    '.shipbar.kl-dup{display:none}'
   var st = DOC.createElement('style'); st.textContent = CSS; DOC.head.appendChild(st)
 
   var $ = function (s) { return DOC.querySelector(s) }
@@ -98,11 +99,14 @@
     var t = ensureTray(); if (!t) return
     var m = null
     try { m = typeof m1On === 'function' && m1On() ? trayModel(units(), m1Summary(cart)) : null } catch (e) { m = null }
-    if (!m) { t.hidden = true; prevN = 0; return }
+    if (!m) { t.hidden = true; prevN = 0; var b0 = $('#shipBar'); if (b0) b0.classList.remove('kl-dup'); return }
     var html = ''
     for (var i = 0; i < m.from; i++) html += i < m.slots.length ? slotHtml(m.slots[i]) : '<span class="kt-s"></span>'
     t.innerHTML = '<div class="kt-row">' + html + '</div><div class="kt-t"><b>' + m.count + '</b><span>' + m.text + '</span></div>'
     t.hidden = false
+    /* the thin bar under the tray says the same thing (same fraction): drop it while the tray is showing it (24 Dec: duplicate + pushed the 10+ line out of 375x667) */
+    var bar = $('#shipBar'), fill = $('#shipFill')
+    if (bar) { var same = !m.full && fill && Math.abs(parseFloat(fill.style.width) - m.n / m.from * 100) < 1; bar.classList.toggle('kl-dup', !!same) }
     var open = $('#cart') && $('#cart').classList.contains('open')
     if (open && !still() && m.n > prevN) {
       var s = t.querySelectorAll('.kt-s')
@@ -115,6 +119,7 @@
     }
     prevN = m.n
   }
+
 
   function wrap(name, after) {
     var orig = W[name]; if (typeof orig !== 'function' || orig.__klm) return

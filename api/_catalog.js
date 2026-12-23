@@ -96,9 +96,21 @@ function bigOf(big, img, own2x) {
   return { image2x: img && own2x ? own2x : null, image1w: 800, image2xw: 1600 };
 }
 
+/** Look-closer pair of a family card (animation E): { src, src2x, w2x, x, y } or null. Needs the card's QC main photo AND a QC <bc>_2 gallery photo, and a listed focus point. */
+function closeOf(close, big, c) {
+  const f = close[String(c.barcode)];
+  if (!f || !c.photo || !c.photo_qc || !Number.isFinite(f.x) || !Number.isFinite(f.y)) return null;
+  const want = `/img/fam/${c.barcode}_2.jpg`;
+  const g = (c.photos || []).find((p) => p && p.src === want && p.qc === true);
+  if (!g) return null;
+  const b = big[want];
+  return { src: want, src2x: b && b.src ? b.src : null, w1: b && b.w1 ? b.w1 : 800, w2x: b && b.w ? b.w : 1600, x: f.x, y: f.y };
+}
+
 /** Catalogue entries from the two sources (pure; tests pass fixtures). */
-export function buildCatalog(gradientRows, cards, big) {
+export function buildCatalog(gradientRows, cards, big, close) {
   const out = [];
+  close = close || {};   // data/photo-close.json: barcode -> { x, y } (the look-closer pairs: worn main photo + its <bc>_2 close-up)
   big = big || {};   // data/photo-2x.json: live photo path -> { src, w, w1 } (the large file, its width, the width the small file gives a 4:5 box)
   const seen = new Set();
   for (const d of gradientRows || []) {
@@ -117,7 +129,7 @@ export function buildCatalog(gradientRows, cards, big) {
     seen.add(bc);
     out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: NO_GLASS_FAMILY.indexOf(bc) >= 0 ? c.line : (LINE_PAGE_NAME[c.line] || c.line),   // K&D #172 R2: crumbs / p.line of 1402 / 1328 say plain "Bead Necklace"
       material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
-      image: c.photo || null, ...bigOf(big, c.photo, c.photo_2x), ai_image: !!c.ai_image, path: productPath(name, bc) });
+      image: c.photo || null, ...bigOf(big, c.photo, c.photo_2x), close: closeOf(close, big, c), ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
   return out;
 }
@@ -129,7 +141,8 @@ export function loadCatalog() {
   const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
   const cards = JSON.parse(readFileSync(join(process.cwd(), 'data', 'cards.json'), 'utf8')).cards;
   let big = {}; try { big = JSON.parse(readFileSync(join(process.cwd(), 'data', 'photo-2x.json'), 'utf8')); delete big._doc; } catch (e) { big = {}; }
-  cached = buildCatalog(parseGradientData(html), cards, big);
+  let close = {}; try { close = JSON.parse(readFileSync(join(process.cwd(), 'data', 'photo-close.json'), 'utf8')); delete close._doc; } catch (e) { close = {}; }
+  cached = buildCatalog(parseGradientData(html), cards, big, close);
   return cached;
 }
 

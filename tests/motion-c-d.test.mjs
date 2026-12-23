@@ -10,7 +10,7 @@ const CODE = JS.replace(/\/\*[\s\S]*?\*\//g, '')   // comments out
 const HTML = read('../index.html')
 
 test('motion.js is loaded deferred, once, after the page scripts; no api/ and no checkout reference', () => {
-  assert.equal((HTML.match(/<script src="\/js\/motion\.js\?v=1" defer><\/script>/g) || []).length, 1)
+  assert.equal((HTML.match(/<script src="\/js\/motion\.js\?v=\d+" defer><\/script>/g) || []).length, 1)
   assert.doesNotMatch(CODE, /import\.meta|\/api\/|checkout|fetch\(|XMLHttpRequest|sendBeacon/)
 })
 
