@@ -49,6 +49,12 @@
     return cards
   }
 
+  var keep = { sig: '', idx: 0, focus: '' }   // survives a redraw of the grid (the shop redraws it about once a minute for stock): same colours = same place, same focus
+  DOC.addEventListener('focusin', function (e) {
+    var t = e.target, c = t && t.closest ? t.closest('.kl-cs-a, .kl-cs-t, .kl-cs-d') : null
+    keep.focus = c ? (c.classList.contains('kl-cs-pv') ? 'pv' : c.classList.contains('kl-cs-nx') ? 'nx' : c.classList.contains('kl-cs-t') ? 't' : '') : ''
+  })
+
   function build(box, grid) {
     var items = model(readCards(grid))
     if (!items.length) { box.hidden = true; return }
@@ -67,15 +73,21 @@
       + '<span class="kl-cs-m"><span class="kl-cs-c">' + esc(KLM_TEXT.hint) + ' · ' + esc(KLM_TEXT.count(1, n)) + '</span>' + (dots ? '<span class="kl-cs-ds">' + dots + '</span>' : '') + '</span>'
       + '<button type="button" class="kl-cs-a kl-cs-nx" aria-label="' + esc(KLM_TEXT.next) + '"></button><span class="kl-cs-l" role="status" aria-live="polite"></span></div></div>'
     box.setAttribute('data-ready', '1')
-    bind(box, items)
+    var sig = items.map(function (x) { return x.bc }).join(','), same = keep.sig === sig, back = same ? keep.idx : 0, fk = same ? keep.focus : ''
+    keep.sig = sig
+    bind(box, items, back)
+    if (fk) {
+      var f = box.querySelector(fk === 'pv' ? '.kl-cs-pv' : fk === 'nx' ? '.kl-cs-nx' : '.kl-cs-t')
+      if (f && !f.disabled) f.focus({ preventScroll: true })
+    }
   }
 
-  function bind(box, items) {
+  function bind(box, items, start) {
     var track = box.querySelector('.kl-cs-t'), s = box.querySelectorAll('.kl-cs-s'), washes = box.querySelectorAll('.kl-cs-w')
     var cnt = box.querySelector('.kl-cs-c'), live = box.querySelector('.kl-cs-l'), pv = box.querySelector('.kl-cs-pv'), nx = box.querySelector('.kl-cs-nx'), lt = 0, dts = box.querySelectorAll('.kl-cs-d'), n = items.length, cur = -1, wash = 0, raf = 0
     function show(i) {   // wash: two layers, only opacity changes (the colour of the incoming layer is set while it is invisible)
       if (i === cur) return
-      cur = i
+      cur = i; keep.idx = i
       var inc = washes[wash ^ 1], out = washes[wash], sw = s[i].getAttribute('data-sw')
       inc.style.backgroundColor = sw
       inc.classList.add('on'); out.classList.remove('on')
@@ -106,7 +118,7 @@
       card.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' })
       card.setAttribute('tabindex', '-1'); card.focus({ preventScroll: true })
     })
-    show(0)
+    if (start) { track.scrollLeft = s[start].offsetLeft - s[0].offsetLeft; show(start) } else show(0)   // a redraw puts the shopper back on the same colour, without animation
   }
 
   function fill() {

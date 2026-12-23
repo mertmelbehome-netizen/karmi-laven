@@ -95,3 +95,17 @@ test('the aria-live announcement waits until the swipe has settled (debounced), 
   assert.match(JS, /W\.clearTimeout\(lt\); lt = W\.setTimeout\(function \(\) \{ live\.textContent/)
   assert.doesNotMatch(JS, /class="kl-cs-c"[^>]*aria-live/)
 })
+
+test('a redraw of the grid (the 60 s stock refresh) keeps the strip on the same colour and the same focus', () => {
+  assert.match(JS, /var keep = \{ sig: '', idx: 0, focus: '' \}/)
+  assert.match(JS, /cur = i; keep\.idx = i/)
+  assert.match(JS, /back = same \? keep\.idx : 0/)
+  assert.match(JS, /bind\(box, items, back\)/)
+  assert.match(JS, /track\.scrollLeft = s\[start\]\.offsetLeft - s\[0\]\.offsetLeft; show\(start\)/)
+  assert.match(JS, /f\.focus\(\{ preventScroll: true \}\)/)
+})
+
+test('the aria-live debounce is exactly 600 ms', () => {
+  assert.match(JS, /live\.textContent = KLM_TEXT\.count\(i \+ 1, n\) \}, 600\)/)
+})
+
