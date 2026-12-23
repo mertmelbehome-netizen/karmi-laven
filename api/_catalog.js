@@ -14,8 +14,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SITE = 'https://www.karmilaven.com';
-// Not on a product page (design note B, "Hair stays on HOLD"; rings: never shown until a QC photo + flat group R is on).
-export const EXCLUDED_TABS = Object.freeze(['hair', 'rings']);
+// Not on a product page (rings: never shown until a QC photo + flat group R is on). Hair got pages on 23 Dec 2026 (Hair chip
+// is live with sellable clips B / claws C; a tap on a hair card was a dead tap): cards need a photo or a sellable tile, like every tab.
+export const EXCLUDED_TABS = Object.freeze(['rings']);
 
 /** ASCII, lowercase, hyphen-separated. Same function as js/product-links.js klSlug (tests/product-pages.test.mjs). */
 export function slugify(s) {

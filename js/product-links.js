@@ -3,7 +3,7 @@
  * Catalogue = index.html DATA (window.DATA) + /data/cards.json with the same rules as api/_catalog.js buildCatalog
  * (tests/product-pages.test.mjs runs this file and compares every path with the server's). Plain ES5 (old-Safari guard). */
 (function () {
-  var EXCLUDED = { hair: 1, rings: 1 };
+  var EXCLUDED = { rings: 1 };
   // same as api/_catalog.js LINE_PAGE_NAME / NAME_FIX / GRADIENT_PAGE_TYPE (page names, 1 + 2 Dec 2026)
   var LINE_PAGE_NAME = { 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Faceted Bead Necklace', 'Crystal Necklace': 'Faceted Bead Necklace' };
   var NAME_FIX = { '6180': 'Rose Starfish Charm Necklace', '1402': 'Mist Starfish Bead Necklace', '1328': 'Seafoam Starfish Bead Necklace' };
