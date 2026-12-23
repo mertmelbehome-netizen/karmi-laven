@@ -1,5 +1,5 @@
 /* Product page links on the home grid (1 Dec 2026). Every card whose product has a page (/p/<slug>-<barcode>, api/_catalog.js)
- * gets its name turned into a link to that page. The card itself (photo -> product view, Add to bag) is unchanged.
+ * gets its name turned into a link to that page. The card itself (Gradient photo -> product view, Add to bag) is unchanged; from 23 Dec the photo of the other cards opens the page too.
  * Catalogue = index.html DATA (window.DATA) + /data/cards.json with the same rules as api/_catalog.js buildCatalog
  * (tests/product-pages.test.mjs runs this file and compares every path with the server's). Plain ES5 (old-Safari guard). */
 (function () {
@@ -44,8 +44,18 @@
       var a = document.createElement('a');
       a.href = p; a.className = 'kl-plink'; a.textContent = nm.textContent;
       nm.textContent = ''; nm.appendChild(a);
+      // the photo opens the same page (one tap, like the name). Not for cards whose photo already does something
+      // (Gradient cards: onclick -> product view; carousels: swipe). The name stays the keyboard / screen-reader link.
+      var w = c.querySelector('.imgwrap');
+      if (w && !w.getAttribute('onclick') && !/\bkl-car\b/.test(w.className)) { w.setAttribute('data-kl-photolink', p); w.style.cursor = 'pointer'; }
     }
   }
+  document.addEventListener('click', function (e) {
+    var t = e.target, w = t && t.closest ? t.closest('[data-kl-photolink]') : null;
+    if (!w || (t.closest('a, button, input, select, textarea, label'))) return;
+    if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    window.location.href = w.getAttribute('data-kl-photolink');
+  });
   function start(cards) {
     PATHS = klPaths(root.DATA, cards);
     linkify();

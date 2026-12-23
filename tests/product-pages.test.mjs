@@ -55,7 +55,7 @@ test('home links (js/product-links.js) build the same path for every barcode as 
   const client = ctx.window.klProductPaths(DATA, CARDS)
   const server = Object.fromEntries(CAT.map((x) => [x.barcode, x.path]))
   assert.deepEqual({ ...client }, server)
-  assert.match(read('index.html'), /<script src="\/js\/product-links\.js\?v=chips6" defer><\/script>/)
+  assert.match(read('index.html'), /<script src="\/js\/product-links\.js\?v=chips8" defer><\/script>/)
 })
 
 test('resolve: canonical path; other name part or bare barcode -> redirect target; unknown -> null', () => {
@@ -204,4 +204,11 @@ test('page names (O&W / K&D D1-D2, 1 Dec 2026): Sparkle Line says Bracelet, 6180
     assert.equal(r.item.barcode, bc)
     assert.equal(r.canonical, false)
   }
+})
+
+test('23 Dec photo tap: the photo of a card opens its page (not Gradient onclick cards, not carousels, not buttons/links)', () => {
+  const js = read('js/product-links.js')
+  assert.match(js, /data-kl-photolink/)
+  assert.match(js, /!w\.getAttribute\('onclick'\) && !\/\\bkl-car\\b\/\.test\(w\.className\)/)
+  assert.match(js, /closest\('a, button, input, select, textarea, label'\)/)
 })
