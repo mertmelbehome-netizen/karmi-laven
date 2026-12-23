@@ -134,7 +134,7 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   assert.deepEqual(CARDS.filter((c) => c.photo_qc).map((c) => c.barcode).sort(), [...SHOW].sort())
   for (const c of CARDS.filter((x) => x.photo_qc)) {
     assert.equal(c.ai_image, true, c.barcode)
-    assert.equal(c.photo, `/img/fam/${c.barcode}.jpg`)
+    assert.match(c.photo, new RegExp(`^/img/fam/${c.barcode}(_v\\d+)?\\.jpg$`), c.barcode)   // _vN = replaced photo under a new file name (24h image cache), e.g. 7003_v3 (23 Dec)
     assert.ok(statSync(new URL('..' + c.photo, import.meta.url)).size <= 150 * 1024, 'web-sized ' + c.photo)
     assert.doesNotMatch(c.name, /No\. \d|^\d+$/, 'no placeholder name ' + c.barcode)
   }
@@ -192,4 +192,20 @@ test('Natural Stone: no raw c.line reaches the bag type, card type line or galle
   const arr = Array.isArray(card) ? card : (card.cards || Object.values(card))
   const c1369 = arr.find((x) => x && x.barcode === '1369')
   assert.ok(c1369 && c1369.line === 'Stretch Double Bracelet', 'data key unchanged')
+})
+
+test('23 Dec close-ups 7003/7005/7021: new file names, close-up alt text, the rejected old photos are gone everywhere', async () => {
+  const { existsSync, readFileSync } = await import('node:fs')
+  const cards = JSON.parse(readFileSync('data/cards.json', 'utf8')).cards
+  const want = { 7003: 'starfish', 7005: 'daisy', 7021: 'daisy' }
+  for (const [bc, charm] of Object.entries(want)) {
+    const c = cards.find(x => x.barcode === bc)
+    assert.equal(c.photo, `/img/fam/${bc}_v3.jpg`)
+    assert.equal(c.ai_image, true, 'AI-styled label stays')
+    assert.match(c.photo_alt, new RegExp(`close-up of the ${charm} charm`))
+    assert.ok(existsSync(`img/fam/${bc}_v3.jpg`) && existsSync(`img/fam/${bc}_v3@2x.jpg`))
+    assert.ok(!existsSync(`img/fam/${bc}.jpg`), 'old photo file removed')
+  }
+  const all = ['data/cards.json', 'data/photo-2x.json', 'data/photo-sig.json', 'data/photo-2x-sig.json', 'index.html', 'js/storefront.js', 'api/_catalog.js']
+  for (const f of all) assert.ok(!/\/(7003|7005|7021)(@2x)?\.jpg/.test(readFileSync(f, 'utf8')), f + ' still names an old photo')
 })

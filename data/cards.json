@@ -1466,7 +1466,8 @@
    "line": "Crystal Necklace",
    "name": "Snow Starfish",
    "swatch": "#e1e4dd",
-   "photo": "/img/fam/7003.jpg",
+   "photo": "/img/fam/7003_v3.jpg",
+   "photo_alt": "Snow Starfish necklace, close-up of the starfish charm",
    "photo_qc": true,
    "ai_image": true
   },
@@ -1576,7 +1577,8 @@
    "line": "Crystal Necklace",
    "name": "Taupe Daisy",
    "swatch": "#c6bcb2",
-   "photo": "/img/fam/7005.jpg",
+   "photo": "/img/fam/7005_v3.jpg",
+   "photo_alt": "Taupe Daisy necklace, close-up of the daisy charm",
    "photo_qc": true,
    "ai_image": true
   },
@@ -1609,7 +1611,8 @@
    "line": "Crystal Necklace",
    "name": "Rosewater Daisy",
    "swatch": "#e5bfba",
-   "photo": "/img/fam/7021.jpg",
+   "photo": "/img/fam/7021_v3.jpg",
+   "photo_alt": "Rosewater Daisy necklace, close-up of the daisy charm",
    "photo_qc": true,
    "ai_image": true
   },

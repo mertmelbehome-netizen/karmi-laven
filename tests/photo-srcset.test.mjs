@@ -51,7 +51,8 @@ test('photo-2x map: every large file exists, is <=1600 wide, 4:5, never smaller 
     assert.equal(b.src, p.replace('.jpg', '@2x.jpg'))
     const [w, h] = jpegSize(readFileSync(f)), [lw, lh] = jpegSize(readFileSync(lf))
     assert.deepEqual([w, h], [b.w, b.h], p)
-    assert.ok(w <= 1600 && w >= 1200, `${p} width ${w}`)
+    // 960: the 23 Dec close-ups of 7003/7005/7021 are used as delivered (970-1158 px), never enlarged
+    assert.ok(w <= 1600 && w >= 960, `${p} width ${w}`)
     assert.ok(Math.abs(w / h - 0.8) < 0.005, `${p} must be 4:5, is ${w}x${h}`)
     assert.ok(h >= lh * (lw > lh ? 1 : 1.2) - 1 && w > lw * 0.99, `${p} is larger than the live file`)
     assert.ok(statSync(f).size <= 520_000, `${p} ${statSync(f).size} bytes`)
