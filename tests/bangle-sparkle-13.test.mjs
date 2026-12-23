@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import { PRODUCT_ONLY_MAIN, sceneAt } from '../scripts/photo-mix.mjs'
 import { FORBIDDEN } from '../scripts/gen-cards.mjs'
-import { wordingOk, isCrystalLine } from './fixtures/claims.mjs'
+import { wordingOk, isFacetedLine } from './fixtures/claims.mjs'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 const CARDS = JSON.parse(read('../data/cards.json')).cards
@@ -30,7 +30,7 @@ test('13 new cards: live Bangle / Sparkle schema, one AI-styled photo each, web-
     assert.ok(statSync(new URL('..' + c.photo, import.meta.url)).size <= 150 * 1024, bc)
     assert.equal(core.sfSubOf('bracelets', c.line), fam === 'Bangle' ? 'bangle' : 'sparkle', bc)
     assert.doesNotMatch(c.name, FORBIDDEN, bc)
-    assert.ok(wordingOk(c.name, { crystalLine: isCrystalLine(c.line), barcode: bc }), bc)   // K&D 2 Dec allow-list: Bangle / Sparkle are no glass-crystal line
+    assert.ok(wordingOk(c.name, { crystalLine: isFacetedLine(c.line), barcode: bc }), bc)   // K&D 2 Dec allow-list: Bangle / Sparkle are no faceted-bead line
     assert.doesNotMatch(c.name, /crystal|designed|hand-strung|best|finest|premium|bangle bracelet/i, bc)
     assert.equal(sceneAt(c, 0), WRIST.includes(bc) ? 'wrist' : 'plain', bc + ' photo-mix scene')
   }

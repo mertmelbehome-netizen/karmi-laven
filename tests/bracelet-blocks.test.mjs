@@ -26,8 +26,8 @@ const gradIt = DATA.filter((d) => ['Lux Bracelet', 'Lux Cobra Bracelet'].include
 test('one constant: All | Stretch | Stone | Charm | Crystal | Bangle | Sparkle; every bracelet line in exactly one block', () => {
   // owner 3 Dec 2026: Double = its own block 'Natural Stone' / 'Stone'; Stretch holds the stretch line only; Crystal Bracelets / 'Crystal'
   assert.deepEqual(B.map((b) => b.k), ['stretch-all', 'double', 'charm', 'colour', 'bangle', 'sparkle'])
-  assert.deepEqual(B.map((b) => b.short), ['Stretch', 'Stone', 'Charm', 'Crystal', 'Bangle', 'Sparkle'])
-  assert.deepEqual(B.map((b) => b.label), ['Stretch', 'Natural Stone', 'Charm', 'Crystal Bracelets', 'Bangle', 'Sparkle'])
+  assert.deepEqual(B.map((b) => b.short), ['Stretch', 'Stone', 'Charm', 'Faceted Beads', 'Bangle', 'Sparkle'])
+  assert.deepEqual(B.map((b) => b.label), ['Stretch', 'Natural Stone', 'Charm', 'Faceted Bead Bracelets', 'Bangle', 'Sparkle'])
   assert.deepEqual(B.map((b) => b.subs), [['stretch'], ['double'], ['charm'], ['colour'], ['bangle'], ['sparkle']])
   const lineKeys = core.SF_SUBS.bracelets.map((x) => x.k)
   assert.ok(!lineKeys.includes('colour-classic') && !lineKeys.includes('colour-cobra'), 'Classic / Cobra lines retired (one group)')
@@ -53,7 +53,8 @@ test('one constant: All | Stretch | Stone | Charm | Crystal | Bangle | Sparkle; 
   // own 'Natural Stone' / 'Stone' (owner 3 Dec 2026)
   for (const b of B) for (const l of [b.label, b.short]) {
     assert.doesNotMatch(l, /gradient|beaded|\blux\b|diamond|steel/i, l)
-    if (/crystal/i.test(l)) assert.ok(b.k === 'colour' && ['Crystal Bracelets', 'Crystal'].includes(l), l)
+    assert.doesNotMatch(l, /glass|crystal/i, l)
+    if (/faceted/i.test(l)) assert.ok(b.k === 'colour' && ['Faceted Bead Bracelets', 'Faceted Beads'].includes(l), l)
     if (/stone|natural/i.test(l)) assert.ok(b.k === 'double' && ['Natural Stone', 'Stone'].includes(l), l)
   }
   assert.ok(!core.SF_BLOCKS.necklaces && !core.SF_BLOCKS.rings, 'blocks: Bracelets only')
@@ -172,7 +173,7 @@ test('markup: block row + desktop line row, role=tab, short label on phones, the
   assert.equal((h.match(/role="tab"/g) || []).length, 1 + B.length)
   assert.match(h, /id="klblk-bracelets-all"[^>]*data-sub="all"[^>]*aria-selected="true" tabindex="0"/)
   assert.match(h, /id="klblk-bracelets-stretch-all"[^>]*data-sub="stretch-all" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"/)
-  assert.match(h, /<span class="kl-bl">Crystal Bracelets<\/span><span class="kl-bs">Crystal<\/span>/)
+  assert.match(h, /<span class="kl-bl">Faceted Bead Bracelets<\/span><span class="kl-bs">Faceted Beads<\/span>/)
   assert.match(h, /<span class="kl-bl">Natural Stone<\/span><span class="kl-bs">Stone<\/span>/, 'owner 3 Dec 2026')
   for (const s of ['Stretch', 'Charm', 'Bangle', 'Sparkle']) assert.ok(h.includes('<span class="kl-bt">' + s + ' <span class="n"></span></span>'), s)
   const l = core.sfLineButtons('bracelets', 'klFamGrid')

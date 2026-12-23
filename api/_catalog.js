@@ -43,33 +43,34 @@ export function parseGradientData(html) {
 // changed. A changed slug is safe: the old URL ends in the same barcode and gets a 301 to the new one.
 //   LINE_PAGE_NAME: a line whose name does not say the product type gets it on the page ("Sparkle Line" -> "... Bracelet").
 //   NAME_FIX: one-off names keyed by barcode (6180: "Rose, starfish charm Charm Necklace" said "charm" twice).
-//   'Bead Necklace' -> 'Glass Crystal Bead Necklace' (K&D 2 Dec 2026, category "Crystal Bead Necklaces"): every title in a
-//   "Crystal" category says GLASS crystal (the beads are glass; never genuine / natural / quartz / Swarovski / lead crystal).
-export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Glass Crystal Bead Necklace', 'Crystal Necklace': 'Glass Crystal Necklace' });
+//   'Bead Necklace' / 'Crystal Necklace' -> 'Faceted Bead Necklace' (23 Dec 2026, Komuta N4; before: "Glass Crystal ..." from K&D 2 Dec).
+//   No title, slug or material line says glass or crystal (Mert 23 Nov: plastic, not glass; K-279 asks for the exact material);
+//   the old "glass-crystal" URLs end in the same barcode and 301 to the new one (tests/n4-faceted-bead.test.mjs).
+export const LINE_PAGE_NAME = Object.freeze({ 'Sparkle Line': 'Sparkle Line Bracelet', 'Bead Necklace': 'Faceted Bead Necklace', 'Crystal Necklace': 'Faceted Bead Necklace' });
 export const NAME_FIX = Object.freeze({ '6180': 'Rose Starfish Charm Necklace', '1402': 'Mist Starfish Bead Necklace', '1328': 'Seafoam Starfish Bead Necklace' });
-// K&D #172 F3: 1402 (rough grey pieces) and 1328 (plain opaque round beads) are not glass crystal: no material word in title, no material line
+// K&D #172 F3: 1402 (rough grey pieces) and 1328 (plain opaque round beads) are not faceted beads: no material word in title, no material line
 export const NO_GLASS_FAMILY = Object.freeze(['1402', '1328']);
-// Gradient Edit page type by DB type (K&D 2 Dec 2026, categories "Crystal Colour-Fade / Cobra Bracelets"): the DB types say
-// 'Lux', which never reaches a customer title; the title says "Glass Crystal" instead. index.html DATA `type` is NOT changed.
-export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Glass Crystal Bracelet', 'Lux Cobra Bracelet': 'Glass Crystal Cobra Bracelet' });
-// The one material line of the product page (K&D 2 Dec 2026, Crystal condition 2): ONLY the Gradient Edit and the lines
+// Gradient Edit page type by DB type: the DB types say 'Lux', which never reaches a customer title; the title says
+// "Faceted Bead" instead (23 Dec 2026; "Glass Crystal" before). index.html DATA `type` is NOT changed.
+export const GRADIENT_PAGE_TYPE = Object.freeze({ 'Lux Bracelet': 'Faceted Bead Bracelet', 'Lux Cobra Bracelet': 'Faceted Bead Cobra Bracelet' });
+// The one material line of the product page ("Faceted beads", 23 Dec 2026; no JSON-LD material): ONLY the Gradient Edit and the lines
 // below; every other product has no material line (products.material is empty, no supplier spec).
-// K&D #170 F1 / #169 F1: 1251 (plain opaque round beads) and 1796 (frosted cylinders) hold no faceted glass, so its title carries no 'Glass Crystal' (type without the material word)
+// K&D #170 F1 / #169 F1: 1251 (plain opaque round beads) and 1796 (frosted cylinders) hold no faceted glass, so its title carries no 'Faceted Bead' (type without the material word)
 export const NO_GLASS_TYPE = Object.freeze({ '1251': 'Cobra Bracelet', '1796': 'Cobra Bracelet' });
 // Gradient Edit pieces that share colour AND type got the same page name (7 pairs/triples, Online & Wholesale 9 Dec 2026): the charm is what tells them apart,
 // so the name carries it. Keyed by barcode; looked at in the card photos (1082/1304 in the real ops photos: 1082 has the larger starfish, 1304 the smaller (both have gold beads beside it)).
 // Old URLs end in the same barcode and 301 to the new one. 'Evil eye' is never written (Karmi no-nazar rule): those two say Star.
 export const GRADIENT_NAME = Object.freeze({
-  '1074': 'Champagne Glass Crystal Starfish Bracelet', '1049': 'Champagne Glass Crystal Heart Bracelet',
-  '1082': 'Baby Green Glass Crystal Large Starfish Bracelet', '1304': 'Baby Green Glass Crystal Petite Starfish Bracelet',
-  '1077': 'Dusty Rose Glass Crystal Starfish Bracelet', '1068': 'Dusty Rose Glass Crystal Daisy Bracelet',
-  '1062': 'Baby Pink Glass Crystal Daisy Bracelet', '1059': 'Baby Pink Glass Crystal Heart Bracelet',
-  '1045': 'Clear Glass Crystal Heart Bracelet', '1070': 'Clear Glass Crystal Daisy Bracelet', '1307': 'Clear Glass Crystal Starfish Bracelet',
-  '1112': 'Lotus Pink Glass Crystal Heart Cobra Bracelet', '1103': 'Lotus Pink Glass Crystal Star Cobra Bracelet',
-  '1110': 'Teal Glass Crystal Heart Cobra Bracelet', '1104': 'Teal Glass Crystal Star Cobra Bracelet',
+  '1074': 'Champagne Faceted Bead Starfish Bracelet', '1049': 'Champagne Faceted Bead Heart Bracelet',
+  '1082': 'Baby Green Faceted Bead Large Starfish Bracelet', '1304': 'Baby Green Faceted Bead Petite Starfish Bracelet',
+  '1077': 'Dusty Rose Faceted Bead Starfish Bracelet', '1068': 'Dusty Rose Faceted Bead Daisy Bracelet',
+  '1062': 'Baby Pink Faceted Bead Daisy Bracelet', '1059': 'Baby Pink Faceted Bead Heart Bracelet',
+  '1045': 'Clear Faceted Bead Heart Bracelet', '1070': 'Clear Faceted Bead Daisy Bracelet', '1307': 'Clear Faceted Bead Starfish Bracelet',
+  '1112': 'Lotus Pink Faceted Bead Heart Cobra Bracelet', '1103': 'Lotus Pink Faceted Bead Star Cobra Bracelet',
+  '1110': 'Teal Faceted Bead Heart Cobra Bracelet', '1104': 'Teal Faceted Bead Star Cobra Bracelet',
 });
-export const GLASS_CRYSTAL = 'Glass crystal beads';
-export const GLASS_CRYSTAL_LINES = Object.freeze(['Bead Necklace', 'Crystal Necklace']);
+export const FACETED_BEADS = 'Faceted beads';
+export const FACETED_LINES = Object.freeze(['Bead Necklace', 'Crystal Necklace']);
 // "Natural Stone" (K&D 2 Dec 2026): allowed in a customer text ONLY for a barcode listed here, each with a written supplier
 // record naming the stone (DN / invoice / spec line). Empty today: the stone categories keep neutral names
 // ("Double Stretch Bracelets", "Chip Necklaces"). Data, not free text; tests/claims.test.mjs enforces it.
@@ -118,7 +119,7 @@ export function buildCatalog(gradientRows, cards, big, close) {
     const bc = String(d.barcode), type = NO_GLASS_TYPE[String(d.barcode)] || gradientPageType(d.type), name = GRADIENT_NAME[bc] || `${d.color_en} ${type}`;
     const tile = !d.img || String(d.img).indexOf('/img/tone/') === 0;
     seen.add(bc);
-    out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, type, material: d.nomat ? null : GLASS_CRYSTAL, mdesc: d.mdesc || null, colour: d.color_en, swatch: d.swatch || null,
+    out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, type, material: d.nomat ? null : FACETED_BEADS, mdesc: d.mdesc || null, colour: d.color_en, swatch: d.swatch || null,
       image: tile ? null : d.img, ...bigOf(big, tile ? null : d.img), ai_image: !tile && String(d.img).indexOf('/img/gradient/') === 0, path: productPath(name, bc) });
   }
   for (const c of cards || []) {
@@ -128,7 +129,7 @@ export function buildCatalog(gradientRows, cards, big, close) {
     const bc = String(c.barcode), name = familyPageName(c);
     seen.add(bc);
     out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: NO_GLASS_FAMILY.indexOf(bc) >= 0 ? c.line : (LINE_PAGE_NAME[c.line] || c.line),   // K&D #172 R2: crumbs / p.line of 1402 / 1328 say plain "Bead Necklace"
-      material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null, mdesc: c.mdesc || null,
+      material: FACETED_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? FACETED_BEADS : null, colour: c.name, swatch: c.swatch || null, mdesc: c.mdesc || null,
       image: c.photo || null, image_alt: c.photo_alt || null, ...bigOf(big, c.photo, c.photo_2x), close: closeOf(close, big, c), ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
   return out;
