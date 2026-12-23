@@ -1584,13 +1584,13 @@
    "line": "Crystal Necklace",
    "name": "Clear Starfish",
    "swatch": "#dbd8ce",
-   "photo": "/img/fam/7011.jpg",
+   "photo": "/img/fam/7011_v3.jpg",
    "photo_qc": true,
    "ai_image": true,
    "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm.",
    "photos": [
     {
-     "src": "/img/fam/7011.jpg",
+     "src": "/img/fam/7011_v3.jpg",
      "type": "main",
      "alt": "Clear Starfish, Faceted Bead Necklace",
      "qc": true
@@ -1728,10 +1728,11 @@
    "line": "Crystal Necklace",
    "name": "Candy Pink Starfish",
    "swatch": "#e3b5b7",
-   "photo": "/img/fam/7007.jpg",
+   "photo": "/img/fam/7007_v3.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm."
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm.",
+   "photo_alt": "Candy Pink Starfish necklace, close-up of the starfish charm"
   },
   {
    "barcode": "6084",
