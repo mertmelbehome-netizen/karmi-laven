@@ -80,7 +80,7 @@ export function describe(item, now) {
     return body
       + `Wear it alone, or stack a few shades. Mix it with any other pieces from the shop: the 10+ price applies to every item once your bag holds 10 or more. ${ship}`;
   }
-  return `${item.name} from Karmi Laven, in ${item.colour}. Wear it on its own or mix it with other colours and pieces from the shop; `
+  return `${item.name} from Karmi Laven, in ${item.colour}. ${item.mdesc ? item.mdesc + ' ' : ''}Wear it on its own or mix it with other colours and pieces from the shop; `
     + `the 10+ price applies to every item once your bag holds 10 or more, any mix. Colours on screen are a guide. ${ship}`;
 }
 
