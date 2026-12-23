@@ -126,8 +126,8 @@
     // the group = the motif name ('Daisy Drop Necklaces'), else the general name (Drop = 2 daisy + 2 starfish, Charm = rose
     // starfish + lilac heart -> general names). 27 Nov (K&D): the word 'stone' reads as a material claim (products.material
     // empty), so the chip group is named Chip Necklaces; a supplier record per SKU would let it return (NATURAL_STONE_SKUS).
-    // 3 Dec 2026 (owner): key 'crystal' = Crystal Necklaces (new line 'Crystal Necklace'); key 'drop' STAYS (old links) but is now
-    // labelled Y-Shape Necklaces since 23 Dec 2026 (Komuta: all 11 texts describe a Y shape at the front; line 'Bead Necklace'; both are the supplier glass-crystal beads, product titles say Glass Crystal).
+    // 3 Dec 2026 (owner): key 'crystal' = Faceted Bead Necklaces (till line 'Crystal Necklace', an internal name never shown); key 'drop' STAYS (old links) but is now
+    // labelled Y-Shape Necklaces since 23 Dec 2026 (Komuta: all 11 texts describe a Y shape at the front; line 'Bead Necklace'; product titles of both lines say Faceted Bead Necklace since 23 Dec 2026, no material word).
     // 2 Dec 2026 (owner): the old Chip group is split:
     // 'charm' = the Charm Necklace line, 'chip' = the Chip Bead Necklace line (an old '#necklaces-chip' link lands on chip).
     // Order = sfSubOf order: Choker before Charm / Chip (a 'Chip Bead Choker' is a choker).
