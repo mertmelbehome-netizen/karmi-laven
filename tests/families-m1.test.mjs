@@ -209,3 +209,22 @@ test('23 Dec close-ups 7003/7005/7021: new file names, close-up alt text, the re
   const all = ['data/cards.json', 'data/photo-2x.json', 'data/photo-sig.json', 'data/photo-2x-sig.json', 'index.html', 'js/storefront.js', 'api/_catalog.js']
   for (const f of all) assert.ok(!/\/(7003|7005|7021)(@2x)?\.jpg/.test(readFileSync(f, 'utf8')), f + ' still names an old photo')
 })
+
+test('23 Dec necklace text: every necklace card has its own plain description (no 4mm, no single-chain claim), and the quick view uses it', () => {
+  const cards = JSON.parse(readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8')).cards
+  const neck = cards.filter((c) => /necklace/i.test(c.line || ''))
+  assert.ok(neck.length >= 40, 'necklace cards found: ' + neck.length)
+  for (const c of neck) {
+    assert.ok(typeof c.mdesc === 'string' && c.mdesc.length > 30, c.barcode + ' has an mdesc')
+    assert.ok(!/4\s?mm|gold-tone chain|single thread|stack a few|single product|single colour/i.test(c.mdesc), c.barcode + ' mdesc makes no unsourced claim: ' + c.mdesc)
+  }
+  const js = readFileSync(new URL('../js/storefront.js', import.meta.url), 'utf8')
+  assert.match(js, /family: true, mdesc: c\.mdesc \|\|/, 'family cards pass their own text (or a neutral line) to the quick view')
+})
+
+test('23 Dec necklace text: the product page (and its JSON-LD description) carries the piece text', async () => {
+  const { describe } = await import('../api/_product-page.js')
+  const d = describe({ kind: 'family', name: 'Snow Starfish Necklace', colour: 'Snow Starfish', mdesc: 'Faceted beads strung all the way round.' })
+  assert.match(d, /Snow Starfish Necklace from Karmi Laven, in Snow Starfish\. Faceted beads strung all the way round\. Wear it on its own/)
+  assert.doesNotMatch(describe({ kind: 'family', name: 'X', colour: 'Y' }), /null|undefined/)
+})

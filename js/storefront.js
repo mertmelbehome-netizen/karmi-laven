@@ -935,7 +935,7 @@
         FAM = (doc && Array.isArray(doc.cards) ? doc.cards : []).filter(function (c) { return c && c.barcode && c.tab !== 'gradient' && SF_TABS.indexOf(c.tab) >= 0; });
         FAM.forEach(function (c) {
           FAMBY[c.barcode] = c;
-          if (!BY[c.barcode]) BY[c.barcode] = { barcode: c.barcode, type: sfLineLabel(c.line), color_en: c.name, swatch: c.swatch, img: sfLeadSrc(c) || '', family: true };   // bag thumbnail = the card's lead image (D-004)
+          if (!BY[c.barcode]) BY[c.barcode] = { barcode: c.barcode, type: sfLineLabel(c.line), color_en: c.name, swatch: c.swatch, img: sfLeadSrc(c) || '', family: true, mdesc: c.mdesc || (c.line + ' from Karmi Laven. Mix it with other colours and pieces from the shop.') };   // bag thumbnail = the card's lead image (D-004)
         });
         // bag lines saved before reload for family pieces (dropped by migrateCart because BY did not know them yet)
         (window.__klPendingCart || []).forEach(function (l) { if (FAMBY[l.bc] && !cart.some(function (c) { return c.bc === l.bc; })) cart.push({ bc: l.bc, qty: l.qty }); });

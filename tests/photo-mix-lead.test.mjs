@@ -81,7 +81,7 @@ test('image identity: sfLeadSrc = lead src (else photo); the bag thumbnail (BY[]
   assert.equal(core.sfLeadSrc({ ...card(), photo: null, photo_qc: false, lead: 1 }), null)
   for (const c of CARDS) assert.equal(core.sfLeadSrc(c), c.lead ? c.photos[c.lead].src : c.photo, c.barcode)
   for (const c of CARDS.filter((x) => x.lead)) assert.equal(src(slides(core.sfFamCard(c, 'single', O))[0]), core.sfLeadSrc(c), 'card slide 1 = lead ' + c.barcode)
-  assert.match(SF, /img: sfLeadSrc\(c\) \|\| '', family: true \}/, 'BY[].img (bag line thumbnail) = lead image')
+  assert.match(SF, /img: sfLeadSrc\(c\) \|\| '', family: true[,\s]/, 'BY[].img (bag line thumbnail) = lead image')
   assert.doesNotMatch(SF.replace(/function sfLeadSrc[\s\S]*?\n  \}/, ''), /img: c\.photo/, 'no other family image path left on photos[0]')
   // Stripe line items carry no product image (name + price only); the webhook / e-mails emit no card image
   const CO = read('../api/checkout.js'), WH = read('../api/stripe-webhook.js')
