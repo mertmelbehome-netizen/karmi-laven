@@ -226,7 +226,8 @@
      "qc": true,
      "ai": true
     }
-   ]
+   ],
+   "mdesc": "Irregular chip beads strung all the way round, with small gold-tone beads between and a small white starfish charm."
   },
   {
    "barcode": "1860",
@@ -785,7 +786,8 @@
    "swatch": "#8e8a86",
    "photo": "/img/fam/6159.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with small gold-tone beads between."
   },
   {
    "barcode": "6170",
@@ -812,7 +814,8 @@
      "qc": true,
      "ai": true
     }
-   ]
+   ],
+   "mdesc": "Irregular chip beads strung all the way round, with a heart pendant at the front and small gold-tone beads between."
   },
   {
    "barcode": "7058",
@@ -846,7 +849,8 @@
      "qc": true,
      "ai": true
     }
-   ]
+   ],
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "7056",
@@ -857,7 +861,8 @@
    "swatch": "#a9c3e3",
    "photo": "/img/fam/7056.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "6095",
@@ -884,7 +889,8 @@
      "qc": true,
      "ai": true
     }
-   ]
+   ],
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "6091",
@@ -910,7 +916,8 @@
      "qc": true,
      "ai": true
     }
-   ]
+   ],
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "03010013",
@@ -1457,7 +1464,8 @@
    "swatch": "#a1c8bc",
    "photo": "/img/fam/7002.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a daisy charm."
   },
   {
    "barcode": "7003",
@@ -1469,7 +1477,8 @@
    "photo": "/img/fam/7003_v3.jpg",
    "photo_alt": "Snow Starfish necklace, close-up of the starfish charm",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm. The colour shifts softly along the strand."
   },
   {
    "barcode": "1328",
@@ -1480,7 +1489,8 @@
    "swatch": "#a7dfdf",
    "photo": "/img/fam/1328.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "1326",
@@ -1491,7 +1501,8 @@
    "swatch": "#ecd6b7",
    "photo": "/img/fam/1326.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "6099",
@@ -1502,7 +1513,8 @@
    "swatch": "#cdd4a5",
    "photo": "/img/fam/6099.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "1398",
@@ -1513,7 +1525,8 @@
    "swatch": "#e9c3a6",
    "photo": "/img/fam/1398.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "7052",
@@ -1524,7 +1537,8 @@
    "swatch": "#e5c9bd",
    "photo": "/img/fam/7052.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "1402",
@@ -1535,7 +1549,8 @@
    "swatch": "#a7b1b4",
    "photo": "/img/fam/1402.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "7050",
@@ -1546,7 +1561,8 @@
    "swatch": "#cdd49f",
    "photo": "/img/fam/7050.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Beads threaded on a fine cord, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {
    "barcode": "6081",
@@ -1557,7 +1573,8 @@
    "swatch": "#b4dcc4",
    "photo": "/img/fam/6081.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with several small white starfish charms along it."
   },
   {
    "barcode": "7011",
@@ -1568,7 +1585,8 @@
    "swatch": "#dbd8ce",
    "photo": "/img/fam/7011.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm."
   },
   {
    "barcode": "7005",
@@ -1580,7 +1598,8 @@
    "photo": "/img/fam/7005_v3.jpg",
    "photo_alt": "Taupe Daisy necklace, close-up of the daisy charm",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a daisy charm."
   },
   {
    "barcode": "7000",
@@ -1591,7 +1610,8 @@
    "swatch": "#dbd9d2",
    "photo": "/img/fam/7000.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a daisy charm."
   },
   {
    "barcode": "6083",
@@ -1602,7 +1622,8 @@
    "swatch": "#87bdac",
    "photo": "/img/fam/6083.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with several small white starfish charms along it."
   },
   {
    "barcode": "7021",
@@ -1614,7 +1635,8 @@
    "photo": "/img/fam/7021_v3.jpg",
    "photo_alt": "Rosewater Daisy necklace, close-up of the daisy charm",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a daisy charm."
   },
   {
    "barcode": "6086",
@@ -1625,7 +1647,8 @@
    "swatch": "#d0cdbe",
    "photo": "/img/fam/6086.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with several small white starfish charms along it."
   },
   {
    "barcode": "7009",
@@ -1636,7 +1659,8 @@
    "swatch": "#e9d6c0",
    "photo": "/img/fam/7009.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm. The colour shifts softly along the strand."
   },
   {
    "barcode": "1317",
@@ -1647,7 +1671,8 @@
    "swatch": "#8fbbe0",
    "photo": "/img/fam/1317.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with a small round crystal pendant at the front."
   },
   {
    "barcode": "7007",
@@ -1658,7 +1683,8 @@
    "swatch": "#e3b5b7",
    "photo": "/img/fam/7007.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm. The colour shifts softly along the strand."
   },
   {
    "barcode": "6084",
@@ -1669,7 +1695,8 @@
    "swatch": "#e3c3dc",
    "photo": "/img/fam/6084.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with several small white starfish charms along it."
   },
   {
    "barcode": "7010",
@@ -1680,7 +1707,8 @@
    "swatch": "#8eb6a5",
    "photo": "/img/fam/7010.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm."
   },
   {
    "barcode": "1318",
@@ -1691,7 +1719,8 @@
    "swatch": "#e7dccb",
    "photo": "/img/fam/1318.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with a small round crystal pendant at the front."
   },
   {
    "barcode": "7006",
@@ -1702,7 +1731,8 @@
    "swatch": "#b3cfc1",
    "photo": "/img/fam/7006.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm."
   },
   {
    "barcode": "1361",
@@ -1801,7 +1831,8 @@
    "swatch": "#e8e0d2",
    "photo": "/img/fam/6179.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with a small white starfish charm among round beads."
   },
   {
    "barcode": "1800",
@@ -1812,7 +1843,8 @@
    "swatch": "#dfe6ee",
    "photo": "/img/fam/1800.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with a glass heart pendant at the front."
   },
   {
    "barcode": "6169",
@@ -1823,7 +1855,8 @@
    "swatch": "#e6b3bd",
    "photo": "/img/fam/6169.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with a heart pendant at the front."
   },
   {
    "barcode": "6175",
@@ -1834,7 +1867,8 @@
    "swatch": "#8a6aa8",
    "photo": "/img/fam/6175.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with small gold-tone beads between and a small white starfish charm."
   },
   {
    "barcode": "6158",
@@ -1845,7 +1879,8 @@
    "swatch": "#6c5a73",
    "photo": "/img/fam/6158.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with small gold-tone beads between."
   },
   {
    "barcode": "6161",
@@ -1856,7 +1891,8 @@
    "swatch": "#bcd3e6",
    "photo": "/img/fam/6161.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with small gold-tone beads between."
   },
   {
    "barcode": "6160",
@@ -1867,7 +1903,8 @@
    "swatch": "#e3a9b5",
    "photo": "/img/fam/6160.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round, with small gold-tone beads between."
   },
   {
    "barcode": "1410",
@@ -1878,7 +1915,8 @@
    "swatch": "#a9afb5",
    "photo": "/img/fam/1410.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round."
   },
   {
    "barcode": "0692",
@@ -1889,7 +1927,8 @@
    "swatch": "#2f7a54",
    "photo": "/img/fam/0692.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round."
   },
   {
    "barcode": "1411",
@@ -1900,7 +1939,8 @@
    "swatch": "#ece8e0",
    "photo": "/img/fam/1411.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "mdesc": "Irregular chip beads strung all the way round."
   }
  ]
 }
