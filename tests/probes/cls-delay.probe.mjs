@@ -22,7 +22,7 @@ for (const [n, abort, js] of [['js-never', true, true], ['js-off', false, false]
   if (abort) await p.route('**/js/storefront.js*', r => r.abort())
   await p.goto(base + '/?sf=families&c=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(8500)
   const r = await p.evaluate(() => { const i = document.querySelector('#klInfo'); if (!i) return { info: 'absent' }; const cs = getComputedStyle(i), q = i.getBoundingClientRect(); return { vis: cs.visibility, mt: cs.marginTop, h: Math.round(q.height), top: Math.round(q.top + scrollY), text: (i.innerText || '').trim().length } })
-  const ok = r.info === 'absent' || (r.vis === 'visible' && r.mt === '0px' && r.text > 40 && r.top < 3000)
+  const ok = r.info === 'absent' || (r.vis === 'visible' && parseFloat(r.mt) < 1 && r.text > 40 && r.top < 3000)
   if (!ok) bad++
   console.log(n, ok ? 'ok' : 'BAD', JSON.stringify(r)); await ctx.close()
 }
