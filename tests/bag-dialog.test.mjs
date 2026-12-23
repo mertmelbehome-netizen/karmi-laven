@@ -31,3 +31,7 @@ test('qty +/-/remove re-render keeps focus inside the bag (same line/button, els
   assert.match(html, /new MutationObserver\(fix\)\.observe\(box,\{childList:true,subtree:true\}\)/)
   assert.match(html, /\|\|c\.querySelector\('\.cart-head button'\)/)
 })
+
+test('opening focuses Close even when the drawer is still visibility:hidden for a moment (html.kl-v2 transition): retried at 60 and 450 ms, only while open and focus is outside', () => {
+  assert.match(html, /function f\(\)\{if\(x&&c\.classList\.contains\('open'\)&&!c\.contains\(document\.activeElement\)\)try\{x\.focus\(\{preventScroll:true\}\)\}catch\(e\)\{\}\}f\(\);setTimeout\(f,60\);setTimeout\(f,450\)/)
+})
