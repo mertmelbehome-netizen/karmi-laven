@@ -44,17 +44,32 @@
       var a = document.createElement('a');
       a.href = p; a.className = 'kl-plink'; a.textContent = nm.textContent;
       nm.textContent = ''; nm.appendChild(a);
-      // the photo opens the same page (one tap, like the name). Not for cards whose photo already does something
-      // (Gradient cards: onclick -> product view; carousels: swipe). The name stays the keyboard / screen-reader link.
+      // the photo opens the same page (one tap, like the name). Not for Gradient cards (onclick -> product view).
+      // Carousels (.kl-car) too: a tap opens the page, a swipe / dot never does (see the click handler). The name stays
+      // the keyboard / screen-reader link.
       var w = c.querySelector('.imgwrap');
-      if (w && !w.getAttribute('onclick') && !/\bkl-car\b/.test(w.className)) { w.setAttribute('data-kl-photolink', p); w.style.cursor = 'pointer'; }
+      if (w && !w.getAttribute('onclick')) { w.setAttribute('data-kl-photolink', p); w.style.cursor = 'pointer'; }
     }
   }
+  var down = null;   // pointer start: where, and how far the carousel strip had scrolled
+  function stripOf(w) { return w && w.querySelector ? w.querySelector('.kl-track') : null; }
+  document.addEventListener('pointerdown', function (e) {
+    var w = e.target && e.target.closest ? e.target.closest('[data-kl-photolink]') : null;
+    var tr = stripOf(w);
+    down = w ? { x: e.clientX, y: e.clientY, sl: tr ? tr.scrollLeft : 0, w: w } : null;
+  }, true);
   document.addEventListener('click', function (e) {
     var t = e.target, w = t && t.closest ? t.closest('[data-kl-photolink]') : null;
     if (!w || (t.closest('a, button, input, select, textarea, label'))) return;
-    if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    window.location.href = w.getAttribute('data-kl-photolink');
+    if (e.defaultPrevented || e.button > 0) return;
+    var d = down; down = null;
+    if (d && d.w === w) {   // a drag / swipe / scroll of the strip is not a tap (> 10 px, or the strip moved)
+      var tr = stripOf(w);
+      if (Math.abs(e.clientX - d.x) > 10 || Math.abs(e.clientY - d.y) > 10 || (tr && Math.abs(tr.scrollLeft - d.sl) > 2)) return;
+    }
+    var href = w.getAttribute('data-kl-photolink');
+    if (e.metaKey || e.ctrlKey || e.shiftKey) { window.open(href, '_blank', 'noopener'); return; }   // like the name link: new tab
+    window.location.href = href;
   });
   function start(cards) {
     PATHS = klPaths(root.DATA, cards);

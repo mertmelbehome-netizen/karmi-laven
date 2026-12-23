@@ -206,9 +206,60 @@ test('page names (O&W / K&D D1-D2, 1 Dec 2026): Sparkle Line says Bracelet, 6180
   }
 })
 
-test('23 Dec photo tap: the photo of a card opens its page (not Gradient onclick cards, not carousels, not buttons/links)', () => {
+// 23 Dec photo tap: behaviour, not text. A tiny fake DOM drives the real handlers in js/product-links.js.
+function photoTapEnv() {
+  const listeners = {}, nav = { href: null, opened: [] }
+  const mk = (tag, attrs = {}, parent = null) => ({ tag, attrs, parent, scrollLeft: 0,
+    getAttribute(k) { return k in this.attrs ? this.attrs[k] : null }, setAttribute(k, v) { this.attrs[k] = v },
+    closest(sel) { const tags = sel.includes(',') ? sel.split(',').map(x => x.trim()) : null
+      for (let n = this; n; n = n.parent) { if (tags ? tags.includes(n.tag) : (sel === '[data-kl-photolink]' && n.attrs['data-kl-photolink'])) return n } return null },
+    querySelector(sel) { return sel === '.kl-track' ? (this.track || null) : null } })
+  const doc = { readyState: 'complete', querySelectorAll: () => [], body: {},
+    addEventListener(t, f) { (listeners[t] = listeners[t] || []).push(f) } }
+  const win = { location: { set href(v) { nav.href = v } }, open: (...a) => nav.opened.push(a[0]) }
+  vm.runInNewContext(read('js/product-links.js'), { window: win, document: doc, console })
+  const fire = (t, e) => (listeners[t] || []).forEach(f => f(Object.assign({ defaultPrevented: false, button: 0 }, e)))
+  const card = (kind) => { const w = mk('div', kind === 'gradient' ? { onclick: 'x' } : { 'data-kl-photolink': '/p/x-1' })
+    const img = mk('img', {}, w)
+    if (kind === 'car') { const tr = mk('div', {}, w); w.track = tr; const dot = mk('button', {}, w); return { w, img: mk('img', {}, tr), dot, tr } }
+    return { w, img }
+  }
+  return { fire, nav, card, mk }
+}
+test('photo tap (behaviour): plain card tap opens the page; Gradient card, Add to bag and a button are left alone', () => {
+  const { fire, nav, card, mk } = photoTapEnv(), c = card('plain')
+  fire('pointerdown', { target: c.img, clientX: 50, clientY: 50 }); fire('click', { target: c.img, clientX: 50, clientY: 50 })
+  assert.equal(nav.href, '/p/x-1')
+  nav.href = null; const g = card('gradient')
+  fire('pointerdown', { target: g.img, clientX: 5, clientY: 5 }); fire('click', { target: g.img, clientX: 5, clientY: 5 })
+  assert.equal(nav.href, null, 'Gradient onclick card: the product view handles it, no navigation')
+  const add = mk('button', {}); fire('click', { target: add, clientX: 5, clientY: 5 })
+  assert.equal(nav.href, null, 'Add to bag')
+})
+test('photo tap (behaviour): carousel tap opens the page; swipe, strip scroll, dots and other buttons never do', () => {
+  const { fire, nav, card } = photoTapEnv(), c = card('car')
+  fire('pointerdown', { target: c.img, clientX: 100, clientY: 100 }); fire('click', { target: c.img, clientX: 103, clientY: 98 })
+  assert.equal(nav.href, '/p/x-1', 'tap (3 px) on a carousel photo')
+  nav.href = null
+  fire('pointerdown', { target: c.img, clientX: 300, clientY: 100 }); c.tr.scrollLeft = 360; fire('click', { target: c.img, clientX: 60, clientY: 102 })
+  assert.equal(nav.href, null, 'swipe (moved 240 px, strip scrolled)')
+  c.tr.scrollLeft = 0
+  fire('pointerdown', { target: c.img, clientX: 100, clientY: 100 }); c.tr.scrollLeft = 40; fire('click', { target: c.img, clientX: 101, clientY: 100 })
+  assert.equal(nav.href, null, 'strip scrolled with no pointer travel (trackpad / snap)')
+  fire('pointerdown', { target: c.img, clientX: 100, clientY: 100 }); fire('click', { target: c.img, clientX: 125, clientY: 100 })
+  assert.equal(nav.href, null, 'desktop drag > 10 px')
+  fire('pointerdown', { target: c.dot, clientX: 10, clientY: 10 }); fire('click', { target: c.dot, clientX: 10, clientY: 10 })
+  assert.equal(nav.href, null, 'dot button')
+})
+test('photo tap (behaviour): Ctrl / Cmd / Shift click opens a new tab (like the name link); middle / right button do nothing', () => {
+  const { fire, nav, card } = photoTapEnv(), c = card('plain')
+  for (const k of ['ctrlKey', 'metaKey', 'shiftKey']) { fire('pointerdown', { target: c.img, clientX: 1, clientY: 1 }); fire('click', { target: c.img, clientX: 1, clientY: 1, [k]: true }) }
+  assert.deepEqual(nav.opened, ['/p/x-1', '/p/x-1', '/p/x-1']); assert.equal(nav.href, null)
+  fire('click', { target: c.img, clientX: 1, clientY: 1, button: 1 }); fire('click', { target: c.img, clientX: 1, clientY: 1, button: 2 })
+  assert.equal(nav.href, null)
+})
+test('photo tap: the carousel is no longer excluded in linkify; only onclick (Gradient) cards are', () => {
   const js = read('js/product-links.js')
-  assert.match(js, /data-kl-photolink/)
-  assert.match(js, /!w\.getAttribute\('onclick'\) && !\/\\bkl-car\\b\/\.test\(w\.className\)/)
-  assert.match(js, /closest\('a, button, input, select, textarea, label'\)/)
+  assert.match(js, /if \(w && !w\.getAttribute\('onclick'\)\) \{ w\.setAttribute\('data-kl-photolink'/)
+  assert.doesNotMatch(js, /kl-car\\b\/\.test\(w\.className\)/)
 })
