@@ -74,7 +74,8 @@
     pend = 1; setTimeout(function () { pend = 0 }, 900)
     if (!kids.length) return
     e.stopImmediatePropagation(); e.preventDefault()
-    var done = kids.map(function (k) { try { return k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: 'linear', fill: 'forwards' }).finished.catch(function () {}) } catch (x) { return Promise.resolve() } })
+    var outs = [], done = kids.map(function (k) { try { var an = k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: 'linear', fill: 'forwards' }); outs.push(an); return an.finished.catch(function () {}) } catch (x) { return Promise.resolve() } })
+    W.setTimeout(function () { outs.forEach(function (an) { try { an.cancel() } catch (x) {} }) }, 600)   // safety: if the grid was not rebuilt, the old cards come back (rebuilt = they are gone already)
     Promise.all(done).then(function () { passing = true; try { b.click() } finally { passing = false } })
   }, true)
 
