@@ -1679,7 +1679,22 @@
    "photo": "/img/fam/6086.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "mdesc": "Faceted beads strung all the way round, with five small white starfish charms along it."
+   "mdesc": "Faceted beads strung all the way round, with five small white starfish charms along it.",
+   "photos": [
+    {
+     "src": "/img/fam/6086.jpg",
+     "type": "main",
+     "alt": "Clear Reef, Faceted Bead Necklace",
+     "qc": true
+    },
+    {
+     "src": "/img/fam/6086_2.jpg",
+     "type": "gallery",
+     "alt": "Clear Reef necklace, close-up of one of its five starfish charms",
+     "qc": true,
+     "ai": true
+    }
+   ]
   },
   {
    "barcode": "7009",
@@ -1750,10 +1765,11 @@
    "line": "Crystal Necklace",
    "name": "Champagne Drop",
    "swatch": "#e7dccb",
-   "photo": "/img/fam/1318.jpg",
+   "photo": "/img/fam/1318_v3.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "mdesc": "Faceted beads strung all the way round, with a small round pendant at the front."
+   "mdesc": "Faceted beads strung all the way round, with a small pendant at the front.",
+   "photo_alt": "Champagne Drop necklace, close-up of the pendant"
   },
   {
    "barcode": "7006",

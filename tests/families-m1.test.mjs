@@ -273,3 +273,21 @@ test('23 Dec close-ups 7002/7009 (main, 4:5, never enlarged) and 6083 (extra pho
   assert.ok(big['/img/fam/6083_2.jpg'] && existsSync('img/fam/6083_2.jpg'))
   for (const bc of ['6081', '6083', '6086']) assert.match(cards.find(x => x.barcode === bc).mdesc, /with five small white starfish charms along it\.$/, bc)
 })
+
+test('23 Dec close-ups 1318 (main, K&D PASS) and 6086 (extra photo only); 1318 text has no oval/round pendant claim', async () => {
+  const { existsSync, readFileSync } = await import('node:fs')
+  const cards = JSON.parse(readFileSync('data/cards.json', 'utf8')).cards
+  const big = JSON.parse(readFileSync('data/photo-2x.json', 'utf8'))
+  const c1 = cards.find(x => x.barcode === '1318')
+  assert.equal(c1.photo, '/img/fam/1318_v3.jpg'); assert.equal(c1.ai_image, true)
+  assert.match(c1.photo_alt, /close-up of the pendant/)
+  assert.ok(existsSync('img/fam/1318_v3.jpg') && big[c1.photo] && !existsSync('img/fam/1318.jpg'))
+  assert.doesNotMatch(c1.mdesc + ' ' + c1.photo_alt, /oval|pendant at the front.*round|round pendant|round (ball|bead)/i)
+  assert.equal(c1.mdesc, 'Faceted beads strung all the way round, with a small pendant at the front.')
+  const c6 = cards.find(x => x.barcode === '6086')
+  assert.equal(c6.photo, '/img/fam/6086.jpg', '6086 main photo unchanged')
+  const g = c6.photos.find(p => p.type === 'gallery')
+  assert.equal(g.src, '/img/fam/6086_2.jpg'); assert.equal(g.ai, true)
+  assert.equal(g.alt, 'Clear Reef necklace, close-up of one of its five starfish charms')
+  assert.ok(big['/img/fam/6086_2.jpg'] && existsSync('img/fam/6086_2.jpg'))
+})
