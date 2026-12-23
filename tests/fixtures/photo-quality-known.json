@@ -2,7 +2,6 @@
  "_doc": "Known photo-quality failures on 23 Dec 2026 (tests/photo-quality.test.mjs). This list may only SHRINK: remove an entry when the photo is replaced by a >=1200 px one / the neighbours no longer look alike / the card is tagged. Never add an entry to make a new photo pass. W=main photo under 1200 px wide, S=neighbours share pose+bg tag, P=neighbours look alike in pixels, T=no pose/bg tag.",
  "W": [
   "2025",
-  "2003",
   "2007",
   "2026",
   "2030",
@@ -14,7 +13,6 @@
   "1860",
   "1859",
   "1849",
-  "1865",
   "1864",
   "1848",
   "1850",
@@ -59,7 +57,6 @@
  ],
  "T": [
   "2025",
-  "2003",
   "2007",
   "2023",
   "2026",
@@ -73,7 +70,6 @@
   "1860",
   "1859",
   "1849",
-  "1865",
   "1864",
   "1848",
   "1850",

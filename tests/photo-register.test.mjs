@@ -23,14 +23,30 @@ test('register: every main and gallery photo file is listed with a matching sha1
     if (!e) { bad.push(`${c.barcode}: ${src} not in data/photo-approved.json`); continue }
     if (!existsSync(new URL('..' + src, import.meta.url))) { bad.push(`${src} missing`); continue }
     if (e.sha1 !== sha1(src)) bad.push(`${c.barcode}: ${src} changed since it was registered (new name _vN + new entry)`)
-    if (e.card !== c.barcode && !/^\/img\/(fam|gradient)\//.test(src)) bad.push(`${src} registered for ${e.card}`)
+    if (e.card !== c.barcode) bad.push(`${src} registered for ${e.card}, used by ${c.barcode}`)
     if (!/^(live-pre-23dec|kd-pass:PR \d+|kd-pass:[\w.-]+)$/.test(e.basis)) bad.push(`${src}: basis "${e.basis}"`)
   }
   assert.deepEqual(bad, [])
 })
 
+const BIG = rd('data/photo-2x.json')
+delete BIG._doc
+
+test('register: the @2x large file of every card photo is listed too, with a matching sha1 and the same card', () => {
+  const bad = []
+  for (const [src, c] of files) {
+    const b = BIG[src]
+    if (!b) continue
+    const e = REG[b.src]
+    if (!e) { bad.push(`${c.barcode}: ${b.src} not in data/photo-approved.json`); continue }
+    if (e.sha1 !== sha1(b.src)) bad.push(`${b.src} changed since it was registered`)
+    if (e.card !== c.barcode) bad.push(`${b.src} registered for ${e.card}, used by ${c.barcode}`)
+  }
+  assert.deepEqual(bad, [])
+})
+
 test('register: no stale entries (a registered file that no card uses is removed from the register)', () => {
-  const used = new Set(files.map(([s]) => s))
+  const used = new Set([...files.map(([s]) => s), ...files.map(([s]) => BIG[s] && BIG[s].src).filter(Boolean)])
   assert.deepEqual(Object.keys(REG).filter((k) => k !== '_doc' && !used.has(k)), [])
 })
 

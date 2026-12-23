@@ -20,12 +20,12 @@
    "line": "Stretch Charm Bracelet",
    "name": "Lilac Maple Leaf",
    "swatch": "#c9b6de",
-   "photo": "/img/fam/2003.jpg",
+   "photo": "/img/fam/2003_v3.jpg",
    "photo_qc": true,
    "ai_image": true,
    "photos": [
     {
-     "src": "/img/fam/2003.jpg",
+     "src": "/img/fam/2003_v3.jpg",
      "type": "main",
      "alt": "Lilac Maple Leaf, Stretch Charm Bracelet",
      "qc": true
@@ -280,7 +280,7 @@
    "line": "Flower Hair Clip",
    "name": "Brown",
    "swatch": "#c9a882",
-   "photo": "/img/fam/1865.jpg",
+   "photo": "/img/fam/1865_v3.jpg",
    "photo_qc": true,
    "ai_image": true
   },

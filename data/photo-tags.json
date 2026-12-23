@@ -1,5 +1,7 @@
 {
  "_doc": "Per-photo tags for tests/photo-quality.test.mjs: pose (how the piece lies / is worn) + bg (the surface). Two NEIGHBOURING cards of one line must not share pose + bg. Add a tag when a new photo is added (a card with a photo and no tag fails unless listed in tests/fixtures/photo-quality-known.json). Tagged by eye 23 Dec 2026 from img/fam.",
+ "1865": {"pose": "flower-flat-centre-gold", "bg": "travertine-sun"},
+ "2003": {"pose": "bracelet-ring-flat-charm", "bg": "green-paper"},
  "1863": {"pose": "flower-flat-centre-gold", "bg": "white-marble"},
  "7011": {"pose": "ring-flat-centre-charm", "bg": "cream-satin-peach-A"},
  "7006": {"pose": "ring-flat-centre-charm", "bg": "cream-satin-peach-A"},
