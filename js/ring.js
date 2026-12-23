@@ -14,7 +14,7 @@
     '@media (prefers-reduced-motion:reduce){.kl-ring{transition:none}}'
   var st = DOC.createElement('style'); st.textContent = CSS; DOC.head.appendChild(st)
 
-  var ROWS = ['#klBSubs', '#klNSubs'], GRIDS = ['#klFamGrid', '#grid'], pend = 0, passing = false
+  var ROWS = ['#klBSubs', '#klNSubs'], GRIDS = ['#klFamGrid', '#grid'], pend = 0, passing = false, run = 0, live = []
   function ringOf(row) {
     var r = row.querySelector(':scope > .kl-ring')
     if (!r) { r = DOC.createElement('i'); r.className = 'kl-ring'; r.setAttribute('aria-hidden', 'true'); row.appendChild(r) }
@@ -66,17 +66,19 @@
   DOC.addEventListener('click', function (e) {
     if (passing || still() || !e.isTrusted) return
     var b = e.target && e.target.closest ? e.target.closest('.kl-sub') : null
-    if (!b || b.getAttribute('aria-selected') === 'true') return
+    if (!b) return
     var row = b.closest(ROWS.join(',')); if (!row) return
+    if (live.length) { run++; pend = 0; live.forEach(function (an) { try { an.cancel() } catch (x) {} }); live = [] }   // a fade is still running: this tap replaces it (the cards come back at once)
+    if (b.getAttribute('aria-selected') === 'true') { var cm = b.querySelector('.kl-mini'); if (cm) placeRing(row, cm); return }   // back to the chip that is still selected: nothing to switch
     var grids = GRIDS.map($).filter(Boolean), kids = []
     grids.forEach(function (g) { kids = kids.concat(visibleKids(g)) })
     var mini = b.querySelector('.kl-mini'); if (mini) placeRing(row, mini)
     pend = 1; setTimeout(function () { pend = 0 }, 900)
     if (!kids.length) return
     e.stopImmediatePropagation(); e.preventDefault()
-    var outs = [], done = kids.map(function (k) { try { var an = k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: 'linear', fill: 'forwards' }); outs.push(an); return an.finished.catch(function () {}) } catch (x) { return Promise.resolve() } })
+    var my = ++run, outs = live = [], done = kids.map(function (k) { try { var an = k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: 'linear', fill: 'forwards' }); outs.push(an); return an.finished.catch(function () {}) } catch (x) { return Promise.resolve() } })
     W.setTimeout(function () { outs.forEach(function (an) { try { an.cancel() } catch (x) {} }) }, 600)   // safety: if the grid was not rebuilt, the old cards come back (rebuilt = they are gone already)
-    Promise.all(done).then(function () { passing = true; try { b.click() } finally { passing = false } })
+    Promise.all(done).then(function () { if (my !== run) return; live = []; passing = true; try { b.click() } finally { passing = false } })
   }, true)
 
 })()
