@@ -458,3 +458,15 @@ html.kl-v2{--kl-mini-r:50%}
    script never leaves them hidden: the animation flips visibility back after 2.5 s on its own. */
 html.kl-v2:not([data-kl-live]) #klInfo, html.kl-v2:not([data-kl-live]) #klInfo ~ section{visibility:hidden; animation:klLive 0s linear 2.5s forwards}
 @keyframes klLive{to{visibility:visible}}
+/* home CLS, late grid (design review item 2, part 2): when storefront.js or /api/stock needs more than the 2.5 s above, the info block
+   became visible at the first screen and the grid then pushed it ~13000 px down (0.423 on a phone, measured by delaying the script or
+   /api/stock 3-5 s). Until the grid is live the info block keeps one screen of empty room above it, so it sits below the fold when it
+   shows and the late grid pushes only content nobody sees. The room goes by itself after 8 s (a failed script must not leave a gap). */
+html.kl-v2:not([data-kl-live]) #klInfo{margin-top:100vh; animation:klLive 0s linear 2.5s forwards, klGap 0s linear 8s forwards}
+@keyframes klGap{to{margin-top:0}}
+/* klLive and klGap are timers, not motion: a11y.css zeroes every animation delay under reduced motion, which would show the
+   half-built page and the 100vh gap at once. Put the delays back for these rules only (an ID in the selector beats a11y.css's html * rule). */
+@media (prefers-reduced-motion:reduce){
+html.kl-v2:not([data-kl-live]) #klInfo ~ section{animation-delay:2.5s !important}
+html.kl-v2:not([data-kl-live]) #klInfo{animation-delay:2.5s, 8s !important}
+}

@@ -87,3 +87,15 @@ test('design item 5+6: pressed state uses the scale property (no transform clash
   assert.ok(!/cookie-banner[^{]*::after/.test(sf), 'cookie banner link must not get a hit-area overlay: it would cover the Reject button')
   assert.match(sf, /::after\{content:""; position:absolute;[^}]*height:44px/)
 })
+
+test('design item 2 part 2 (late grid): the info block keeps one screen of room until live, and the room goes by itself after 8 s', () => {
+  assert.match(sf, /html\.kl-v2:not\(\[data-kl-live\]\) #klInfo\{margin-top:100vh; animation:klLive 0s linear 2\.5s forwards, klGap 0s linear 8s forwards\}/)
+  assert.match(sf, /@keyframes klGap\{to\{margin-top:0\}\}/)
+})
+
+test('design item 2 part 2, reduced motion: the klLive/klGap delays are timers not motion; they come back under prefers-reduced-motion (a11y.css zeroes every delay)', () => {
+  const m = sf.match(/@media \(prefers-reduced-motion: ?reduce\)\{[^@]*html\.kl-v2:not\(\[data-kl-live\]\) #klInfo ~ section\{animation-delay:2\.5s !important\}[^@]*\}/)
+  assert.ok(m, 'reduced-motion block restoring the klLive delay on the sections')
+  assert.match(m[0], /html\.kl-v2:not\(\[data-kl-live\]\) #klInfo\{animation-delay:2\.5s, 8s !important\}/)
+  assert.ok(!/animation-delay:0s/.test(m[0]), 'only these rules are restored; no other animation is touched')
+})
