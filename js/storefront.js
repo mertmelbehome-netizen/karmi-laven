@@ -648,6 +648,7 @@
     }
     pal.hidden = !isG; $('.swatchbar').hidden = !isG;   // colour bar + bundle block on the Gradient Edit view only (K-11)
     $('#klFam').hidden = false;
+    document.documentElement.setAttribute('data-kl-live', '');   // CLS: #klInfo and the sections under it were hidden until the grid took its place (css/storefront.css)
     if (gall) document.documentElement.setAttribute('data-kl-gall', ''); else document.documentElement.removeAttribute('data-kl-gall');
     $$('[data-kl-gonly]').forEach(function (e) { e.classList.toggle('kl-goff', !isG); });
     var hp = $('.hero-copy p'); if (hp && hp.parentNode) hp.textContent = sfHeroLine(vis);
