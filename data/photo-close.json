@@ -1,67 +1,21 @@
 {
- "_doc": "Look-closer pairs (Komuta 23 Dec 2026, animation E): barcode -> where the piece sits in the worn main photo (x,y in % of the 4:5 frame). Only a barcode whose main photo is WORN and whose <bc>_2 photo is a close-up of that same piece (compared by eye 23 Dec 2026, one by one). Read by api/_catalog.js; tests/photo-close.test.mjs checks files, cards.json and ranges.",
+ "_doc": "Look-closer pairs (Komuta 23 Dec 2026, animation E): barcode -> where the piece sits in the worn main photo (x,y in % of the 4:5 frame). Only a barcode whose main photo is WORN and whose <bc>_2 photo is a close-up of that same piece (compared by eye 23 Dec 2026, one by one). Read by api/_catalog.js; tests/photo-close.test.mjs checks files, cards.json and ranges. Each entry needs real (path of the REAL product photo it was compared with) and pass (date); tests/photo-close.test.mjs fails without them. 23 Dec: Komuta compared with the real photos; 81004/81006/81013 (known render faults, real photo is packaged), 2040 (flowers differ) and the nine with no real photo (2023 6002 6011 6058 6095 6170 6180 7058 81014) are out until a real-photo PASS exists.",
  "1468": {
   "x": 52,
-  "y": 45
+  "y": 45,
+  "real": "C:\\tmp\\ttshop\\ops\\1468.jpg",
+  "pass": "2026-12-23"
  },
  "1472": {
   "x": 58,
-  "y": 52
+  "y": 52,
+  "real": "C:\\tmp\\ttshop\\ops\\1472.jpg",
+  "pass": "2026-12-23"
  },
  "1477": {
   "x": 52,
-  "y": 62
- },
- "2023": {
-  "x": 45,
-  "y": 55
- },
- "2040": {
-  "x": 43,
-  "y": 52
- },
- "6002": {
-  "x": 47,
-  "y": 48
- },
- "6011": {
-  "x": 48,
-  "y": 44
- },
- "6058": {
-  "x": 38,
-  "y": 42
- },
- "6095": {
-  "x": 50,
-  "y": 61
- },
- "6170": {
-  "x": 50,
-  "y": 40
- },
- "6180": {
-  "x": 52,
-  "y": 36
- },
- "7058": {
-  "x": 49,
-  "y": 57
- },
- "81004": {
-  "x": 45,
-  "y": 44
- },
- "81006": {
-  "x": 48,
-  "y": 50
- },
- "81013": {
-  "x": 48,
-  "y": 47
- },
- "81014": {
-  "x": 47,
-  "y": 50
+  "y": 62,
+  "real": "C:\\tmp\\ttshop\\ops\\1477.jpg",
+  "pass": "2026-12-23"
  }
 }

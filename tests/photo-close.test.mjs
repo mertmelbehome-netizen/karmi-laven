@@ -10,12 +10,14 @@ const CARDS = JSON.parse(readFileSync('data/cards.json', 'utf8')).cards
 const BIG = JSON.parse(readFileSync('data/photo-2x.json', 'utf8'))
 
 test('photo-close: each listed piece has its main photo, a QC close-up in the card gallery, and a focus point inside the frame', () => {
-  assert.ok(Object.keys(CLOSE).length >= 10)
+  assert.ok(Object.keys(CLOSE).length >= 1)
   for (const [bc, f] of Object.entries(CLOSE)) {
     const c = CARDS.find((x) => x.barcode === bc)
     assert.ok(c && c.photo && c.photo_qc, `${bc}: card with a QC main photo`)
     assert.ok(existsSync(`img/fam/${bc}.jpg`) && existsSync(`img/fam/${bc}_2.jpg`), `${bc}: both files`)
     assert.ok((c.photos || []).some((p) => p.src === `/img/fam/${bc}_2.jpg` && p.qc === true), `${bc}: close-up is a QC gallery photo`)
+    assert.ok(typeof f.real === 'string' && /\.(jpe?g|png)$/i.test(f.real), `${bc}: path of the REAL product photo it was compared with`)
+    assert.match(f.pass || '', /^2026-\d\d-\d\d$/, `${bc}: date of the real-photo PASS`)
     assert.ok(Number.isFinite(f.x) && Number.isFinite(f.y) && f.x >= 10 && f.x <= 90 && f.y >= 10 && f.y <= 90, `${bc}: focus point`)
   }
 })
