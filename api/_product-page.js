@@ -127,6 +127,12 @@ nav.more{font-size:13px;line-height:1.9;color:#766d5e;padding-bottom:30px}nav.mo
 .pdp{display:grid;grid-template-columns:1fr;gap:24px;padding-bottom:40px}
 @media(min-width:760px){.pdp{grid-template-columns:1fr 1fr;gap:40px}}
 .pimg img,.pimg .tile{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;background:#fffefb}
+.pimg .e-ph{position:relative;overflow:hidden;border-radius:6px;background:#fffefb}
+.pimg .e-ph>.e-f{transform-origin:var(--ox,50%) var(--oy,50%);will-change:transform}
+.pimg .e-ph>.e-c{position:absolute;inset:0;height:100%;opacity:0;pointer-events:none;border-radius:0}
+.pimg .e-ph .e-pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);min-height:44px;min-width:44px;padding:0 18px;border:1px solid rgba(0,0,0,.18);border-radius:22px;background:rgba(255,254,251,.92);color:#34302a;font:inherit;font-size:14px;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform .1s}
+.pimg .e-ph .e-pill:active{transform:translateX(-50%) scale(.97)}
+.pimg .e-ph .e-pill:focus-visible{outline:2px solid #34302a;outline-offset:2px}
 .pimg .tile{display:flex;align-items:flex-end;padding:14px;font-size:13px;color:#34302a}
 h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;margin-bottom:10px}
 .line{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#766d5e;margin-bottom:16px}
@@ -170,6 +176,17 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 }
 
 /** The product page. */
+/** Animation E (look closer): the worn main photo with its close-up stacked on top; js/closer.js drives it. Only for items with a close pair (data/photo-close.json).
+ *  Without JS nothing changes: the close-up stays at opacity 0, the button stays hidden, the frame is the same 4:5 box. */
+function closeWrap(item, imgHtml) {
+  const c = item.close;
+  if (!c) return imgHtml;
+  const main = imgHtml.replace('<img ', '<img class="e-f" ');
+  const set = c.src2x ? ` srcset="${esc(c.src)} ${c.w1}w, ${esc(c.src2x)} ${c.w2x}w" sizes="(min-width:760px) 45vw, 100vw"` : '';
+  return `<div class="e-ph" data-close style="--ox:${Number(c.x)}%;--oy:${Number(c.y)}%">${main}<img class="e-c" src="${esc(c.src)}"${set} width="800" height="1000" alt="${esc(item.name)}, close-up detail" loading="lazy" decoding="async"><button class="e-pill" type="button" aria-pressed="false" hidden>Look closer</button></div>
+<script src="/js/closer.js?v=1" defer></script>`;
+}
+
 /** Up to n other pages of the same product type (plain links; the page graph for crawlers). Identity only: no price, no stock. */
 export function relatedItems(item, list, n = 8) {
   const same = (list || []).filter((x) => x.barcode !== item.barcode && x.tab === item.tab && (x.type || x.line) === (item.type || item.line));
@@ -196,7 +213,7 @@ export function renderProductPage(item, offer, related = []) {
   const desc = (sold ? `${item.name}, ${gbp(offer.pricePence)}` + (offer.deal && offer.deal.pct ? `, or ${gbp(offer.deal.each)} each when you buy ${offer.deal.from}+ items (${offer.deal.pct}% off)` : '') + '. ' : item.name + '. ')
     + (offer.ship ? offer.ship + '.' : 'Karmi Laven, UK.');
   const img = item.image
-    ? `<img src="${esc(item.image)}"${item.image2x ? ` srcset="${esc(item.image)} ${item.image1w || 800}w, ${esc(item.image2x)} ${item.image2xw || 1600}w" sizes="(min-width:760px) 45vw, 100vw"` : ''} width="800" height="1000" alt="${esc(item.name)}" fetchpriority="high">`   // no per-image AI label (owner 27 Nov): the footer carries the note
+    ? closeWrap(item, `<img src="${esc(item.image)}"${item.image2x ? ` srcset="${esc(item.image)} ${item.image1w || 800}w, ${esc(item.image2x)} ${item.image2xw || 1600}w" sizes="(min-width:760px) 45vw, 100vw"` : ''} width="800" height="1000" alt="${esc(item.name)}" fetchpriority="high">`)   // no per-image AI label (owner 27 Nov): the footer carries the note
     : `<div class="tile" style="background-color:${esc(item.swatch || '#eee')}" role="img" aria-label="${esc(item.colour)} colour tile, not a photo">Photo coming · colour tile is a guide only</div>`;
   return head({ title: `${item.name} | Karmi Laven`, desc, canonical, image: item.image ? SITE + item.image : null, noindex, ld: productJsonLd(item, offer) })
     + `

@@ -252,13 +252,13 @@ test('Vercel CJS guard: no import.meta in api/*.js; ladders.json (+ ladders-prev
     const all = (src.match(/readFileSync\(/g) || []).length
     // 1 Dec 2026 (feat/product-pages): api/_catalog.js also reads <cwd>/index.html (Gradient DATA) and <cwd>/data/cards.json
     // (card identity) for the product pages + sitemap; both are in includeFiles of api/product.js and api/sitemap.js (asserted below)
-    const ok = (src.match(/readFileSync\(join\(process\.cwd\(\), ('ladders\.json'|TEST_TABLE \|\| 'ladders\.json'|'ladders-preview', `\$\{n\}\.json`|'index\.html'|'data', 'cards\.json'|'data', 'photo-2x\.json')\)/g) || []).length
+    const ok = (src.match(/readFileSync\(join\(process\.cwd\(\), ('ladders\.json'|TEST_TABLE \|\| 'ladders\.json'|'ladders-preview', `\$\{n\}\.json`|'index\.html'|'data', 'cards\.json'|'data', 'photo-2x\.json'|'data', 'photo-close\.json')\)/g) || []).length
     assert.equal(all, ok, `api/${f}: every readFileSync reads <cwd>/ladders.json or <cwd>/ladders-preview/<allow-listed>.json`)
   }
   const vj = JSON.parse(read('../vercel.json'))
   assert.equal(vj.functions['api/stock.js'].includeFiles, '{ladders.json,ladders-preview/*.json}')
   assert.equal(vj.functions['api/checkout.js'].includeFiles, '{ladders.json,ladders-preview/*.json}')
-  for (const f of ['api/product.js', 'api/sitemap.js']) assert.equal(vj.functions[f].includeFiles, '{ladders.json,ladders-preview/*.json,index.html,data/cards.json,data/photo-2x.json}', f)
+  for (const f of ['api/product.js', 'api/sitemap.js']) assert.equal(vj.functions[f].includeFiles, '{ladders.json,ladders-preview/*.json,index.html,data/cards.json,data/photo-2x.json,data/photo-close.json}', f)
 })
 
 test('sticky bag bar: bottom padding follows the measured bar height (+ scroll padding), never a fixed guess only', () => {
