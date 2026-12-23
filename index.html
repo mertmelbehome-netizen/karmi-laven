@@ -401,6 +401,8 @@ footer .logo2{font-family:'Cormorant Garamond',serif; font-weight:500; font-size
   transform:translateX(100%); transition:.4s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column;
   box-shadow:-30px 0 80px -40px rgba(28,25,22,.5)}
 .cart.open{transform:none}
+html.bag-lock,html.bag-lock body{overflow:hidden}
+.cart{overscroll-behavior:contain}
 .cart-head{display:flex; justify-content:space-between; align-items:center; padding:24px 24px 18px; border-bottom:1px solid var(--hair)}
 .cart-head span{font-family:'Cormorant Garamond'; font-size:26px}
 .cart-head button{background:none; border:none; font-size:20px; cursor:pointer; color:var(--soft)}
@@ -1047,7 +1049,7 @@ try{ if(window.__klSfPre&&window.klSfL){ klSfL.sfLayout(document, null, klSfL.vi
   </div>
 </aside>
 
-<aside class="cart" id="cart">
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Your bag" tabindex="-1">
   <div class="cart-head"><span>Your bag</span><button onclick="closeCart()" aria-label="Close bag">✕</button></div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-addon" id="cartAddon" hidden></div>
@@ -2032,8 +2034,10 @@ function nudgeTarget(){
 }
 function nudgeLabel(){ const bc=nudgeTarget(), d=bc&&BY[bc], n=d&&String(d.color_en||'').trim(); if(!n) return 'Add to bag'; const nm=(n.length>22?n.slice(0,21).trim()+'…':n), us=m1On()?m1Summary(cart):null; return us&&us.to_unlock===1 ? 'Add 1 more '+nm : 'Quick add: '+nm; }   // 27 Nov (design review): 'Add 1 more X' only when that one item really completes the 10+ price; else 'Quick add' (it never reads like the '7 more' line)
 function nudgeBtn(){ return '<button class="nudge-add" type="button" onclick="nudgeAddOne()">'+nudgeLabel().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).split('"').join('&quot;')+'</button>'; }
-function openCart(){renderCart();document.getElementById('cart').classList.add('open');document.getElementById('ovl').classList.add('open');}
-function closeCart(){document.getElementById('cart').classList.remove('open');syncOvl();}
+var bagOpener=null;
+function openCart(){renderCart();var c=document.getElementById('cart');if(!c.classList.contains('open'))bagOpener=document.activeElement;c.classList.add('open');document.getElementById('ovl').classList.add('open');document.documentElement.classList.add('bag-lock');var x=c.querySelector('.cart-head button');if(x)try{x.focus({preventScroll:true})}catch(e){}}
+function closeCart(){var c=document.getElementById('cart'),was=c.classList.contains('open');c.classList.remove('open');syncOvl();document.documentElement.classList.remove('bag-lock');if(was&&bagOpener&&bagOpener.focus&&document.contains(bagOpener))try{bagOpener.focus({preventScroll:true})}catch(e){}bagOpener=null;}
+document.addEventListener('keydown',function(e){var c=document.getElementById('cart');if(!c||!c.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closeCart();return}if(e.key!=='Tab')return;var f=[].filter.call(c.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(el){return el.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(!c.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 function syncOvl(){const any=['cart','modal','bundle'].some(id=>document.getElementById(id).classList.contains('open'));document.getElementById('ovl').classList.toggle('open',any);}
 async function checkout(){
   if(!cart.length)return;
