@@ -126,7 +126,8 @@ test('checker on the shipped data: no fixable neighbouring worn leads, first scr
   // Bangle + Sparkle Line 13 (26 Nov): 4 of the 5 new Sparkle cards are wrist shots with no close-up; with the flat 81049
   // in the middle of them (cards.json order) 2 new worn pairs remain, the minimum for 4 wrist + 1 flat in that block
   // 30 Nov 2026: 7 more renders opened (2025 2003 2007 2026 2030 0562 1369) -> solver re-run (leads 1472/2040 instead of 1468/1477/6002); remaining pairs are all no-close-up data limits
-  assert.deepEqual(report(CARDS, 'bracelets').pairs.map((p) => p.a + '+' + p.b), ['6009+6017', '6017+6042', '81026+81056', '81056+81038'])
+  // 23 Dec 2026: 1133 (evil-eye charm, no-nazar rule) left the Karmi site -> every later bracelet moved one place; solver re-run (leads 1468/1477/6002 instead of 1472); 3 no-close-up data limits remain
+  assert.deepEqual(report(CARDS, 'bracelets').pairs.map((p) => p.a + '+' + p.b), ['6009+6017', '81056+81038', '81038+81025'])
   assert.deepEqual(report(CARDS, 'necklaces').pairs.map((p) => p.a + '+' + p.b), ['7056+6091'])
   assert.ok(report(CARDS, 'bracelets').firstShare >= 0.6)
 })
