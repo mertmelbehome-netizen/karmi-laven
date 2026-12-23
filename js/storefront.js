@@ -340,7 +340,7 @@
    *  box (.imgwrap), every img with width/height, photo 1 eager, 2+ lazy; one "AI-styled image" label per AI photo
    *  (ai missing: photo 1 follows c.ai_image, later photos are labelled). Pure. */
   function sfGallery(c, ps) {
-    var n = ps.length, base = c.name + ', ' + sfLineLabel(c.line), slides = '', dots = '', m = 0;
+    var n = ps.length, base = c.photo_alt || (c.name + ', ' + sfLineLabel(c.line)), slides = '', dots = '', m = 0;
     for (var j = 1; j < n; j++) if (c.photo && ps[j].src === c.photo) m = j;   // where the main photo sits (slide 2 when a lead swapped it; v1 trial)
     ps.forEach(function (x, i) {
       // the card's main photo: an AI main photo stays labelled whatever its entry says (K&D #93 B1); every other photo,
@@ -362,7 +362,7 @@
       body = '<p class="kl-stt">Photo coming</p><p class="kl-why">Colour tile is a guide only. Coming soon.</p>';
     } else {
       media = gal.length ? sfGallery(c, gal) : c.photo
-        ? '<div class="imgwrap"><img src="' + sfEsc(c.photo) + '" width="400" height="500" loading="lazy" alt="' + sfEsc(c.name + ', ' + sfLineLabel(c.line)) + '">'
+        ? '<div class="imgwrap"><img src="' + sfEsc(c.photo) + '" width="400" height="500" loading="lazy" alt="' + sfEsc(c.photo_alt || (c.name + ', ' + sfLineLabel(c.line))) + '">'
           + '</div>'   // 27 Nov (Mert): no per-image AI label; the footer carries one note
         : '<div class="kl-tone" style="background-color:' + sfEsc(c.swatch) + '" role="img" aria-label="' + sfEsc(c.name) + ' colour tile, not a photo"></div>';
       if (!c.photo) body = '<p class="kl-stt">Photo coming</p><p class="kl-why">Colour tile is a guide only.</p>';
@@ -950,7 +950,7 @@
     return cards.map(function (c, i) {
       var src = sfLeadSrc(c);
       return '<article class="card in kl-card" data-kl-card data-kl-state="loading" data-kl-preview data-bc="' + sfEsc(c.barcode) + '"><div class="imgwrap"><img src="' + sfEsc(src) + '" width="400" height="500" '
-        + (i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"') + ' decoding="async" alt="' + sfEsc(c.name + ', ' + sfLineLabel(c.line)) + '">' + '</div>'
+        + (i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"') + ' decoding="async" alt="' + sfEsc(c.photo_alt || (c.name + ', ' + sfLineLabel(c.line))) + '">' + '</div>'
         + '<div class="cbody"><h3 class="nm">' + sfEsc(c.name) + '</h3><div class="pr" style="min-height:3.2em" aria-hidden="true"></div>'
         + '<button type="button" class="add" data-kl-add data-bc="' + sfEsc(c.barcode) + '" disabled aria-disabled="true">Loading prices…</button></div></article>';
     }).join('');
