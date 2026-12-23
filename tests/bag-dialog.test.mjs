@@ -3,8 +3,16 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
-test('bag is a modal dialog with a name', () => {
-  assert.match(html, /<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Your bag" tabindex="-1">/)
+test('closed bag is hidden and inert and NOT a modal dialog (VoiceOver would hide the shop behind it)', () => {
+  const tag = html.match(/<aside class="cart" id="cart"[^>]*>/)[0]
+  assert.match(tag, /aria-label="Your bag"/); assert.match(tag, /aria-hidden="true"/); assert.match(tag, /\binert\b/)
+  assert.doesNotMatch(tag, /role=|aria-modal/)
+})
+test('dialog state exists only while open: openCart adds role+aria-modal and removes hidden/inert, closeCart reverses', () => {
+  const o = html.slice(html.indexOf('function openCart()'), html.indexOf('function closeCart()'))
+  const c = html.slice(html.indexOf('function closeCart()'), html.indexOf('function syncOvl'))
+  assert.match(o, /setAttribute\('role','dialog'\).*setAttribute\('aria-modal','true'\).*removeAttribute\('aria-hidden'\).*removeAttribute\('inert'\)/)
+  assert.match(c, /removeAttribute\('role'\).*removeAttribute\('aria-modal'\).*setAttribute\('aria-hidden','true'\).*setAttribute\('inert',''\)/)
 })
 test('openCart locks page scroll and moves focus in; closeCart unlocks and returns focus', () => {
   const o = html.slice(html.indexOf('function openCart()'), html.indexOf('function syncOvl'))
