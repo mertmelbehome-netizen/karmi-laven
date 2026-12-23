@@ -67,6 +67,9 @@ export function buildCards(items, photoDir = null) {
     const qc = !!(photoDir && existsSync(join(photoDir, `${bc}.jpg`)));
     const card = { barcode: bc, tab, family: it.family, line, name: short || line, swatch: TONE[it.tone_group] || '#d8d2c8',
       photo: qc ? `/img/fam/${bc}.jpg` : null, photo_qc: qc };
+    // Large file (23 Dec 2026, phone product page needs ~1074 px): <barcode>@2x.jpg (1600x2000) next to the main photo -> photo_2x.
+    // The product page (api/_product-page.js) offers it as srcset 1600w; cards and the grid keep the 800 px file. No file = no key.
+    if (qc && existsSync(join(photoDir, `${bc}@2x.jpg`))) card.photo_2x = `/img/fam/${bc}@2x.jpg`;
     const photos = qc ? galleryPhotos(bc, short || line, photoDir, it.gallery_ai) : null;
     if (photos) card.photos = photos;
     const lead = leadOf(bc, photos, it.gallery_lead);

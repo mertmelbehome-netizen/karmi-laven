@@ -109,7 +109,7 @@ export function buildCatalog(gradientRows, cards) {
     seen.add(bc);
     out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: NO_GLASS_FAMILY.indexOf(bc) >= 0 ? c.line : (LINE_PAGE_NAME[c.line] || c.line),   // K&D #172 R2: crumbs / p.line of 1402 / 1328 say plain "Bead Necklace"
       material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
-      image: c.photo || null, ai_image: !!c.ai_image, path: productPath(name, bc) });
+      image: c.photo || null, image2x: c.photo && c.photo_2x ? c.photo_2x : null, ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
   return out;
 }
