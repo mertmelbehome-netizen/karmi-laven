@@ -26,3 +26,8 @@ test('Escape closes the bag and Tab stays inside it; Back (popstate) is not touc
   const o = html.slice(html.indexOf('var bagOpener'), html.indexOf('function syncOvl'))
   assert.doesNotMatch(o, /popstate|history\./)
 })
+test('qty +/-/remove re-render keeps focus inside the bag (restores to same line/button, else Close)', () => {
+  assert.match(html, /getElementById\('cartItems'\)\.addEventListener\('click',function\(e\)\{var b=e\.target\.closest&&e\.target\.closest\('\.ci-q button,\.ci-x'\)/)
+  assert.match(html, /c\.contains\(document\.activeElement\)\)return;var L=/)
+  assert.match(html, /\|\|c\.querySelector\('\.cart-head button'\)/)
+})
