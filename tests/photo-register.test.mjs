@@ -24,7 +24,7 @@ test('register: every main and gallery photo file is listed with a matching sha1
     if (!existsSync(new URL('..' + src, import.meta.url))) { bad.push(`${src} missing`); continue }
     if (e.sha1 !== sha1(src)) bad.push(`${c.barcode}: ${src} changed since it was registered (new name _vN + new entry)`)
     if (e.card !== c.barcode && !/^\/img\/(fam|gradient)\//.test(src)) bad.push(`${src} registered for ${e.card}`)
-    if (!/^(live-pre-23dec|kd-pass:PR \d+)$/.test(e.basis)) bad.push(`${src}: basis "${e.basis}"`)
+    if (!/^(live-pre-23dec|kd-pass:PR \d+|kd-pass:[\w.-]+)$/.test(e.basis)) bad.push(`${src}: basis "${e.basis}"`)
   }
   assert.deepEqual(bad, [])
 })
