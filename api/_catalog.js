@@ -89,9 +89,17 @@ export function familyPageName(c) {
   return `${c.name} ${LINE_PAGE_NAME[c.line] || c.line}`;
 }
 
+/** Large-photo fields of a catalogue item: image2x (file) + the two srcset widths, or image2x null (= today's single file). */
+function bigOf(big, img, own2x) {
+  const b = img && big[img];
+  if (b && b.src) return { image2x: b.src, image1w: b.w1 || 800, image2xw: b.w || 1600 };
+  return { image2x: img && own2x ? own2x : null, image1w: 800, image2xw: 1600 };
+}
+
 /** Catalogue entries from the two sources (pure; tests pass fixtures). */
-export function buildCatalog(gradientRows, cards) {
+export function buildCatalog(gradientRows, cards, big) {
   const out = [];
+  big = big || {};   // data/photo-2x.json: live photo path -> { src, w, w1 } (the large file, its width, the width the small file gives a 4:5 box)
   const seen = new Set();
   for (const d of gradientRows || []) {
     if (!d || !d.barcode || seen.has(String(d.barcode))) continue;
@@ -99,7 +107,7 @@ export function buildCatalog(gradientRows, cards) {
     const tile = !d.img || String(d.img).indexOf('/img/tone/') === 0;
     seen.add(bc);
     out.push({ barcode: bc, kind: 'gradient', tab: 'gradient', name, line: d.type, type, material: d.nomat ? null : GLASS_CRYSTAL, mdesc: d.mdesc || null, colour: d.color_en, swatch: d.swatch || null,
-      image: tile ? null : d.img, ai_image: !tile && String(d.img).indexOf('/img/gradient/') === 0, path: productPath(name, bc) });
+      image: tile ? null : d.img, ...bigOf(big, tile ? null : d.img), ai_image: !tile && String(d.img).indexOf('/img/gradient/') === 0, path: productPath(name, bc) });
   }
   for (const c of cards || []) {
     if (!c || !c.barcode || seen.has(String(c.barcode))) continue;
@@ -109,7 +117,7 @@ export function buildCatalog(gradientRows, cards) {
     seen.add(bc);
     out.push({ barcode: bc, kind: 'family', tab: c.tab, name, line: c.line, type: NO_GLASS_FAMILY.indexOf(bc) >= 0 ? c.line : (LINE_PAGE_NAME[c.line] || c.line),   // K&D #172 R2: crumbs / p.line of 1402 / 1328 say plain "Bead Necklace"
       material: GLASS_CRYSTAL_LINES.indexOf(c.line) >= 0 && NO_GLASS_FAMILY.indexOf(bc) < 0 ? GLASS_CRYSTAL : null, colour: c.name, swatch: c.swatch || null,
-      image: c.photo || null, image2x: c.photo && c.photo_2x ? c.photo_2x : null, ai_image: !!c.ai_image, path: productPath(name, bc) });
+      image: c.photo || null, ...bigOf(big, c.photo, c.photo_2x), ai_image: !!c.ai_image, path: productPath(name, bc) });
   }
   return out;
 }
@@ -120,7 +128,8 @@ export function loadCatalog() {
   if (cached) return cached;
   const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
   const cards = JSON.parse(readFileSync(join(process.cwd(), 'data', 'cards.json'), 'utf8')).cards;
-  cached = buildCatalog(parseGradientData(html), cards);
+  let big = {}; try { big = JSON.parse(readFileSync(join(process.cwd(), 'data', 'photo-2x.json'), 'utf8')); delete big._doc; } catch (e) { big = {}; }
+  cached = buildCatalog(parseGradientData(html), cards, big);
   return cached;
 }
 
