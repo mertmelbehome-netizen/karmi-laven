@@ -196,7 +196,7 @@ export function renderProductPage(item, offer, related = []) {
   const desc = (sold ? `${item.name}, ${gbp(offer.pricePence)}` + (offer.deal && offer.deal.pct ? `, or ${gbp(offer.deal.each)} each when you buy ${offer.deal.from}+ items (${offer.deal.pct}% off)` : '') + '. ' : item.name + '. ')
     + (offer.ship ? offer.ship + '.' : 'Karmi Laven, UK.');
   const img = item.image
-    ? `<img src="${esc(item.image)}"${item.image2x ? ` srcset="${esc(item.image)} 800w, ${esc(item.image2x)} 1600w" sizes="(min-width:760px) 45vw, 100vw"` : ''} width="800" height="1000" alt="${esc(item.name)}" fetchpriority="high">`   // no per-image AI label (owner 27 Nov): the footer carries the note
+    ? `<img src="${esc(item.image)}"${item.image2x ? ` srcset="${esc(item.image)} ${item.image1w || 800}w, ${esc(item.image2x)} ${item.image2xw || 1600}w" sizes="(min-width:760px) 45vw, 100vw"` : ''} width="800" height="1000" alt="${esc(item.name)}" fetchpriority="high">`   // no per-image AI label (owner 27 Nov): the footer carries the note
     : `<div class="tile" style="background-color:${esc(item.swatch || '#eee')}" role="img" aria-label="${esc(item.colour)} colour tile, not a photo">Photo coming · colour tile is a guide only</div>`;
   return head({ title: `${item.name} | Karmi Laven`, desc, canonical, image: item.image ? SITE + item.image : null, noindex, ld: productJsonLd(item, offer) })
     + `

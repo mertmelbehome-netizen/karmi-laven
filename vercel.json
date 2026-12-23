@@ -10,10 +10,10 @@
       "includeFiles": "{ladders.json,ladders-preview/*.json}"
     },
     "api/product.js": {
-      "includeFiles": "{ladders.json,ladders-preview/*.json,index.html,data/cards.json}"
+      "includeFiles": "{ladders.json,ladders-preview/*.json,index.html,data/cards.json,data/photo-2x.json}"
     },
     "api/sitemap.js": {
-      "includeFiles": "{ladders.json,ladders-preview/*.json,index.html,data/cards.json}"
+      "includeFiles": "{ladders.json,ladders-preview/*.json,index.html,data/cards.json,data/photo-2x.json}"
     }
   },
   "rewrites": [

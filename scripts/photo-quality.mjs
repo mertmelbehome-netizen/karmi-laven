@@ -34,7 +34,7 @@ export function jpegSize(buf) {
   return null;
 }
 /** All current failures: { W:[bc], S:['a|b'], P:['a|b'], T:[bc] } (H is returned apart: it is never "known"). */
-export function failures(cards, sig, tags, sha1Of, sizeOf) {
+export function failures(cards, sig, tags, sha1Of, sizeOf, big = {}) {
   const out = { W: [], S: [], P: [], T: [], H: [] };
   const withPhoto = cards.filter((c) => c.photo);
   for (const c of withPhoto) {
@@ -44,7 +44,7 @@ export function failures(cards, sig, tags, sha1Of, sizeOf) {
       const sz = sizeOf(c.photo);
       if (sha1Of(c.photo) !== g.sha1 || !sz || sz[0] !== g.w || sz[1] !== g.h) out.H.push(`${c.barcode}: ${c.photo} changed since data/photo-sig.json (run scripts/photo-sig.py)`);
     }
-    if (g.w < MIN_W) out.W.push(c.barcode);
+    if (Math.max(g.w, (big[c.photo] && big[c.photo].w) || 0) < MIN_W) out.W.push(c.barcode);   // the large file (data/photo-2x.json) counts: the product page loads it
     const t = tags[c.barcode];
     if (!t || !t.pose || !t.bg) out.T.push(c.barcode);
   }
@@ -59,13 +59,13 @@ export function failures(cards, sig, tags, sha1Of, sizeOf) {
 }
 const rd = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 export function load() {
-  const cards = rd('data/cards.json').cards, sig = rd('data/photo-sig.json'), tags = rd('data/photo-tags.json');
-  delete tags._doc;
+  const cards = rd('data/cards.json').cards, sig = rd('data/photo-sig.json'), tags = rd('data/photo-tags.json'), big = rd('data/photo-2x.json');
+  delete tags._doc; delete big._doc;
   const file = (p) => readFileSync(join(ROOT, p.replace(/^\//, '')));
-  return { cards, sig, tags, sha1Of: (p) => createHash('sha1').update(file(p)).digest('hex'), sizeOf: (p) => jpegSize(file(p)) };
+  return { cards, sig, tags, sha1Of: (p) => createHash('sha1').update(file(p)).digest('hex'), sizeOf: (p) => jpegSize(file(p)), big };
 }
 import { createHash } from 'node:crypto';
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const { cards, sig, tags, sha1Of, sizeOf } = load();
-  console.log(JSON.stringify(failures(cards, sig, tags, sha1Of, sizeOf), null, 1));
+  const { cards, sig, tags, sha1Of, sizeOf, big } = load();
+  console.log(JSON.stringify(failures(cards, sig, tags, sha1Of, sizeOf, big), null, 1));
 }

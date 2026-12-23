@@ -8,7 +8,7 @@ import { failures, load, lookDistance, jpegSize, MIN_W, LOOK_ALIKE } from '../sc
 
 const KNOWN = JSON.parse(readFileSync(new URL('./fixtures/photo-quality-known.json', import.meta.url), 'utf8'))
 const L = load()
-const F = failures(L.cards, L.sig, L.tags, L.sha1Of, L.sizeOf)
+const F = failures(L.cards, L.sig, L.tags, L.sha1Of, L.sizeOf, L.big)
 
 test('H: data/photo-sig.json matches every photo on disk (sha1 + pixel size), so a replaced photo is re-checked', () => {
   assert.deepEqual(F.H, [])

@@ -33,6 +33,38 @@ test('product page: srcset 800w/1600w + sizes + width/height when a large photo 
   assert.equal(big.replace(/ srcset="[^"]*" sizes="[^"]*"/, ''), small, 'nothing else on the page moves')
 })
 
-test('the live catalogue today has no large photo yet: every product page is byte-for-byte what it was', () => {
-  assert.ok(loadCatalog().every((x) => x.kind !== 'family' || x.image2x === null))
+test('catalogue items without a mapped large file keep image2x null (page unchanged)', () => {
+  assert.ok(loadCatalog().filter((x) => x.image && !JSON.parse(readFileSync('data/photo-2x.json', 'utf8'))[x.image]).every((x) => x.image2x === null))
+})
+
+// ---- the real large files (data/photo-2x.json, scripts/gen-photo-2x.py; Komuta 23 Dec 2026) ----
+import { readFileSync, existsSync, statSync } from 'node:fs'
+import { jpegSize } from '../scripts/photo-quality.mjs'
+const BIG = JSON.parse(readFileSync('data/photo-2x.json', 'utf8')); delete BIG._doc
+
+test('photo-2x map: every large file exists, is <=1600 wide, 4:5, never smaller than the live file, and is light', () => {
+  const live = Object.keys(BIG)
+  assert.ok(live.length >= 100, 'the 103 files Content Studio delivered')
+  for (const p of live) {
+    const b = BIG[p], f = b.src.replace(/^\//, ''), lf = p.replace(/^\//, '')
+    assert.ok(existsSync(f) && existsSync(lf), p)
+    assert.equal(b.src, p.replace('.jpg', '@2x.jpg'))
+    const [w, h] = jpegSize(readFileSync(f)), [lw, lh] = jpegSize(readFileSync(lf))
+    assert.deepEqual([w, h], [b.w, b.h], p)
+    assert.ok(w <= 1600 && w >= 1200, `${p} width ${w}`)
+    assert.ok(Math.abs(w / h - 0.8) < 0.005, `${p} must be 4:5, is ${w}x${h}`)
+    assert.ok(h >= lh * (lw > lh ? 1 : 1.2) - 1 && w > lw * 0.99, `${p} is larger than the live file`)
+    assert.ok(statSync(f).size <= 520_000, `${p} ${statSync(f).size} bytes`)
+  }
+})
+
+test('catalogue + product page: mapped photos carry srcset with true widths; gradient 900x794 counts as 635 px of 4:5', () => {
+  const cat = loadCatalog()
+  const mapped = cat.filter((x) => x.image && BIG[x.image])
+  assert.ok(mapped.length >= 60, 'main photos of the live catalogue that now have a large file')
+  assert.ok(mapped.every((x) => x.image2x === BIG[x.image].src))
+  const g = cat.find((x) => x.kind === 'gradient' && x.image && BIG[x.image]); assert.ok(g, 'a gradient item with a large file')
+  const html = renderProductPage(g, offerFor(g, { ok: false, stock: {}, sellable: {}, price_pence: {}, online_group: {}, shown: {}, ladders: {} }), [])
+  assert.ok(html.includes(`srcset="${g.image} 635w, ${BIG[g.image].src} ${BIG[g.image].w}w"`), 'gradient srcset')
+  assert.ok(html.includes('sizes="(min-width:760px) 45vw, 100vw"'))
 })
