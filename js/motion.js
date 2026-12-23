@@ -61,7 +61,9 @@
     var im = DOC.createElement('img'); im.alt = ''; im.src = img.currentSrc || img.src; f.appendChild(im); DOC.body.appendChild(f)
     var cx = z.left + z.width / 2 - w / 2, cy = z.top + z.height / 2 - h / 2
     flying++
-    var done = function () { flying--; if (f.parentNode) f.parentNode.removeChild(f); pulse(tgt) }
+    var ended = false
+    var done = function () { if (ended) return; ended = true; flying--; if (f.parentNode) f.parentNode.removeChild(f); pulse(tgt) }
+    setTimeout(done, 700)   // a hidden tab never finishes an animation: the flyer must not stay behind or block the next one
     try {
       f.animate([{ transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1)', opacity: 1 },
         { transform: 'translate(' + (x0 + (cx - x0) * .8) + 'px,' + (y0 + (cy - y0) * .8 - 18) + 'px) scale(.45)', opacity: 1, offset: .7 },
