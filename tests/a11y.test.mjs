@@ -76,3 +76,14 @@ test('design item 2 (home CLS): #klInfo and the sections under it stay hidden un
   const js = read('js/storefront.js')
   assert.match(js, /\$\('#klFam'\)\.hidden = false;\s*\n?\s*document\.documentElement\.setAttribute\('data-kl-live', ''\)/)
 })
+
+test('design item 5+6: pressed state uses the scale property (no transform clash); small text links get a 44 px ::after hit area', () => {
+  assert.match(sf, /html\.kl-v2 button:not\(:disabled\):active[^{]*\{[^}]*scale:\.97/)
+  assert.ok(!/:active\{[^}]*transform/.test(sf), 'pressed state must not set transform (sticky bar centres with translate)')
+  assert.match(sf, /prefers-reduced-motion:reduce\)\{html\.kl-v2 button:not\(:disabled\):active[^}]*scale:1/)
+  for (const sel of ['.nm a.kl-plink', '.fbot a']) {
+    assert.ok(sf.includes(`html.kl-v2 ${sel}::after`), sel)
+  }
+  assert.ok(!/cookie-banner[^{]*::after/.test(sf), 'cookie banner link must not get a hit-area overlay: it would cover the Reject button')
+  assert.match(sf, /::after\{content:""; position:absolute;[^}]*height:44px/)
+})
