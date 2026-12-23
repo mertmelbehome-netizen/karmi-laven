@@ -251,3 +251,25 @@ test('23 Dec close-ups 7006/7010 (main) and 7011 (extra photo): file names, clos
   const all = ['data/cards.json', 'data/photo-2x.json', 'data/photo-sig.json', 'data/photo-2x-sig.json', 'index.html', 'js/storefront.js', 'api/_catalog.js']
   for (const f of all) assert.ok(!/\/(7006|7010)(@2x)?\.jpg/.test(readFileSync(f, 'utf8')), f + ' still names an old photo')
 })
+
+test('23 Dec close-ups 7002/7009 (main, 4:5, never enlarged) and 6083 (extra photo only); five-starfish wording on 6081/6083/6086', async () => {
+  const { existsSync, readFileSync } = await import('node:fs')
+  const cards = JSON.parse(readFileSync('data/cards.json', 'utf8')).cards
+  const big = JSON.parse(readFileSync('data/photo-2x.json', 'utf8'))
+  const alt = { '7002': /close-up of the daisy charm/, '7009': /close-up of the starfish charm/ }
+  for (const bc of ['7002', '7009']) {
+    const c = cards.find(x => x.barcode === bc)
+    assert.equal(c.photo, `/img/fam/${bc}_v3.jpg`); assert.equal(c.ai_image, true, 'AI-styled label stays')
+    assert.match(c.photo_alt, alt[bc])
+    assert.ok(existsSync(`img/fam/${bc}_v3.jpg`) && big[c.photo] && existsSync(big[c.photo].src.slice(1)))
+    assert.equal(big[c.photo].w * 5, big[c.photo].h * 4, 'large file is exactly 4:5')
+    assert.ok(!existsSync(`img/fam/${bc}.jpg`), 'old photo file removed')
+  }
+  const c = cards.find(x => x.barcode === '6083')
+  assert.equal(c.photo, '/img/fam/6083.jpg', '6083 main photo unchanged: it shows all five starfish')
+  const g = c.photos.find(p => p.type === 'gallery')
+  assert.equal(g.src, '/img/fam/6083_2.jpg'); assert.equal(g.ai, true); assert.equal(g.qc, true)
+  assert.equal(g.alt, 'Aqua Reef necklace, close-up of one of its five starfish charms')
+  assert.ok(big['/img/fam/6083_2.jpg'] && existsSync('img/fam/6083_2.jpg'))
+  for (const bc of ['6081', '6083', '6086']) assert.match(cards.find(x => x.barcode === bc).mdesc, /with five small white starfish charms along it\.$/, bc)
+})
