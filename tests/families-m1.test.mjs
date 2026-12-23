@@ -228,3 +228,25 @@ test('23 Dec necklace text: the product page (and its JSON-LD description) carri
   assert.match(d, /Snow Starfish Necklace from Karmi Laven, in Snow Starfish\. Faceted beads strung all the way round\. Wear it on its own/)
   assert.doesNotMatch(describe({ kind: 'family', name: 'X', colour: 'Y' }), /null|undefined/)
 })
+
+test('23 Dec close-ups 7006/7010 (main) and 7011 (extra photo): file names, close-up alt text, old files gone, 2x pairs', async () => {
+  const { existsSync, readFileSync } = await import('node:fs')
+  const cards = JSON.parse(readFileSync('data/cards.json', 'utf8')).cards
+  const big = JSON.parse(readFileSync('data/photo-2x.json', 'utf8'))
+  for (const bc of ['7006', '7010']) {
+    const c = cards.find(x => x.barcode === bc)
+    assert.equal(c.photo, `/img/fam/${bc}_v3.jpg`)
+    assert.equal(c.ai_image, true, 'AI-styled label stays')
+    assert.match(c.photo_alt, /close-up of the starfish charm/)
+    assert.ok(existsSync(`img/fam/${bc}_v3.jpg`) && existsSync(`img/fam/${bc}_v3@2x.jpg`) && big[c.photo])
+    assert.ok(!existsSync(`img/fam/${bc}.jpg`), 'old photo file removed')
+  }
+  const c = cards.find(x => x.barcode === '7011')
+  assert.equal(c.photo, '/img/fam/7011.jpg', '7011 main photo unchanged (the 1096 px close-up is an EXTRA photo, never the main one)')
+  const g = c.photos.find(p => p.type === 'gallery')
+  assert.equal(g.src, '/img/fam/7011_2.jpg'); assert.equal(g.ai, true); assert.equal(g.qc, true)
+  assert.match(g.alt, /close-up of the starfish charm/)
+  assert.ok(existsSync('img/fam/7011_2.jpg') && big['/img/fam/7011_2.jpg'], 'extra photo has its large file')
+  const all = ['data/cards.json', 'data/photo-2x.json', 'data/photo-sig.json', 'data/photo-2x-sig.json', 'index.html', 'js/storefront.js', 'api/_catalog.js']
+  for (const f of all) assert.ok(!/\/(7006|7010)(@2x)?\.jpg/.test(readFileSync(f, 'utf8')), f + ' still names an old photo')
+})

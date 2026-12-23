@@ -97,10 +97,19 @@ test('single photo / no photos: sfFamCard output is byte-identical to the pre-ga
 // 2 Dec 2026 (Mert: on-model renders from ops photos, K&D-gated): ON-MODEL adds one worn photo (AI, labelled) as the LAST gallery
 // entry of a card. 7058 already has its close-up (_2), so its worn photo is _3; 6091 has no close-up, so its worn photo is _2.
 const ONMODEL = { '7058': '/img/fam/7058_3.jpg', '6091': '/img/fam/6091_2.jpg', '2003': '/img/fam/2003_2.jpg', '6002': '/img/fam/6002_3.jpg', '80011': '/img/fam/80011_2.jpg', '80016': '/img/fam/80016_2.jpg', '81056': '/img/fam/81056_2.jpg' }
+// 23 Dec 2026: 7011's close-up (real-photo render, K&D PASS, 1096 px wide: an EXTRA photo only, never the main one) with its own alt text
+const EXTRA_CLOSE = { '7011': 'Clear Starfish necklace, close-up of the starfish charm' }
 const KEEP = ['1468', '1472', '1477', '2000', '2023', '2040', '6002', '6011', '6058', '6095', '6170', '6180', '7058', '80043', '81004', '81006', '81013', '81014']
 test('live data: only the KEEP20 cards have a 2-photo gallery (photo 1 = main photo, photo 2 = AI close-up, labelled); all others one-photo', () => {
-  assert.deepEqual(CARDS.filter((c) => c.photos && c.photos.length).map((c) => c.barcode).sort(), [...new Set([...KEEP, ...Object.keys(ONMODEL)])].sort())
+  assert.deepEqual(CARDS.filter((c) => c.photos && c.photos.length).map((c) => c.barcode).sort(), [...new Set([...KEEP, ...Object.keys(ONMODEL), ...Object.keys(EXTRA_CLOSE)])].sort())
   for (const c of CARDS) {
+    if (EXTRA_CLOSE[c.barcode]) {
+      assert.deepEqual(c.photos.map((p) => p.src), [c.photo, c.photo.replace(/\.jpg$/, '_2.jpg')], c.barcode)
+      assert.equal(c.photos[1].ai, true, c.barcode)
+      assert.equal(c.photos[1].alt, EXTRA_CLOSE[c.barcode], c.barcode)
+      assert.equal(core.sfFamCard(c, 'single', O).split('<div class="kl-slide"').length - 1, 2, c.barcode)
+      continue
+    }
     if (ONMODEL[c.barcode] && !KEEP.includes(c.barcode)) {
       assert.deepEqual(c.photos.map((p) => p.src), [c.photo, ONMODEL[c.barcode]], c.barcode)
       assert.equal(c.photos[1].ai, true, c.barcode)
