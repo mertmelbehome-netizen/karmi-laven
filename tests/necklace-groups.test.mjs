@@ -20,10 +20,10 @@ const NECK = CARDS.filter((c) => c.tab === 'necklaces')
 const N = core.SF_SUBS.necklaces
 const it = (line, ok = true) => ({ line, ok })
 
-test('one constant: Faceted Bead Necklaces | Bead Necklaces | Bead Chokers | Charm Necklaces | Chip Necklaces, neutral keys, a rename = one label', () => {
+test('one constant: Faceted Bead Necklaces | Y-Shape Necklaces | Bead Chokers | Charm Necklaces | Chip Necklaces, neutral keys, a rename = one label', () => {
   assert.deepEqual(N.map((x) => x.k), ['crystal', 'drop', 'choker', 'charm', 'chip'])   // keys = URLs: 'drop' and 'chip' unchanged (old links keep working)
-  assert.deepEqual(N.map((x) => x.label), ['Faceted Bead Necklaces', 'Bead Necklaces', 'Bead Chokers', 'Charm Necklaces', 'Chip Necklaces'])
-  assert.deepEqual(N.map((x) => x.short), ['Faceted Beads', 'Beads', 'Chokers', 'Charm', 'Chips'])
+  assert.deepEqual(N.map((x) => x.label), ['Faceted Bead Necklaces', 'Y-Shape Necklaces', 'Bead Chokers', 'Charm Necklaces', 'Chip Necklaces'])
+  assert.deepEqual(N.map((x) => x.short), ['Faceted Beads', 'Y-Shape', 'Chokers', 'Charm', 'Chips'])
   assert.equal(core.SF_GROUPED.necklaces, true)
   assert.ok(!core.SF_BLOCKS.necklaces, 'groups are SF_SUBS (the Rings row pattern), no second block system')
   for (const l of N.flatMap((x) => [x.label, x.short])) {
@@ -114,19 +114,19 @@ test('grid: Necklaces > All groups cards under .kl-gh headings (first one hidden
   const x = (line, id) => ({ c: { line, id }, s: 'sellable' })
   const list = [x('Charm Necklace', 1), x('Bead Necklace', 2), x('Chip Bead Necklace', 3), x('Bead Necklace', 4)]
   const r = core.sfBlockRows('necklaces', 'all', list)
-  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), ['h:Bead Necklaces*', 2, 4, 'h:Charm Necklaces', 1, 'h:Chip Necklaces', 3])
+  assert.deepEqual(r.map((y) => y.h ? 'h:' + y.h + (y.first ? '*' : '') : y.x.c.id), ['h:Y-Shape Necklaces*', 2, 4, 'h:Charm Necklaces', 1, 'h:Chip Necklaces', 3])
   assert.deepEqual(core.sfBlockRows('necklaces', 'all', [x('Bead Necklace', 1), x('Bead Necklace', 2)]).map((y) => y.h || y.x.c.id), [1, 2], 'one group = no heading')
   assert.deepEqual(core.sfBlockRows('necklaces', 'drop', [x('Bead Necklace', 1)]).map((y) => y.h || y.x.c.id), [1], 'an open group = no heading')
   // a piece in no group: last, under the tab title (never under another group's heading)
   assert.deepEqual(core.sfBlockRows('necklaces', 'all', [x('Pendant Necklace', 9), x('Bead Necklace', 1), x('Bead Choker', 5)]).map((y) => y.h ? 'h:' + y.h : y.x.c.id),
-    ['h:Bead Necklaces', 1, 'h:Bead Chokers', 5, 'h:Necklaces', 9])
+    ['h:Y-Shape Necklaces', 1, 'h:Bead Chokers', 5, 'h:Necklaces', 9])
   // other tabs' All unchanged (Bracelets > All = one flat grid, Rings flat)
   assert.deepEqual(core.sfBlockRows('bracelets', 'all', [x('Bangle', 1), x('Stretch Bracelet', 2)]).map((y) => y.h || y.x.c.id), [1, 2])
   assert.deepEqual(core.sfBlockRows('rings', 'all', [x('Charm Ring', 1), x('Chip Ring', 2)]).map((y) => y.h || y.x.c.id), [1, 2])
   assert.match(SF, /g\.innerHTML = sfBlockRows\(tab, sk, list\)\.map\(function \(r\) \{ return r\.h \? '<h3 class="kl-gh' \+ \(r\.first \? ' kl-gh0' : ''\) \+ '">'/)
   const phone = CSS.match(/@media\(max-width:620px\)\{([\s\S]*?)\n\}/)[1]
   assert.match(phone, /\.kl-fam \.grid > \.kl-gh\.kl-gh0\{display:none\}/)
-  // panel title: the group name alone ('Bead Necklaces', not 'Necklaces · Bead Necklaces'); a Bracelets line
+  // panel title: the group name alone ('Y-Shape Necklaces', not 'Necklaces · Y-Shape Necklaces'); a Bracelets line
   // too (2 Dec: 'Charm Bracelets' already says the category, also when the one-line Charm block shares its key); a
   // multi-line Bracelets block keeps 'Bracelets · Stretch'
   assert.match(SF, /var isLine = \(SF_SUBS\[tab\] \|\| \[\]\)\.some\(function \(x\) \{ return x\.k === sk; \}\);/)
@@ -138,7 +138,7 @@ test('markup: Necklace styles tablist, role=tab, full name on desktop + short na
   const h = core.sfSubButtons('necklaces', 'klFamGrid')
   assert.equal((h.match(/role="tab"/g) || []).length, 1 + N.length)
   assert.match(h, /id="klsub-necklaces-all"[^>]*data-sub="all"[^>]*aria-selected="true" tabindex="0">All <span class="n"><\/span><\/button>/)
-  assert.match(h, /id="klsub-necklaces-drop" data-subtab="necklaces" data-sub="drop" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"><span class="kl-bt"><span class="kl-bl">Bead Necklaces<\/span><span class="kl-bs">Beads<\/span> <span class="n"><\/span><\/span><\/button>/)
+  assert.match(h, /id="klsub-necklaces-drop" data-subtab="necklaces" data-sub="drop" aria-controls="klFamGrid" aria-selected="false" tabindex="-1"><span class="kl-bt"><span class="kl-bl">Y-Shape Necklaces<\/span><span class="kl-bs">Y-Shape<\/span> <span class="n"><\/span><\/span><\/button>/)
   assert.doesNotMatch(core.sfSubButtons('rings', 'x'), /kl-bt|kl-bs/, 'rings: one label, markup as before')
   assert.match(SF, /id="klNSubs" role="tablist" aria-label="Necklace styles" hidden>' \+ sfSubButtons\('necklaces', 'klFamGrid'\)/)
   assert.match(CSS, /\.kl-sub \.kl-bs\{display:none\}/, 'desktop: the full name')

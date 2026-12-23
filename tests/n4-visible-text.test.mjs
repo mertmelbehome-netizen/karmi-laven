@@ -38,3 +38,19 @@ test('storefront.js shows the line only through sfLineLabel (bag label, product-
   const raw = SF.split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => /(\+\s*c\.line\b|sfEsc\(c\.line\)|\bc\.line\s*\+|\(c\.line\))/.test(l) && !/sfLineLabel\(c\.line\)/.test(l))
   assert.deepEqual(raw.map(([n]) => n), [], 'raw c.line used in customer text on lines ' + raw.map(([n]) => n))
 })
+
+// Komuta 23 Dec 2026: the 11 pieces of line 'Bead Necklace' (9 faceted + 1328/1402) are one group, "Y-Shape Necklaces", chip and link list alike.
+test('Y-Shape Necklaces: shop chip, phone chip and the index.html link list name the same 11 pieces', () => {
+  const y = list.filter((c) => c.line === 'Bead Necklace').map((c) => String(c.barcode)).sort()
+  assert.equal(y.length, 11)
+  assert.ok(y.includes('1328') && y.includes('1402'))
+  assert.match(SF, /\{ k: 'drop', label: 'Y-Shape Necklaces', short: 'Y-Shape'/)
+  const html = read('../index.html')
+  const block = html.slice(html.indexOf('SHOP-LINKS:START'), html.indexOf('SHOP-LINKS:END'))
+  const sec = (h) => (block.match(new RegExp('<h3>' + h + '</h3>\\n<p>([^\\n]*)</p>')) || [])[1] || ''
+  const codes = (s) => [...s.matchAll(/href="\/p\/[^"]*?-(\d+)"/g)].map((m) => m[1]).sort()
+  assert.deepEqual(codes(sec('Y-Shape Necklaces')), y)
+  const f = list.filter((c) => c.line === 'Crystal Necklace').map((c) => String(c.barcode)).sort()
+  assert.deepEqual(codes(sec('Faceted Bead Necklaces')), f)
+  assert.doesNotMatch(block, /<h3>Bead Necklaces<\/h3>/)
+})

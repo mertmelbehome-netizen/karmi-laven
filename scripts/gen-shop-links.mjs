@@ -15,10 +15,13 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** Home-page link text = the page title (since 23 Dec 2026 no title carries glass / crystal, so nothing is dropped any more). */
 export const homeLabel = (s) => String(s).replace(/\s{2,}/g, ' ').trim();
 
+// 23 Dec 2026 (Komuta): the 11 pieces of the till line 'Bead Necklace' (9 faceted + 1328/1402) are ONE group, "Y-Shape Necklaces" (same name as the shop chip).
+export const Y_SHAPE = 'Y-Shape Necklace';
+
 /** The generated block (LF line endings), grouped by product type, in catalogue order. */
 export function shopLinksBlock(list) {
   const groups = new Map();
-  for (const it of list) { const k = homeLabel(it.type || it.line); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); }
+  for (const it of list) { const k = it.kind === 'family' && it.line === 'Bead Necklace' ? Y_SHAPE : homeLabel(it.type || it.line); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); }
   let h = START + '\n<nav class="kl-allp wrap" aria-label="All pieces">\n<h2>Shop all pieces</h2>\n';
   for (const [type, items] of groups) {
     h += `<h3>${esc(type)}s</h3>\n<p>` + items.map((it) => `<a href="${esc(it.path)}">${esc(homeLabel(it.name))}</a>`).join(' · ') + '</p>\n';
