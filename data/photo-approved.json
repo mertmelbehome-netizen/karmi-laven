@@ -1,5 +1,5 @@
 {
- "_doc": "Approved photo register (23 Dec 2026, Komuta: main and gallery files must be marked ai/approved; an unmarked new file fails tests/photo-register.test.mjs). Each file on a card (main or gallery) is listed with its sha1, the card, and the basis: \"kd-pass:PR n\" = a K&D PASS on that merged karmi PR (23 Dec renders checked against the real ops photo), \"live-pre-23dec\" = on the site before 23 Dec (AI render/styled image, already labelled by ai flags + site footer note). A replaced file gets a NEW name (_vN) and a NEW entry here; no raw shoots (Mert 23 Dec).",
+ "_doc": "Approved photo register (23 Dec 2026, Komuta: main and gallery files must be marked ai/approved; an unmarked new file fails tests/photo-register.test.mjs). Each file on a card (main or gallery, and its @2x large file) is listed with its sha1, the card, and the basis: \"kd-pass:PR n\" = a K&D PASS on that merged karmi PR (23 Dec renders checked against the real ops photo), \"live-pre-23dec\" = on the site before 23 Dec (AI render/styled image, already labelled by ai flags + site footer note). A replaced file gets a NEW name (_vN) and a NEW entry here; no raw shoots (Mert 23 Dec).",
  "/img/fam/03010002.jpg": {
   "sha1": "c9877e96ffa8d35929051dcac4963e2ad43b319f",
   "card": "03010002",
@@ -35,6 +35,11 @@
   "card": "0626",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/0626@2x.jpg": {
+  "sha1": "5aab70d6a0bf6f7695dba7c975906e3efd482177",
+  "card": "0626",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/0649.jpg": {
   "sha1": "71b9ac429efeee5f314d92d2ab4093de82381b9f",
   "card": "0649",
@@ -45,8 +50,18 @@
   "card": "0692",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/0692@2x.jpg": {
+  "sha1": "8906831c18e3d63a00850fab1e8afeb31aa58f16",
+  "card": "0692",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/0962.jpg": {
   "sha1": "25ff4d4ebbef45ccbf53ac06a09a01c90eca0644",
+  "card": "0962",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/0962@2x.jpg": {
+  "sha1": "8c3cdd2647b0f8b2e61447ee9a86e1594e4a5804",
   "card": "0962",
   "basis": "live-pre-23dec"
  },
@@ -55,8 +70,18 @@
   "card": "0999",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/0999@2x.jpg": {
+  "sha1": "5ab2efab84265af0a0518339166221501232f646",
+  "card": "0999",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1018.jpg": {
   "sha1": "bc7152119903864de07c4abe237c64fd71694514",
+  "card": "1018",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1018@2x.jpg": {
+  "sha1": "66ffc88b7538c698a86033908a2e75723a8b2557",
   "card": "1018",
   "basis": "live-pre-23dec"
  },
@@ -65,8 +90,18 @@
   "card": "1317",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1317@2x.jpg": {
+  "sha1": "77167a06d47a9f51c18f64eb9e7cd49fb1a9ab9d",
+  "card": "1317",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1318_v3.jpg": {
   "sha1": "34a85f519934f70fb45ac8ef8c0cf8c2c36f2a64",
+  "card": "1318",
+  "basis": "kd-pass:PR 217"
+ },
+ "/img/fam/1318_v3@2x.jpg": {
+  "sha1": "8ebf1ac6c6c332cb8cc4d1c9cea10ae2d93c7b56",
   "card": "1318",
   "basis": "kd-pass:PR 217"
  },
@@ -75,8 +110,18 @@
   "card": "1326",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1326@2x.jpg": {
+  "sha1": "4efe2005c86d0e649f7c4e39f73112a85893b984",
+  "card": "1326",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1328.jpg": {
   "sha1": "0d9829582ca1c2b10ee766936dfa44eea638098c",
+  "card": "1328",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1328@2x.jpg": {
+  "sha1": "dfc4daeb49f8c2c0c0290d12aa2d872b9e2448c5",
   "card": "1328",
   "basis": "live-pre-23dec"
  },
@@ -85,8 +130,18 @@
   "card": "1358",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1358@2x.jpg": {
+  "sha1": "884b6ba6c175d62c5d397eeb7b38d7ce4ecab956",
+  "card": "1358",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1359.jpg": {
   "sha1": "daa1be8bd34ec9685c568021004a4876aca1ef59",
+  "card": "1359",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1359@2x.jpg": {
+  "sha1": "6dcd2fd16db38323fb8c1c7e61feb3021dcb9fe8",
   "card": "1359",
   "basis": "live-pre-23dec"
  },
@@ -95,8 +150,18 @@
   "card": "1361",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1361@2x.jpg": {
+  "sha1": "5dd71534bcf116ba03519ed8532583ad551835a0",
+  "card": "1361",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1362.jpg": {
   "sha1": "ec1307f6e413bc0e59194b2439600c8b2b5c2df9",
+  "card": "1362",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1362@2x.jpg": {
+  "sha1": "64e6ab04593a7a251de1f0699077725646a9af69",
   "card": "1362",
   "basis": "live-pre-23dec"
  },
@@ -105,8 +170,18 @@
   "card": "1366",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1366@2x.jpg": {
+  "sha1": "ba5480b2c1f3262183e7ab1f9af9157535cc1035",
+  "card": "1366",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1368.jpg": {
   "sha1": "3e680fe5d6925ddc6fde2c550090fae288709670",
+  "card": "1368",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1368@2x.jpg": {
+  "sha1": "54d09d1b66867f80e227adc0db80868170bd0cb4",
   "card": "1368",
   "basis": "live-pre-23dec"
  },
@@ -120,8 +195,18 @@
   "card": "1371",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1371@2x.jpg": {
+  "sha1": "24d91fd483ddc579bac350ebbdafa354bd21c00b",
+  "card": "1371",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1372.jpg": {
   "sha1": "cc52031f584818f0f69f35a0ec3a3ad06ae941d6",
+  "card": "1372",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1372@2x.jpg": {
+  "sha1": "e629046f0f63db51cd077452b8311fedeae10121",
   "card": "1372",
   "basis": "live-pre-23dec"
  },
@@ -130,8 +215,18 @@
   "card": "1398",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1398@2x.jpg": {
+  "sha1": "5bf30d4e31e33c1d90a0f55cc90ff9684f3a9a1c",
+  "card": "1398",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1402.jpg": {
   "sha1": "971cbfa94a8782d833f78df12f9a08b908b7ccf0",
+  "card": "1402",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1402@2x.jpg": {
+  "sha1": "aadcfaad7c9de68366b35623fc2fe0b2228d1fd2",
   "card": "1402",
   "basis": "live-pre-23dec"
  },
@@ -140,8 +235,18 @@
   "card": "1410",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1410@2x.jpg": {
+  "sha1": "bb73362844e21dfe66c88a1d4c426642c46aef5a",
+  "card": "1410",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1411.jpg": {
   "sha1": "b330bec705e27ad4f7704a3f4bb60aa59d2f5c6e",
+  "card": "1411",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1411@2x.jpg": {
+  "sha1": "2e2356b9351311597891e631ae0b0748358b9cc9",
   "card": "1411",
   "basis": "live-pre-23dec"
  },
@@ -150,8 +255,18 @@
   "card": "1468",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1468@2x.jpg": {
+  "sha1": "f024b3b5e68e0d15b7dca3144bf9577976144f8f",
+  "card": "1468",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1468_2.jpg": {
   "sha1": "7c8645107728501480eb523800af40a377611e97",
+  "card": "1468",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1468_2@2x.jpg": {
+  "sha1": "8ef7273d862c03673aa6e81f20ecc23652bafd0d",
   "card": "1468",
   "basis": "live-pre-23dec"
  },
@@ -165,8 +280,18 @@
   "card": "1472",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1472@2x.jpg": {
+  "sha1": "6c5790a4c540e8cb38082782148b31ff529c420d",
+  "card": "1472",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1472_2.jpg": {
   "sha1": "f222c7a250533164d3774b24ff3b2dc90b23cb5f",
+  "card": "1472",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1472_2@2x.jpg": {
+  "sha1": "74afa3b43e7941e47d53f0fcab3b0d3d684f21b2",
   "card": "1472",
   "basis": "live-pre-23dec"
  },
@@ -175,13 +300,28 @@
   "card": "1474",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1474@2x.jpg": {
+  "sha1": "38df1fe4be1221f261dacadb90f6af6e00ff0868",
+  "card": "1474",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1477.jpg": {
   "sha1": "61b415fcde8e23fb6cbae8e13206e631e7118ad9",
   "card": "1477",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/1477@2x.jpg": {
+  "sha1": "afa4afe530be1406303ceb1142b207620327fdb8",
+  "card": "1477",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/1477_2.jpg": {
   "sha1": "f4bdf3d8b4b3faab13ac6d5b7acb51858b520752",
+  "card": "1477",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1477_2@2x.jpg": {
+  "sha1": "8ac65e7dedec19909cbcf5c14195f6ceb110f9b3",
   "card": "1477",
   "basis": "live-pre-23dec"
  },
@@ -192,6 +332,11 @@
  },
  "/img/fam/1800.jpg": {
   "sha1": "6624a7a14515091a288c90f74e1d429be03d3088",
+  "card": "1800",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/1800@2x.jpg": {
+  "sha1": "33e4c82e5bdf35a3ca735ddeb068572b91a48528",
   "card": "1800",
   "basis": "live-pre-23dec"
  },
@@ -240,23 +385,38 @@
   "card": "1860",
   "basis": "live-pre-23dec"
  },
- "/img/fam/1863.jpg": {
-  "sha1": "7b642f3741d5138b84076736d699a1dee546287d",
+ "/img/fam/1863_v3.jpg": {
+  "sha1": "6f4def7bb9d707c16ae32d71c4f921c9df5dcca4",
   "card": "1863",
-  "basis": "live-pre-23dec"
+  "basis": "kd-pass:2026-12-23_karmi_1865_1863_1369_sm_mains_review"
+ },
+ "/img/fam/1863_v3@2x.jpg": {
+  "sha1": "958978091794a7dd950a552973e979aed7192824",
+  "card": "1863",
+  "basis": "kd-pass:2026-12-23_karmi_1865_1863_1369_sm_mains_review"
  },
  "/img/fam/1864.jpg": {
   "sha1": "830e1cd576d069fa30636dc233dca1b7e1841ac1",
   "card": "1864",
   "basis": "live-pre-23dec"
  },
- "/img/fam/1865.jpg": {
-  "sha1": "c64bcd7fd33d9e80847aae5feeb2a72037c77738",
+ "/img/fam/1865_v3.jpg": {
+  "sha1": "c5d14890f3caf81445c5f7d7ae4827cb2b516f24",
   "card": "1865",
-  "basis": "live-pre-23dec"
+  "basis": "kd-pass:2026-12-23_karmi_1865_1863_1369_sm_mains_review"
+ },
+ "/img/fam/1865_v3@2x.jpg": {
+  "sha1": "f695229dbdd3e9a6d9cdbb934d4303642565a73a",
+  "card": "1865",
+  "basis": "kd-pass:2026-12-23_karmi_1865_1863_1369_sm_mains_review"
  },
  "/img/fam/2000.jpg": {
   "sha1": "05a24e6a13c5666e09298b1f13fd4b00e7a270ee",
+  "card": "2000",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/2000@2x.jpg": {
+  "sha1": "62fc072610808b64c893c0b982b164c05e948d29",
   "card": "2000",
   "basis": "live-pre-23dec"
  },
@@ -265,15 +425,25 @@
   "card": "2000",
   "basis": "live-pre-23dec"
  },
- "/img/fam/2003.jpg": {
-  "sha1": "1ad0e6c2d0d09e94e364b22f5457c14d0d2382a5",
-  "card": "2003",
+ "/img/fam/2000_2@2x.jpg": {
+  "sha1": "d8e9ba5c0ac4b805a8095c130d14bf35054734d8",
+  "card": "2000",
   "basis": "live-pre-23dec"
  },
  "/img/fam/2003_2.jpg": {
   "sha1": "bba3309b031ac4ab12aa22bd2bf8621d2cbaabee",
   "card": "2003",
   "basis": "live-pre-23dec"
+ },
+ "/img/fam/2003_v3.jpg": {
+  "sha1": "5ae24b10686d87ce25ca6e17c9710cca1e5b036b",
+  "card": "2003",
+  "basis": "kd-pass:2026-12-23_karmi_2003_2007_brm_mains_review"
+ },
+ "/img/fam/2003_v3@2x.jpg": {
+  "sha1": "08e123adaa9362576abde780341cec5410d44845",
+  "card": "2003",
+  "basis": "kd-pass:2026-12-23_karmi_2003_2007_brm_mains_review"
  },
  "/img/fam/2007.jpg": {
   "sha1": "8aba74be68c739892e9b82ebfd50152289090d94",
@@ -285,8 +455,18 @@
   "card": "2023",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/2023@2x.jpg": {
+  "sha1": "d0b8aa4747f92a96d1f167e7f8528669fec3aa30",
+  "card": "2023",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/2023_2.jpg": {
   "sha1": "b62ed7c01f08f077727706d22f6f0a35613cb95b",
+  "card": "2023",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/2023_2@2x.jpg": {
+  "sha1": "e88c6e94658d48bbd4b153cb46952ea5e251f608",
   "card": "2023",
   "basis": "live-pre-23dec"
  },
@@ -310,8 +490,18 @@
   "card": "2040",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/2040@2x.jpg": {
+  "sha1": "c1df4e72ab6f1efe99aa7b0416cfc34c79601518",
+  "card": "2040",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/2040_2.jpg": {
   "sha1": "d3ce5e3234dea1e0aab50f05ae792026c604842f",
+  "card": "2040",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/2040_2@2x.jpg": {
+  "sha1": "42d634026d4678699269149906d57011ec18d273",
   "card": "2040",
   "basis": "live-pre-23dec"
  },
@@ -320,8 +510,18 @@
   "card": "6002",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6002@2x.jpg": {
+  "sha1": "9730747ba355bbdb7ff432dc28a0a5cbeb1c7554",
+  "card": "6002",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6002_2.jpg": {
   "sha1": "4bff11ba44be7827641731a1ec53d782965b977b",
+  "card": "6002",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6002_2@2x.jpg": {
+  "sha1": "bf58aa6cdf4cb49b04504cb9ce1c602c7525984b",
   "card": "6002",
   "basis": "live-pre-23dec"
  },
@@ -335,8 +535,18 @@
   "card": "6008",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6008@2x.jpg": {
+  "sha1": "9082197ec59ad9fd513533cc711c1558cf2cace5",
+  "card": "6008",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6009.jpg": {
   "sha1": "f5f689dfd936bff7b1a1a08aa1435638c391f065",
+  "card": "6009",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6009@2x.jpg": {
+  "sha1": "96250fe748dbb001c2e75167cd1ee8ce188f2b3b",
   "card": "6009",
   "basis": "live-pre-23dec"
  },
@@ -345,8 +555,18 @@
   "card": "6011",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6011@2x.jpg": {
+  "sha1": "b37d3e3265ed902b74786d48dc471588c3d30cc2",
+  "card": "6011",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6011_2.jpg": {
   "sha1": "71d0f5f9bed203ba3bc0be78b31875556a172461",
+  "card": "6011",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6011_2@2x.jpg": {
+  "sha1": "a6a4bfd03110a9c5fa6804def9df2a12f635d39f",
   "card": "6011",
   "basis": "live-pre-23dec"
  },
@@ -355,8 +575,18 @@
   "card": "6017",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6017@2x.jpg": {
+  "sha1": "b86ac18667f349227253e798a7c23aca0e985892",
+  "card": "6017",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6042.jpg": {
   "sha1": "e9b1c5b8ec0f5360c1b0d2725edc190fe491fabe",
+  "card": "6042",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6042@2x.jpg": {
+  "sha1": "d571c83612a0ae3976c34069bd0b4da5b4d6e7dc",
   "card": "6042",
   "basis": "live-pre-23dec"
  },
@@ -365,8 +595,18 @@
   "card": "6058",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6058@2x.jpg": {
+  "sha1": "1c18ebcb64beac772369360bcead3b1f6f04179b",
+  "card": "6058",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6058_2.jpg": {
   "sha1": "8bb563e3606afaa418c5bf281ec81396e7c092b7",
+  "card": "6058",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6058_2@2x.jpg": {
+  "sha1": "c6ea2360fcb4a8835e25b90154173de8ba60303e",
   "card": "6058",
   "basis": "live-pre-23dec"
  },
@@ -385,8 +625,18 @@
   "card": "6083",
   "basis": "kd-pass:PR 217"
  },
+ "/img/fam/6083_2@2x.jpg": {
+  "sha1": "8f31c0298389f3bd5e9309143d0531e1b19810f0",
+  "card": "6083",
+  "basis": "kd-pass:PR 217"
+ },
  "/img/fam/6084.jpg": {
   "sha1": "115b6c891c7a65a9f0ab0a187f238c93ace7cd6c",
+  "card": "6084",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6084@2x.jpg": {
+  "sha1": "66c29277ec7a1a9858ae605eabf60a888d1d0bbf",
   "card": "6084",
   "basis": "live-pre-23dec"
  },
@@ -397,6 +647,11 @@
  },
  "/img/fam/6086_2.jpg": {
   "sha1": "87410f0fc3f5abf685a32aa22fdcf63f48772a78",
+  "card": "6086",
+  "basis": "kd-pass:PR 217"
+ },
+ "/img/fam/6086_2@2x.jpg": {
+  "sha1": "6e01940437b9c79360070c29acb35707fa3cd254",
   "card": "6086",
   "basis": "kd-pass:PR 217"
  },
@@ -420,13 +675,28 @@
   "card": "6095",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6095_2@2x.jpg": {
+  "sha1": "40d437b231c54df248d01e8eaa375728cf677963",
+  "card": "6095",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6099.jpg": {
   "sha1": "56c40c4793fbde9005620753e113411d06fd4092",
   "card": "6099",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6099@2x.jpg": {
+  "sha1": "8122c3319db6051edf428f204ca41f7923904ee8",
+  "card": "6099",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6158.jpg": {
   "sha1": "394cd04ae4c0b11f679f5ca2705279bf9843302a",
+  "card": "6158",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6158@2x.jpg": {
+  "sha1": "d9dc4ac3e1939958a95d1d5812051322f117db89",
   "card": "6158",
   "basis": "live-pre-23dec"
  },
@@ -440,13 +710,28 @@
   "card": "6160",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6160@2x.jpg": {
+  "sha1": "679a3a492525d2a0b5b47c46c0b39a37094cf6f3",
+  "card": "6160",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6161.jpg": {
   "sha1": "722a1902cb863e12393c1c0798629491eca41f83",
   "card": "6161",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6161@2x.jpg": {
+  "sha1": "b29ce1062850d9e2fe5e12bd6aa60515a5e3c71e",
+  "card": "6161",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6169.jpg": {
   "sha1": "08caafdce601441418c29df5a291086cf20315a4",
+  "card": "6169",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6169@2x.jpg": {
+  "sha1": "0e10cce0c2d537db3944c063708003f464262eb7",
   "card": "6169",
   "basis": "live-pre-23dec"
  },
@@ -460,13 +745,28 @@
   "card": "6170",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6170_2@2x.jpg": {
+  "sha1": "047eed9d093337852f71168aa9c4aeb3e8346d22",
+  "card": "6170",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6175.jpg": {
   "sha1": "2a40888dadfbb0dbc064f9e64349e9d925e0e8e4",
   "card": "6175",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6175@2x.jpg": {
+  "sha1": "3c78171a81141ee43b721906e7c3f3cee691a20c",
+  "card": "6175",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/6179.jpg": {
   "sha1": "098fbf809ceee2a226296b9e340bfc7ff0809b0a",
+  "card": "6179",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/6179@2x.jpg": {
+  "sha1": "47699cb70b1eedfa60212c113832b44faae585ed",
   "card": "6179",
   "basis": "live-pre-23dec"
  },
@@ -480,6 +780,11 @@
   "card": "6180",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/6180_2@2x.jpg": {
+  "sha1": "f67622ee261325c7a04e2d957b311109874457cb",
+  "card": "6180",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/7000.jpg": {
   "sha1": "a556b9af144a50ec6cff627bf603855ba94961f4",
   "card": "7000",
@@ -490,8 +795,18 @@
   "card": "7002",
   "basis": "kd-pass:PR 217"
  },
+ "/img/fam/7002_v3@2x.jpg": {
+  "sha1": "48deb65dcd9940179d0deb3fd0a749931a364508",
+  "card": "7002",
+  "basis": "kd-pass:PR 217"
+ },
  "/img/fam/7003_v3.jpg": {
   "sha1": "286fb87908191b1cff276e276e3840a2d362328c",
+  "card": "7003",
+  "basis": "kd-pass:PR 208"
+ },
+ "/img/fam/7003_v3@2x.jpg": {
+  "sha1": "80efd70e4700b3f3300bb708300643c941e9638f",
   "card": "7003",
   "basis": "kd-pass:PR 208"
  },
@@ -500,8 +815,18 @@
   "card": "7005",
   "basis": "kd-pass:PR 208"
  },
+ "/img/fam/7005_v3@2x.jpg": {
+  "sha1": "be420dba0aa5ef7a10fe486bbd1e80d213531ad1",
+  "card": "7005",
+  "basis": "kd-pass:PR 208"
+ },
  "/img/fam/7006_v3.jpg": {
   "sha1": "6039aba90867ec8768b00f91e9a8750fb2ac1a05",
+  "card": "7006",
+  "basis": "kd-pass:PR 215"
+ },
+ "/img/fam/7006_v3@2x.jpg": {
+  "sha1": "3b92aea9610a06d4798573a50be2a4c3794deda7",
   "card": "7006",
   "basis": "kd-pass:PR 215"
  },
@@ -510,8 +835,18 @@
   "card": "7007",
   "basis": "kd-pass:PR 218"
  },
+ "/img/fam/7007_v3@2x.jpg": {
+  "sha1": "da43b3685706bcef2b68234504b08fab5ac55af2",
+  "card": "7007",
+  "basis": "kd-pass:PR 218"
+ },
  "/img/fam/7009_v3.jpg": {
   "sha1": "d9c81e188a194862608f9c5535c2320217f3a5d2",
+  "card": "7009",
+  "basis": "kd-pass:PR 217"
+ },
+ "/img/fam/7009_v3@2x.jpg": {
+  "sha1": "271f35a20bc10d0ddb21c2f47812f6b544b48679",
   "card": "7009",
   "basis": "kd-pass:PR 217"
  },
@@ -520,8 +855,18 @@
   "card": "7010",
   "basis": "kd-pass:PR 215"
  },
+ "/img/fam/7010_v3@2x.jpg": {
+  "sha1": "d8b05dfa2ab09a34cd04a1e7b6015407894f209f",
+  "card": "7010",
+  "basis": "kd-pass:PR 215"
+ },
  "/img/fam/7011_2.jpg": {
   "sha1": "adb1a74877fadc8434bc2b180d8ec2029c1c7b30",
+  "card": "7011",
+  "basis": "kd-pass:PR 215"
+ },
+ "/img/fam/7011_2@2x.jpg": {
+  "sha1": "26b96fc85632488d953094b4a5c927e7fbebcf34",
   "card": "7011",
   "basis": "kd-pass:PR 215"
  },
@@ -530,13 +875,28 @@
   "card": "7011",
   "basis": "kd-pass:PR 218"
  },
+ "/img/fam/7011_v3@2x.jpg": {
+  "sha1": "b4128c9a465789ab9961d7a2aaa23058a97fc98c",
+  "card": "7011",
+  "basis": "kd-pass:PR 218"
+ },
  "/img/fam/7021_v3.jpg": {
   "sha1": "a365b87c3214c5f32c82e45ce14a8c36a98fca7c",
   "card": "7021",
   "basis": "kd-pass:PR 208"
  },
+ "/img/fam/7021_v3@2x.jpg": {
+  "sha1": "8cf1e6d618382cc66c75adefdab6c899e8f623db",
+  "card": "7021",
+  "basis": "kd-pass:PR 208"
+ },
  "/img/fam/7050.jpg": {
   "sha1": "ebcee6b48bf3094bbce0a4215a1d4d8cbd98c130",
+  "card": "7050",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/7050@2x.jpg": {
+  "sha1": "25281519a4bd40e843c2432d999774127f40c314",
   "card": "7050",
   "basis": "live-pre-23dec"
  },
@@ -560,6 +920,11 @@
   "card": "7058",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/7058_2@2x.jpg": {
+  "sha1": "be511c040dd74e065f340c26d2a45fa769047f31",
+  "card": "7058",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/7058_3.jpg": {
   "sha1": "0ff3374ac4de6aafbf979572dca46a9b8ef68361",
   "card": "7058",
@@ -567,6 +932,11 @@
  },
  "/img/fam/80011.jpg": {
   "sha1": "64e3f32d66294b96c440479096d3fbae0f43bcf0",
+  "card": "80011",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80011@2x.jpg": {
+  "sha1": "ab4c67b90ad9cad01c39d71c22394dae6768c86f",
   "card": "80011",
   "basis": "live-pre-23dec"
  },
@@ -580,8 +950,18 @@
   "card": "80012",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/80012@2x.jpg": {
+  "sha1": "987ba7169613dbbd42f3685ae83f1590d6facf78",
+  "card": "80012",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/80016.jpg": {
   "sha1": "c666b07a4357500b813c8f8c49e0cbaae536e6bf",
+  "card": "80016",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80016@2x.jpg": {
+  "sha1": "60a6e15afe297dee9636fbdc43a511c771cad8d9",
   "card": "80016",
   "basis": "live-pre-23dec"
  },
@@ -595,8 +975,18 @@
   "card": "80022",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/80022@2x.jpg": {
+  "sha1": "5f9015c3685c96405b411b3609756db24fa6b6ee",
+  "card": "80022",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/80024.jpg": {
   "sha1": "e8d1423e06c399f4bc8ea86f52058aa2fc764192",
+  "card": "80024",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80024@2x.jpg": {
+  "sha1": "4676da561d453f6fd2c9f15f41ae8d1f792e5ca5",
   "card": "80024",
   "basis": "live-pre-23dec"
  },
@@ -605,8 +995,18 @@
   "card": "80028",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/80028@2x.jpg": {
+  "sha1": "021a71792dfa8796c89c04986b08d3e5cab776f2",
+  "card": "80028",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/80029.jpg": {
   "sha1": "80fc487eda569107e66bbc8451654243b4a43d59",
+  "card": "80029",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80029@2x.jpg": {
+  "sha1": "65dda4356529df6cd1763e0fad90df2cae92ed01",
   "card": "80029",
   "basis": "live-pre-23dec"
  },
@@ -615,8 +1015,18 @@
   "card": "80030",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/80030@2x.jpg": {
+  "sha1": "3aab2935ec84afc578222bb0fcf1d9651fd9f8e5",
+  "card": "80030",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/80031.jpg": {
   "sha1": "6d02c8582483dafbcfd4dfc542c1223648d628ad",
+  "card": "80031",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80031@2x.jpg": {
+  "sha1": "d23afe679e4a41055d3a89ef81957d087a41c561",
   "card": "80031",
   "basis": "live-pre-23dec"
  },
@@ -625,8 +1035,18 @@
   "card": "80033",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/80033@2x.jpg": {
+  "sha1": "65944a5aeb6470c1c605dac6a66742b6d7060186",
+  "card": "80033",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/80034.jpg": {
   "sha1": "1c5aa505c0a94c112347188f563bc1d68eda4ffe",
+  "card": "80034",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80034@2x.jpg": {
+  "sha1": "ef078fa962754aa75d57cf34e74fbb8636fd6f61",
   "card": "80034",
   "basis": "live-pre-23dec"
  },
@@ -635,8 +1055,18 @@
   "card": "80041",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/80041@2x.jpg": {
+  "sha1": "cd86c0cd7364ca27cd0101b9967b9121a6ee5ab0",
+  "card": "80041",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/80042.jpg": {
   "sha1": "c687f04df85e1df95639cf285f245fa7d21e966f",
+  "card": "80042",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80042@2x.jpg": {
+  "sha1": "c267a10a39396ccbb59c89cc89adb70049dba1a5",
   "card": "80042",
   "basis": "live-pre-23dec"
  },
@@ -645,8 +1075,18 @@
   "card": "80043",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/80043@2x.jpg": {
+  "sha1": "999410fb48871f81f7663fca66a6b2b0e043fc5a",
+  "card": "80043",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/80043_2.jpg": {
   "sha1": "63916647c5205a8651e45afec4f6660fdca62e2b",
+  "card": "80043",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/80043_2@2x.jpg": {
+  "sha1": "a46d0ecfd548aa6c30f97e9098be1edf77f1a54c",
   "card": "80043",
   "basis": "live-pre-23dec"
  },
@@ -660,8 +1100,18 @@
   "card": "81004",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81004@2x.jpg": {
+  "sha1": "fa484087605bfafa5d53487d99959d5d85dbb063",
+  "card": "81004",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81004_2.jpg": {
   "sha1": "965d5eeb321efb6b4d6240538b43f87851521538",
+  "card": "81004",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81004_2@2x.jpg": {
+  "sha1": "b27001cd457e0f447ed990a9e68dc9acb320593f",
   "card": "81004",
   "basis": "live-pre-23dec"
  },
@@ -670,8 +1120,18 @@
   "card": "81006",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81006@2x.jpg": {
+  "sha1": "37f55545e8c5360521dc43aab0cae907c3f9d7bd",
+  "card": "81006",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81006_2.jpg": {
   "sha1": "40c2a2245ec5b1c889502145056accf608e04f99",
+  "card": "81006",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81006_2@2x.jpg": {
+  "sha1": "0f1df690576185575624f5cb2a5252289c6e22e6",
   "card": "81006",
   "basis": "live-pre-23dec"
  },
@@ -680,8 +1140,18 @@
   "card": "81009",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81009@2x.jpg": {
+  "sha1": "a52a5e6eeba0e57d0dd81bc41ac572195e2ab3b2",
+  "card": "81009",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81013.jpg": {
   "sha1": "5781cf7df56c809cfb247dcfe9b9adfdda9b836f",
+  "card": "81013",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81013@2x.jpg": {
+  "sha1": "985d68a955d5ec42f7d283d503340a6fa4e841c6",
   "card": "81013",
   "basis": "live-pre-23dec"
  },
@@ -690,8 +1160,18 @@
   "card": "81013",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81013_2@2x.jpg": {
+  "sha1": "cfa65865ecec135c0194da343c9e23cac298fcde",
+  "card": "81013",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81014.jpg": {
   "sha1": "e3dade0b2b78a7523749b7ed24740166f2384166",
+  "card": "81014",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81014@2x.jpg": {
+  "sha1": "bd358f76aa7fd42acb7f596aadf4e9b6af0635e4",
   "card": "81014",
   "basis": "live-pre-23dec"
  },
@@ -700,8 +1180,18 @@
   "card": "81014",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81014_2@2x.jpg": {
+  "sha1": "6e7007e42372048cde55b6d8b32cf3dd1226ae70",
+  "card": "81014",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81025.jpg": {
   "sha1": "f580162afa5f52ae7968b3d0c2ac37c22e44b91e",
+  "card": "81025",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81025@2x.jpg": {
+  "sha1": "2ebaca65498707b20054e8f3519566081a132b11",
   "card": "81025",
   "basis": "live-pre-23dec"
  },
@@ -710,8 +1200,18 @@
   "card": "81026",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81026@2x.jpg": {
+  "sha1": "24dcb457e77ff521a6c83999a19f745090fd680a",
+  "card": "81026",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81028.jpg": {
   "sha1": "783f1380fb4fb2b9efd4518ae30376d9caecf854",
+  "card": "81028",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81028@2x.jpg": {
+  "sha1": "62bfa6fd59491c1c08d615b23169c32b772189e5",
   "card": "81028",
   "basis": "live-pre-23dec"
  },
@@ -720,8 +1220,18 @@
   "card": "81038",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81038@2x.jpg": {
+  "sha1": "99313d051e1e653b4979b1eff39fffa6ac0d8436",
+  "card": "81038",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81048.jpg": {
   "sha1": "59bb656304c7f3529ea62dc4d5043e118bbd87b8",
+  "card": "81048",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81048@2x.jpg": {
+  "sha1": "8b599d0511328296ddb54db05cea4049736ca167",
   "card": "81048",
   "basis": "live-pre-23dec"
  },
@@ -730,13 +1240,28 @@
   "card": "81049",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81049@2x.jpg": {
+  "sha1": "5ed2953bef79bfcd820a44a380d1dca5972eb9e1",
+  "card": "81049",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81050.jpg": {
   "sha1": "0a9727a2d17c18341ef9a315cf148ca2ac57ea77",
   "card": "81050",
   "basis": "live-pre-23dec"
  },
+ "/img/fam/81050@2x.jpg": {
+  "sha1": "f72b03087a33466ae16ffdd33ed99aae289757d6",
+  "card": "81050",
+  "basis": "live-pre-23dec"
+ },
  "/img/fam/81056.jpg": {
   "sha1": "1e0e310133b956018e12360c721d46030e736782",
+  "card": "81056",
+  "basis": "live-pre-23dec"
+ },
+ "/img/fam/81056@2x.jpg": {
+  "sha1": "5164b6ae6da606c38b6e0cb42843cb6dd8632e90",
   "card": "81056",
   "basis": "live-pre-23dec"
  },

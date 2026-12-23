@@ -20,15 +20,16 @@
    "line": "Stretch Charm Bracelet",
    "name": "Lilac Maple Leaf",
    "swatch": "#c9b6de",
-   "photo": "/img/fam/2003.jpg",
+   "photo": "/img/fam/2003_v3.jpg",
    "photo_qc": true,
    "ai_image": true,
    "photos": [
     {
-     "src": "/img/fam/2003.jpg",
+     "src": "/img/fam/2003_v3.jpg",
      "type": "main",
      "alt": "Lilac Maple Leaf, Stretch Charm Bracelet",
-     "qc": true
+     "qc": true,
+     "ai": true
     },
     {
      "src": "/img/fam/2003_2.jpg",
@@ -269,9 +270,10 @@
    "line": "Flower Hair Clip",
    "name": "Pink",
    "swatch": "#e9b9c6",
-   "photo": "/img/fam/1863.jpg",
+   "photo": "/img/fam/1863_v3.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "photo_alt": "Pink flower hair clip, five petals with a gold edge"
   },
   {
    "barcode": "1865",
@@ -280,9 +282,10 @@
    "line": "Flower Hair Clip",
    "name": "Brown",
    "swatch": "#c9a882",
-   "photo": "/img/fam/1865.jpg",
+   "photo": "/img/fam/1865_v3.jpg",
    "photo_qc": true,
-   "ai_image": true
+   "ai_image": true,
+   "photo_alt": "Brown flower hair clip, five petals with a gold edge"
   },
   {
    "barcode": "1864",

@@ -15,7 +15,8 @@ test('hair: no on-model render; clips and claws = product-only renders', () => {
   const hair = CARDS.filter((c) => c.tab === 'hair')
   assert.ok(hair.length >= 12)
   for (const c of hair) {
-    if (HAIR.includes(c.barcode)) { assert.equal(c.photo, `/img/fam/${c.barcode}.jpg`, c.barcode); assert.equal(c.photo_qc, true, c.barcode); assert.equal(c.ai_image, true, c.barcode) }
+    if (HAIR.includes(c.barcode)) { assert.equal(c.photo, ['1863', '1865'].includes(c.barcode) ? `/img/fam/${c.barcode}_v3.jpg` : `/img/fam/${c.barcode}.jpg`, c.barcode);   // 23 Dec: 1863/1865 main = K&D PASS sm_a2/sm_a1 (_v3)
+    assert.equal(c.photo_qc, true, c.barcode); assert.equal(c.ai_image, true, c.barcode) }
   }
   for (const bc of HAIR.filter((b) => b.startsWith('0301'))) assert.equal(existsSync(new URL(`../img/fam/${bc}.jpg`, import.meta.url)), true, bc)
 })
