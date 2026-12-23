@@ -337,9 +337,27 @@
 },
 "/img/fam/7005_v3.jpg": {
 "b": "be420dba0aa5ef7a10fe486bbd1e80d213531ad1",
-"c": 45.2,
+"c": 30.12,
 "d": 0.2,
 "s": "6703c9e95706f717c1dae540a381c352cb343aba"
+},
+"/img/fam/7006_v3.jpg": {
+"b": "3b92aea9610a06d4798573a50be2a4c3794deda7",
+"c": 45.94,
+"d": 0.11,
+"s": "6039aba90867ec8768b00f91e9a8750fb2ac1a05"
+},
+"/img/fam/7010_v3.jpg": {
+"b": "d8b05dfa2ab09a34cd04a1e7b6015407894f209f",
+"c": 44.76,
+"d": 0.17,
+"s": "fe868888cabd60d3f4f7367f394e4061e5aeef21"
+},
+"/img/fam/7011_2.jpg": {
+"b": "26b96fc85632488d953094b4a5c927e7fbebcf34",
+"c": 43.91,
+"d": 0.2,
+"s": "adb1a74877fadc8434bc2b180d8ec2029c1c7b30"
 },
 "/img/fam/7021_v3.jpg": {
 "b": "8cf1e6d618382cc66c75adefdab6c899e8f623db",

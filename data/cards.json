@@ -1586,7 +1586,22 @@
    "photo": "/img/fam/7011.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm."
+   "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm.",
+   "photos": [
+    {
+     "src": "/img/fam/7011.jpg",
+     "type": "main",
+     "alt": "Clear Starfish, Crystal Necklace",
+     "qc": true
+    },
+    {
+     "src": "/img/fam/7011_2.jpg",
+     "type": "gallery",
+     "alt": "Clear Starfish necklace, close-up of the starfish charm",
+     "qc": true,
+     "ai": true
+    }
+   ]
   },
   {
    "barcode": "7005",
@@ -1705,7 +1720,8 @@
    "line": "Crystal Necklace",
    "name": "Lagoon Starfish",
    "swatch": "#8eb6a5",
-   "photo": "/img/fam/7010.jpg",
+   "photo": "/img/fam/7010_v3.jpg",
+   "photo_alt": "Lagoon Starfish necklace, close-up of the starfish charm",
    "photo_qc": true,
    "ai_image": true,
    "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm."
@@ -1729,7 +1745,8 @@
    "line": "Crystal Necklace",
    "name": "Spearmint Starfish",
    "swatch": "#b3cfc1",
-   "photo": "/img/fam/7006.jpg",
+   "photo": "/img/fam/7006_v3.jpg",
+   "photo_alt": "Spearmint Starfish necklace, close-up of the starfish charm",
    "photo_qc": true,
    "ai_image": true,
    "mdesc": "Faceted beads strung all the way round, with small gold-tone beads beside a starfish charm."
