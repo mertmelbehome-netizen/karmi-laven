@@ -56,7 +56,8 @@ test('trayModel: reads the engine numbers; below 10, at 10, above 10; empty and 
   const c = M.trayModel(U(14), s({ units: 14, tier_units: 14, to_unlock: 0, tier_unlocked: true }))
   assert.deepEqual([c.n, c.count, c.slots.length], [10, '10 / 10', 10])
   const d = M.trayModel(U(12), s({ units: 12, tier_units: 6, to_unlock: 4 }))   // rings: units count, tier_units is what counts
-  assert.deepEqual([d.n, d.count, d.text], [6, '6 / 10', '4 more for the 10+ price'])
+  assert.deepEqual([d.n, d.count, d.text, d.slots.length], [6, '6 / 10', '4 more for the 10+ price', 6])   // 12 listed units, only 6 count: 6 slots
+  assert.match(JS, /!grp\(l\.bc\)/)   // ungrouped lines (gift box add-ons) are skipped like rings
 })
 
 test('wrap: addedFeedback and renderCart are wrapped once and still return the original result', () => {

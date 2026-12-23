@@ -24,7 +24,7 @@
     return { from: from, n: Math.min(n, from), full: full,
       text: full ? KLM_TEXT.full : KLM_TEXT.more(Math.max(0, s.to_unlock)),
       count: KLM_TEXT.count(Math.min(n, from), from),
-      slots: units.slice(0, from).map(function (u) { return u.bc }) }
+      slots: units.slice(0, Math.min(n, from)).map(function (u) { return u.bc }) }
   }
   W.klMotion = { trayModel: trayModel, TEXT: KLM_TEXT }
   if (!DOC) return
@@ -52,7 +52,8 @@
     lastBtn = null
     var card = btn && btn.closest ? btn.closest('.card, article, li, .kl-card') : null
     var img = card && card.querySelector('img')
-    var tgt = $('#stickyCart') && getComputedStyle($('#stickyCart')).display !== 'none' ? $('#stickyCart') : ($('#stickybar') || $('.bagbtn'))
+    var tgt = null, cands = [$('#stickyCart'), $('#stickybar'), $('.bagbtn')]
+    for (var q = 0; q < cands.length && !tgt; q++) if (cands[q] && visible(cands[q].getBoundingClientRect())) tgt = cands[q]   /* first one on screen: the phone bar, else the header bag button on desktop */
     if (!img || !tgt) return
     var a = img.getBoundingClientRect(), z = tgt.getBoundingClientRect()
     if (!visible(a) || !visible(z)) return
@@ -84,7 +85,8 @@
   function units() {
     var out = [], c = typeof cart !== 'undefined' ? cart : []
     var flat = typeof m1FlatOf === 'function' && typeof m1FlatKeys === 'function' && m1FlatKeys().length ? m1FlatOf : function () { return null }
-    c.forEach(function (l) { if (flat(l.bc)) return; for (var i = 0; i < l.qty; i++) out.push({ bc: l.bc }) })
+    var grp = typeof m1Group === 'function' ? m1Group : function () { return true }
+    c.forEach(function (l) { if (flat(l.bc) || !grp(l.bc)) return; for (var i = 0; i < l.qty; i++) out.push({ bc: l.bc }) })
     return out
   }
   function slotHtml(bc) {
