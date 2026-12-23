@@ -95,9 +95,9 @@
    * product line (cards.json `line`; Gradient: index.html DATA `type`), never from `family` (0624 is family "Stretch
    * Double" but labelled and sold as "Stretch Bracelet"). Customer labels never say Lux / diamond / stone (K&D 2 Dec 2026:
    * "Natural Stone" only for barcodes on the proven list api/_catalog.js NATURAL_STONE_SKUS, empty today, so the Double
-   * Stretch and Chip groups keep neutral names). "Crystal" only on the three glass-crystal categories (Gradient Classic /
-   * Cobra, Bead Necklace, Crystal Necklace) whose every product title says "Glass Crystal" (api/_catalog.js) and whose product page has the
-   * material line "Glass crystal beads"; allow-list in tests/claims.test.mjs. Labels only: keys (= URLs) and the cards.json
+   * Stretch and Chip groups keep neutral names). The faceted-bead categories (Gradient Classic / Cobra, Crystal Necklace line) are labelled "Faceted Bead Bracelets / Necklaces",
+   * phone chip "Faceted Beads" (23 Dec 2026, Komuta N4; never glass / crystal: Mert 23 Nov plastic, K-279), their product titles say "Faceted Bead"
+   * (api/_catalog.js), the page material line is "Faceted beads"; allow-list in tests/claims.test.mjs. Labels only: keys (= URLs) and the cards.json
    * `line` are unchanged (owner 2 Dec 2026). Hash = '#<tab>-<key>' (ASCII, hyphen); 'all' is never written to the URL
    * ('#bracelets' = All). */
   var SF_SUBS = {
@@ -111,7 +111,7 @@
       // items carry their sub themselves (storefront famItems: ['colour']), so no family line lands here. 2 Dec 2026 (owner):
       // Classic + Cobra are ONE group 'Crystal Bracelets' (owner 3 Dec 2026: 'Glass' dropped; phone chip: Crystal); the old style hashes
       // '#bracelets-colour-classic' / '-cobra' land on the whole group (sfParseHash). No 'gradient' in the label (D-002).
-      { k: 'colour', label: 'Crystal Bracelets', re: /[^\s\S]/ }],
+      { k: 'colour', label: 'Faceted Bead Bracelets', re: /[^\s\S]/ }],
     // Rings (K-069, 31_rings_ui_spec): one generic barcode per ring style ('we pick, designs vary'). Labels make no
     // unverified material claim (no stainless / zircon / gemstone / natural; 'Steel-look' until K&D + owner confirm).
     // Keys may hold a hyphen ('#rings-steel-chunky'): sfParseHash splits at the FIRST hyphen only.
@@ -131,7 +131,7 @@
     // 2 Dec 2026 (owner): the old Chip group is split:
     // 'charm' = the Charm Necklace line, 'chip' = the Chip Bead Necklace line (an old '#necklaces-chip' link lands on chip).
     // Order = sfSubOf order: Choker before Charm / Chip (a 'Chip Bead Choker' is a choker).
-    necklaces: [{ k: 'crystal', label: 'Crystal Necklaces', short: 'Crystal', re: /^crystal necklace$/i },
+    necklaces: [{ k: 'crystal', label: 'Faceted Bead Necklaces', short: 'Faceted Beads', re: /^crystal necklace$/i },
       { k: 'drop', label: 'Bead Necklaces', short: 'Beads', re: /^bead necklace$/i },
       { k: 'choker', label: 'Bead Chokers', short: 'Chokers', re: /\bchokers?\b/i },
       { k: 'charm', label: 'Charm Necklaces', short: 'Charm', re: /^charm necklace$/i },
@@ -158,7 +158,7 @@
     bracelets: [{ k: 'stretch-all', label: 'Stretch', short: 'Stretch', subs: ['stretch'] },
       { k: 'double', label: 'Natural Stone', short: 'Stone', subs: ['double'] },
       { k: 'charm', label: 'Charm', short: 'Charm', subs: ['charm'] },
-      { k: 'colour', label: 'Crystal Bracelets', short: 'Crystal', subs: ['colour'] },
+      { k: 'colour', label: 'Faceted Bead Bracelets', short: 'Faceted Beads', subs: ['colour'] },
       { k: 'bangle', label: 'Bangle', short: 'Bangle', subs: ['bangle'] },
       { k: 'sparkle', label: 'Sparkle', short: 'Sparkle', subs: ['sparkle'] }]
   };

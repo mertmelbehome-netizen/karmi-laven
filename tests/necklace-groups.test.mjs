@@ -20,16 +20,16 @@ const NECK = CARDS.filter((c) => c.tab === 'necklaces')
 const N = core.SF_SUBS.necklaces
 const it = (line, ok = true) => ({ line, ok })
 
-test('one constant: Crystal Necklaces | Bead Necklaces | Bead Chokers | Charm Necklaces | Chip Necklaces, neutral keys, a rename = one label', () => {
+test('one constant: Faceted Bead Necklaces | Bead Necklaces | Bead Chokers | Charm Necklaces | Chip Necklaces, neutral keys, a rename = one label', () => {
   assert.deepEqual(N.map((x) => x.k), ['crystal', 'drop', 'choker', 'charm', 'chip'])   // keys = URLs: 'drop' and 'chip' unchanged (old links keep working)
-  assert.deepEqual(N.map((x) => x.label), ['Crystal Necklaces', 'Bead Necklaces', 'Bead Chokers', 'Charm Necklaces', 'Chip Necklaces'])
-  assert.deepEqual(N.map((x) => x.short), ['Crystal', 'Beads', 'Chokers', 'Charm', 'Chips'])
+  assert.deepEqual(N.map((x) => x.label), ['Faceted Bead Necklaces', 'Bead Necklaces', 'Bead Chokers', 'Charm Necklaces', 'Chip Necklaces'])
+  assert.deepEqual(N.map((x) => x.short), ['Faceted Beads', 'Beads', 'Chokers', 'Charm', 'Chips'])
   assert.equal(core.SF_GROUPED.necklaces, true)
   assert.ok(!core.SF_BLOCKS.necklaces, 'groups are SF_SUBS (the Rings row pattern), no second block system')
   for (const l of N.flatMap((x) => [x.label, x.short])) {
     // 'Charm' is also the Rings 'Charm' style label and the Bracelets Charm block label + short; 'Crystal' is also the phone
     // chip of the Bracelets Crystal group (2 Dec 2026): other constants, not copies of the chip
-    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 4 : l === 'Crystal' ? 2 : 1,   // 3 Dec 2026: 'Crystal' = Bracelets chip + Necklaces chip (two constants)
+    assert.equal(SF.split("'" + l + "'").length - 1, l === 'Charm' ? 4 : l === 'Faceted Beads' ? 2 : 1,   // 23 Dec 2026: 'Faceted Beads' = Bracelets chip + Necklaces chip (two constants)
        l + ' written once (SF_SUBS.necklaces)')
     assert.ok(!HTML.includes("'" + l + "'"), l + ' not repeated in index.html')
   }
@@ -37,8 +37,8 @@ test('one constant: Crystal Necklaces | Bead Necklaces | Bead Chokers | Charm Ne
   // supplier proof: Chip stays neutral); 'Crystal' only on the Crystal Necklaces group (key crystal); 'glass' in no group label
   for (const l of N.flatMap((x) => [x.label, x.short])) assert.ok(wordingOk(l), l)
   for (const l of N.flatMap((x) => [x.label, x.short])) assert.doesNotMatch(l, /gradient|steel|natural/i, l)
-  for (const x of N) assert.equal(/crystal/i.test(x.label + ' ' + x.short), x.k === 'crystal', x.k)
-  for (const x of N) assert.doesNotMatch(x.label + ' ' + x.short, /glass|lux/i, x.k)
+  for (const x of N) assert.equal(/faceted/i.test(x.label + ' ' + x.short), x.k === 'crystal', x.k)   // key 'crystal' (= URL) unchanged, label says Faceted Bead
+  for (const x of N) assert.doesNotMatch(x.label + ' ' + x.short, /glass|crystal|lux/i, x.k)
 })
 
 test('map: every live necklace card sits in a group by its line; Charm Necklace = charm, Chip Bead Necklace = chip; Bead Necklace = Drop', () => {

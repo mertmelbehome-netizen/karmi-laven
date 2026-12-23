@@ -80,7 +80,7 @@ test('no separate chip: the chip bar has no gradient button; Bracelets is always
 
 test('chip label and card line: exactly the same words; no visible "Gradient"; "Beaded" only as the card meta', () => {
   const lbl = core.SF_SUBS.bracelets.filter((x) => /^colour/.test(x.k)).map((x) => x.label)
-  assert.deepEqual(lbl, ['Crystal Bracelets'])   // owner + Komuta 2 Dec 2026: Classic + Cobra = ONE group; owner 3 Dec 2026: label without 'Glass' (K&D allow-list)
+  assert.deepEqual(lbl, ['Faceted Bead Bracelets'])   // owner + Komuta 2 Dec 2026: Classic + Cobra = ONE group; owner 3 Dec 2026: label without 'Glass' (K&D allow-list)
   assert.match(HTML, new RegExp('<div class="sub kl-ged">' + CW + '</div>\\r?\\n\\s*<div class="sub"><span class="d" style="background:\\$\\{d\\.swatch\\}"></span>Beaded bracelet</div>'))
   // the card meta = the collection's brand line (index.html may not say 'crystal': tests/no-crystal); the chip names the group
   assert.equal(HTML.match(/<div class="sub kl-ged">([^<]*)<\/div>/)[1], core.SF_TITLE.gradient, 'card line === the brand line, byte for byte')

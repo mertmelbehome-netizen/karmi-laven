@@ -93,7 +93,7 @@ export function productJsonLd(item, offer) {
     brand: { '@type': 'Brand', name: 'Karmi Laven' }, url,
   };
   if (item.colour) ld.color = item.colour;
-  if (item.material) ld.material = item.material;   // the page's material line (Glass crystal beads only, K&D 2 Dec 2026)
+  // no JSON-LD material (Komuta 23 Dec 2026): the page's material line says "Faceted beads" only; no glass / plastic / acrylic claim until the owner answers (K-279)
   if (item.image) ld.image = [SITE + item.image];
   if (offer && offer.known && offer.pricePence) {
     const o = {

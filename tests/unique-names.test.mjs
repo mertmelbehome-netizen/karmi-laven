@@ -21,7 +21,7 @@ test('GRADIENT_NAME: every key is a real Gradient Edit barcode, no evil-eye/naza
   for (const [bc, name] of Object.entries(GRADIENT_NAME)) {
     assert.ok(g.has(bc), bc + ' is not a Gradient Edit barcode');
     assert.equal(g.get(bc).name, name);
-    assert.ok(name.startsWith(g.get(bc).colour + ' Glass Crystal '), name + ' keeps colour + Glass Crystal');
+    assert.ok(name.startsWith(g.get(bc).colour + ' Faceted Bead '), name + ' keeps colour + Faceted Bead');
     assert.ok(!/\b(eye|nazar|lux|stone|real|genuine|natural)\b/i.test(name), name);
   }
 });
@@ -29,5 +29,5 @@ test('GRADIENT_NAME: every key is a real Gradient Edit barcode, no evil-eye/naza
 test('the old shared-name URL still resolves with a 301 target (renames never break a link)', () => {
   const r = resolveSlug('champagne-glass-crystal-bracelet-1074', list);
   assert.equal(r.canonical, false);
-  assert.equal(r.item.path, '/p/champagne-glass-crystal-starfish-bracelet-1074');
+  assert.equal(r.item.path, '/p/champagne-faceted-bead-starfish-bracelet-1074');
 });

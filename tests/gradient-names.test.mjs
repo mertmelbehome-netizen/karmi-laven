@@ -31,6 +31,6 @@ test('every Gradient piece added from 3 Dec 2026 has its OWN page text (K&D #169
   assert.ok(rows.length >= 4, 'new rows present')
   for (const d of rows) {
     assert.ok(d.mdesc && d.mdesc.length > 30, d.barcode + ' needs its own mdesc')
-    assert.doesNotMatch(d.mdesc, /4\s?mm|glass crystal|swarovski|real crystal/i, d.barcode)
+    assert.doesNotMatch(d.mdesc, /4\s?mm|glass|crystal|swarovski/i, d.barcode)
   }
 })
