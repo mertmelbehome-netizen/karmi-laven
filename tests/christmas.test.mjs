@@ -2,7 +2,7 @@
 //   /api/stock: additive `christmas` { last_order_date, closes_at, limit_from } from karmi_online_window; DB error -> absent.
 //   page (js/christmas.js KL-XMAS-CORE, evaluated as-is): approved sentence for the served date; nothing when the field
 //   is absent, the date has passed or the window has closed; never a delivery promise.
-import { test } from 'node:test'
+import { test, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import stockHandler from '../api/stock.js'
@@ -57,7 +57,9 @@ test('row closes_at 2026-12-16 00:00 London -> last_order_date 2026-12-15 (pure)
   assert.equal(christmasFromRow(null, BEFORE), null)
 })
 
-test('/api/stock (page call and default call): adds christmas from the mocked karmi_online_window row; read-only GET', async () => {
+test('/api/stock (page call and default call): adds christmas from the mocked karmi_online_window row; read-only GET', async (t) => {
+  mock.timers.enable({ apis: ['Date'], now: BEFORE })   // fixed clock: the fixture row closes 16 Dec, the handler asks closes_at > now
+  t.after(() => mock.timers.reset())
   for (const q of [{ bc: '1267,1271' }, { bc: '1267,999999' }, {}]) {
     const { body, calls } = await call(q)
     assert.equal(body.ok, true)
@@ -85,7 +87,9 @@ test('/api/stock: DB error / no row / timeout -> christmas absent, response othe
   assert.equal(await christmasNotice({ base: '', key: 'k' }), null)
 })
 
-test('/api/stock: stock read failure (ok:false) still carries christmas; env missing -> absent', async () => {
+test('/api/stock: stock read failure (ok:false) still carries christmas; env missing -> absent', async (t) => {
+  mock.timers.enable({ apis: ['Date'], now: BEFORE })   // fixed clock: the fixture row closes 16 Dec, the handler asks closes_at > now
+  t.after(() => mock.timers.reset())
   process.env.OPS_SUPABASE_URL = 'https://db.test'
   process.env.OPS_SUPABASE_SERVICE_KEY = 'k'
   const real = globalThis.fetch

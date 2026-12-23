@@ -6,6 +6,7 @@
 //   other pieces:   price = price_pence[bc] (served only for a sold-online group); in stock = sellable[bc] > 0
 // Nothing is priced from this file. No answer (ok:false) = no price on the page, no Offer in the JSON-LD.
 import { SITE } from './_catalog.js';
+import { xdActive, XD_SHORT } from './_xmas-dispatch.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const gbp = (p) => '£' + (p / 100).toFixed(2);
@@ -72,8 +73,8 @@ export function offerFor(item, live) {
 }
 
 /** 50+ word description. Material words only where the site already states them (Gradient Edit: index.html mdesc). */
-export function describe(item) {
-  const ship = 'Ships within 1–2 business days; delivery usually 2–5 business days after dispatch. 14-day returns.';
+export function describe(item, now) {
+  const ship = xdActive(now) ? XD_SHORT + '; delivery usually 2–5 business days after dispatch. 14-day returns.' : 'Ships within 1–2 business days; delivery usually 2–5 business days after dispatch. 14-day returns.';
   if (item.kind === 'gradient') {
     const body = item.mdesc ? `${item.name}: ${item.mdesc} ` : `${item.name} is a single thread of 4mm faceted beads on a gold-tone chain with a delicate charm. `
     return body
@@ -107,7 +108,7 @@ export function productJsonLd(item, offer) {
         '@type': 'OfferShippingDetails',
         shippingRate: { '@type': 'MonetaryAmount', value: (offer.shipFeeP / 100).toFixed(2), currency: 'GBP' },
         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'GB' },
-        description: offer.ship, deliveryTime: DELIVERY_TIME,
+        description: offer.ship, deliveryTime: xdActive() ? { ...DELIVERY_TIME, handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 5, unitCode: 'DAY' } } : DELIVERY_TIME,
       };
     }
     ld.offers = o;
@@ -186,7 +187,7 @@ export function renderProductPage(item, offer, related = []) {
     priceHtml = `<p class="price"><b>${gbp(offer.pricePence)}</b> each</p>`;
     if (offer.deal) priceHtml += `<p class="deal">${offer.deal.pct ? offer.deal.pct + '% off when you buy ' + offer.deal.from + '+ items, ' : 'When you buy any ' + offer.deal.from + '+ items: '}${gbp(offer.deal.each)} each (any mix)</p>`;
     if (offer.ship) priceHtml += `<p class="ship">${esc(offer.ship)}</p>`;
-    priceHtml += offer.inStock ? '<p class="avail">In stock · ships within 1–2 business days</p>' : '<p class="avail out">Sold out online</p>';
+    priceHtml += offer.inStock ? '<p class="avail">In stock · ' + (xdActive() ? XD_SHORT.charAt(0).toLowerCase() + XD_SHORT.slice(1) : 'ships within 1–2 business days') + '</p>' : '<p class="avail out">Sold out online</p>';
   } else if (offer.known) {
     priceHtml = '<p class="avail out">Not available online right now</p>';
   } else {
