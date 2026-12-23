@@ -37,10 +37,10 @@
       [64.5, 57.9, 5.0]
     ]
   }
-  var SWEEP_MS = 1300, FLARE_MS = 520, DWELL_MS = 300, ASPECT = 1.25
+  var SWEEP_MS = 1300, FLARE_MS = 520, DWELL_MS = 600, ASPECT = 1.25
   var still = function () { try { return !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) } catch (e) { return false } }
   var CSS = '.kl-gl{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden}' +
-    '.kl-gl .lt{position:absolute;left:0;top:0;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,232,.5),rgba(255,250,232,0));mix-blend-mode:soft-light;opacity:0;transform:translate(-33%,-46%)}' +
+    '.kl-gl .lt{position:absolute;left:0;top:0;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0));mix-blend-mode:soft-light;opacity:0;transform:translate(-33%,-46%)}' +
     '.kl-gl i{position:absolute;left:var(--x);top:var(--y);width:var(--d);aspect-ratio:1;margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);opacity:0;transform:scale(.2);' +
     'background:radial-gradient(closest-side,#fff 0 14%,rgba(255,252,240,.6) 26%,rgba(255,252,240,0) 62%)}' +
     '.kl-gl i:before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:#fff;clip-path:polygon(50% 0,54.5% 45.5%,100% 50%,54.5% 54.5%,50% 100%,45.5% 54.5%,0 50%,45.5% 45.5%)}' +
@@ -81,12 +81,17 @@
     if (!r.width || !r.height) return false
     var vis = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) * (Math.min(r.right, vw) - Math.max(r.left, 0)) / (r.width * r.height)
     if (vis < 0.7) return false
-    var el = DOC.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
-    return !!(el && slide.contains(el))
+    var pts = [[.5, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]]
+    for (var i = 0; i < pts.length; i++) {
+      var el = DOC.elementFromPoint(r.left + r.width * pts[i][0], r.top + r.height * pts[i][1])
+      if (!(el && slide.contains(el))) return false
+    }
+    return true
   }
   function play(slide) {
     var img = slide.querySelector('img'), key = img && fileOf(img)
-    if (!key || played[key] || still() || DOC.hidden || !seen(slide)) return
+    if (!key || played[key] || still()) return
+    if (!img.complete || !img.naturalWidth || DOC.hidden || !seen(slide)) { slide.__glT = W.setTimeout(function () { slide.__glT = 0; play(slide) }, 400); return } // not ready or covered (cookie banner, header): look again while it stays in view
     played[key] = 1
     var l = layerFor(slide, key)
     l.classList.add('on')

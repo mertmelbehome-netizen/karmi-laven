@@ -50,7 +50,7 @@ const STAR = (() => { const P = [[50, 0], [54.5, 45.5], [100, 50], [54.5, 54.5],
 const flare = (u) => (u < 0 || u > FLARE) ? { o: 0, s: 0 } : u <= FLARE * .4 ? { o: u / (FLARE * .4), s: .2 + .8 * u / (FLARE * .4) } : { o: (FLARE - u) / (FLARE * .6), s: 1 - .5 * (u - FLARE * .4) / (FLARE * .6) }
 
 test('the source uses the arithmetic the model uses', () => {
-  assert.match(CODE, /var SWEEP_MS = 1300, FLARE_MS = 520, DWELL_MS = 300, ASPECT = 1\.25/)
+  assert.match(CODE, /var SWEEP_MS = 1300, FLARE_MS = 520, DWELL_MS = 600, ASPECT = 1\.25/)
   assert.match(CODE, /q = p < \.5 \? 2 \* p \* p : 1 - Math\.pow\(-2 \* p \+ 2, 2\) \/ 2/)
   assert.match(CODE, /lx = \.12 \+ \.76 \* q, ly = \.02 \+ \.98 \* q/)
   assert.match(CODE, /Math\.max\(0, Math\.min\(SWEEP_MS - FLARE_MS, peakMs\(p\[0\], p\[1\]\) - Math\.round\(FLARE_MS \* \.4\)\)\)/)
@@ -93,16 +93,18 @@ test('nothing stays: every animation ends at opacity 0 and the layer is removed 
 test('only transform and opacity move; reduced motion draws nothing; the layer takes no taps or swipes; no follow-the-finger', () => {
   assert.doesNotMatch(CODE.match(/@keyframes kllt[^']*/)[0] + CODE.match(/@keyframes klgl[^']*/)[0], /left|top|width|height|margin|filter|blur|background/)
   assert.match(CODE, /prefers-reduced-motion:reduce\)\{\.kl-gl\{display:none\}/)
-  assert.match(CODE, /if \(!key \|\| played\[key\] \|\| still\(\) \|\| DOC\.hidden \|\| !seen\(slide\)\) return/)
+  assert.match(CODE, /if \(!key \|\| played\[key\] \|\| still\(\)\) return/)
   assert.match(CODE, /if \(still\(\) \|\| !W\.IntersectionObserver\) return/)
   assert.match(CODE, /\.kl-gl\{[^}]*pointer-events:none/)
   assert.match(CODE, /setAttribute\('aria-hidden', 'true'\)/)
   assert.doesNotMatch(CODE, /pointerdown|pointermove|touchstart|touchmove|mousemove|addEventListener|setInterval|requestAnimationFrame/)
 })
 
-test('it plays only when really seen: more than 70% in the window, middle of the photo uncovered, 300 ms dwell, once per photo per visit', () => {
+test('it plays only when really seen: more than 70% in the window, five points of the photo uncovered (cookie banner, header), image loaded, 600 ms dwell, once per photo per visit', () => {
   assert.match(CODE, /vis < 0\.7\) return false/)
-  assert.match(CODE, /DOC\.elementFromPoint\(r\.left \+ r\.width \/ 2, r\.top \+ r\.height \/ 2\)/)
+  assert.match(CODE, /DOC\.elementFromPoint\(r\.left \+ r\.width \* pts\[i\]\[0\], r\.top \+ r\.height \* pts\[i\]\[1\]\)/)
+  assert.match(CODE, /!img\.complete \|\| !img\.naturalWidth \|\| DOC\.hidden \|\| !seen\(slide\)/)
+  assert.match(CODE, /rgba\(255,255,255,\.5\),rgba\(255,255,255,0\)/)
   assert.match(CODE, /e\.intersectionRatio >= 0\.7\) s\.__glT = W\.setTimeout\(function \(\) \{ s\.__glT = 0; play\(s\) \}, DWELL_MS\)/)
   assert.match(CODE, /if \(s\.__glT\) \{ W\.clearTimeout\(s\.__glT\); s\.__glT = 0 \}/)
   assert.match(CODE, /played\[key\] = 1/)
