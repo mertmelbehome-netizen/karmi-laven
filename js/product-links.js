@@ -1,5 +1,5 @@
 /* Product page links on the home grid (1 Dec 2026). Every card whose product has a page (/p/<slug>-<barcode>, api/_catalog.js)
- * gets its name turned into a link to that page. The card itself (photo -> product view, Add to bag) is unchanged.
+ * gets its name turned into a link to that page. The card itself (Gradient photo -> product view, Add to bag) is unchanged; from 23 Dec the photo of the other cards opens the page too.
  * Catalogue = index.html DATA (window.DATA) + /data/cards.json with the same rules as api/_catalog.js buildCatalog
  * (tests/product-pages.test.mjs runs this file and compares every path with the server's). Plain ES5 (old-Safari guard). */
 (function () {
@@ -44,8 +44,33 @@
       var a = document.createElement('a');
       a.href = p; a.className = 'kl-plink'; a.textContent = nm.textContent;
       nm.textContent = ''; nm.appendChild(a);
+      // the photo opens the same page (one tap, like the name). Not for Gradient cards (onclick -> product view).
+      // Carousels (.kl-car) too: a tap opens the page, a swipe / dot never does (see the click handler). The name stays
+      // the keyboard / screen-reader link.
+      var w = c.querySelector('.imgwrap');
+      if (w && !w.getAttribute('onclick')) { w.setAttribute('data-kl-photolink', p); w.style.cursor = 'pointer'; }
     }
   }
+  var down = null;   // pointer start: where, and how far the carousel strip had scrolled
+  function stripOf(w) { return w && w.querySelector ? w.querySelector('.kl-track') : null; }
+  document.addEventListener('pointerdown', function (e) {
+    var w = e.target && e.target.closest ? e.target.closest('[data-kl-photolink]') : null;
+    var tr = stripOf(w);
+    down = w ? { x: e.clientX, y: e.clientY, sl: tr ? tr.scrollLeft : 0, w: w } : null;
+  }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target, w = t && t.closest ? t.closest('[data-kl-photolink]') : null;
+    if (!w || (t.closest('a, button, input, select, textarea, label'))) return;
+    if (e.defaultPrevented || e.button > 0) return;
+    var d = down; down = null;
+    if (d && d.w === w) {   // a drag / swipe / scroll of the strip is not a tap (> 10 px, or the strip moved)
+      var tr = stripOf(w);
+      if (Math.abs(e.clientX - d.x) > 10 || Math.abs(e.clientY - d.y) > 10 || (tr && Math.abs(tr.scrollLeft - d.sl) > 2)) return;
+    }
+    var href = w.getAttribute('data-kl-photolink');
+    if (e.metaKey || e.ctrlKey || e.shiftKey) { window.open(href, '_blank', 'noopener'); return; }   // like the name link: new tab
+    window.location.href = href;
+  });
   function start(cards) {
     PATHS = klPaths(root.DATA, cards);
     linkify();
