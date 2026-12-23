@@ -69,3 +69,10 @@ test('6 help bubble: the bag footer keeps its bottom-right corner clear', () => 
   assert.match(a11y, /\.cart-foot\{ padding-bottom:calc\(76px \+ env\(safe-area-inset-bottom, 0px\)\)/)
   assert.match(a11y, /#cookie-banner\{ padding-right:84px \}/)
 })
+
+test('design item 2 (home CLS): #klInfo and the sections under it stay hidden until the grid is live, with a fail-safe that cannot leave them hidden', () => {
+  assert.match(sf, /html\.kl-v2:not\(\[data-kl-live\]\) #klInfo, html\.kl-v2:not\(\[data-kl-live\]\) #klInfo ~ section\{visibility:hidden; animation:klLive 0s linear 2\.5s forwards\}/)
+  assert.match(sf, /@keyframes klLive\{to\{visibility:visible\}\}/)
+  const js = read('js/storefront.js')
+  assert.match(js, /\$\('#klFam'\)\.hidden = false;\s*\n?\s*document\.documentElement\.setAttribute\('data-kl-live', ''\)/)
+})

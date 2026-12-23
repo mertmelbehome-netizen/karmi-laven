@@ -442,3 +442,9 @@ html.kl-v2{--kl-mini-r:50%}
 @media(max-width:620px){
   html.kl-v2 #klBSubs .kl-sub.kl-hasmini .kl-mini{width:100%; max-width:56px; height:auto; aspect-ratio:1}
 }
+/* home CLS (design review item 2): before the families grid is rendered #klFam is hidden, so the info block (#klInfo) and every
+   section under it sit right below the fold-line, then the grid appears above them and pushes them ~13000 px down (CLS 0.22 desktop,
+   0.42 phone on a cold load). Until storefront.js sets data-kl-live they are visibility:hidden, so nothing visible moves. A failed
+   script never leaves them hidden: the animation flips visibility back after 2.5 s on its own. */
+html.kl-v2:not([data-kl-live]) #klInfo, html.kl-v2:not([data-kl-live]) #klInfo ~ section{visibility:hidden; animation:klLive 0s linear 2.5s forwards}
+@keyframes klLive{to{visibility:visible}}
