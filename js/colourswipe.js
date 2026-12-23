@@ -10,10 +10,12 @@
   'use strict'
   var KLM_TEXT = {
     region: 'Charm bracelets by colour',
-    hint: 'Swipe for more colours',
+    hint: 'Swipe for more',
     count: function (i, n) { return i + ' of ' + n },
     dot: function (i, n) { return 'Colour ' + i + ' of ' + n },
-    see: function (name) { return 'See ' + name + ' below' }
+    see: function (name) { return 'See ' + name + ' below' },
+    prev: 'Previous colour',
+    next: 'Next colour'
   }
   var W = typeof window !== 'undefined' ? window : {}
   var DOC = typeof document !== 'undefined' ? document : null
@@ -61,14 +63,16 @@
     box.innerHTML = '<div class="kl-cs-in" role="region" aria-roledescription="carousel" aria-label="' + esc(KLM_TEXT.region) + '">'
       + '<i class="kl-cs-w" aria-hidden="true"></i><i class="kl-cs-w" aria-hidden="true"></i>'
       + '<div class="kl-cs-t" tabindex="0">' + slides + '</div>'
-      + '<div class="kl-cs-f"><span class="kl-cs-c" aria-live="polite">' + esc(KLM_TEXT.hint) + ' · ' + esc(KLM_TEXT.count(1, n)) + '</span>' + (dots ? '<span class="kl-cs-ds">' + dots + '</span>' : '') + '</div></div>'
+      + '<div class="kl-cs-f"><button type="button" class="kl-cs-a kl-cs-pv" aria-label="' + esc(KLM_TEXT.prev) + '" disabled></button>'
+      + '<span class="kl-cs-m"><span class="kl-cs-c">' + esc(KLM_TEXT.hint) + ' · ' + esc(KLM_TEXT.count(1, n)) + '</span>' + (dots ? '<span class="kl-cs-ds">' + dots + '</span>' : '') + '</span>'
+      + '<button type="button" class="kl-cs-a kl-cs-nx" aria-label="' + esc(KLM_TEXT.next) + '"></button><span class="kl-cs-l" role="status" aria-live="polite"></span></div></div>'
     box.setAttribute('data-ready', '1')
     bind(box, items)
   }
 
   function bind(box, items) {
     var track = box.querySelector('.kl-cs-t'), s = box.querySelectorAll('.kl-cs-s'), washes = box.querySelectorAll('.kl-cs-w')
-    var cnt = box.querySelector('.kl-cs-c'), dts = box.querySelectorAll('.kl-cs-d'), n = items.length, cur = -1, wash = 0, raf = 0
+    var cnt = box.querySelector('.kl-cs-c'), live = box.querySelector('.kl-cs-l'), pv = box.querySelector('.kl-cs-pv'), nx = box.querySelector('.kl-cs-nx'), lt = 0, dts = box.querySelectorAll('.kl-cs-d'), n = items.length, cur = -1, wash = 0, raf = 0
     function show(i) {   // wash: two layers, only opacity changes (the colour of the incoming layer is set while it is invisible)
       if (i === cur) return
       cur = i
@@ -77,6 +81,8 @@
       inc.classList.add('on'); out.classList.remove('on')
       wash ^= 1
       cnt.textContent = KLM_TEXT.hint + ' · ' + KLM_TEXT.count(i + 1, n)
+      pv.disabled = i === 0; nx.disabled = i === n - 1
+      W.clearTimeout(lt); lt = W.setTimeout(function () { live.textContent = KLM_TEXT.count(i + 1, n) }, 600)   // announced once the swipe has settled
       for (var k = 0; k < dts.length; k++) { if (k === i) dts[k].setAttribute('aria-current', 'true'); else dts[k].removeAttribute('aria-current') }
     }
     function nearest() {
@@ -87,6 +93,7 @@
     track.addEventListener('scroll', function () { if (raf) return; raf = W.requestAnimationFrame(function () { raf = 0; show(nearest()) }) }, { passive: true })
     function go(i) { var t = s[Math.max(0, Math.min(n - 1, i))]; if (t) track.scrollTo({ left: t.offsetLeft - s[0].offsetLeft, behavior: still() ? 'auto' : 'smooth' }) }
     for (var k = 0; k < dts.length; k++) dts[k].addEventListener('click', function (e) { go(Number(e.currentTarget.getAttribute('data-i'))) })
+    pv.addEventListener('click', function () { go(nearest() - 1) }); nx.addEventListener('click', function () { go(nearest() + 1) })
     track.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(nearest() + 1) } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(nearest() - 1) }
     })

@@ -487,10 +487,17 @@ html.kl-v2 .kl-cs-s{flex:0 0 min(250px,62vw); scroll-snap-align:center; scroll-s
 html.kl-v2 .kl-cs-im{display:block; width:100%; aspect-ratio:4/5; overflow:hidden; background:var(--paper)}
 html.kl-v2 .kl-cs-im img{display:block; width:100%; height:100%; object-fit:cover}
 html.kl-v2 .kl-cs-n{display:block; height:40px; line-height:40px; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-html.kl-v2 .kl-cs-f{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; height:44px; font-size:13px; color:var(--soft)}
+html.kl-v2 .kl-cs-f{position:relative; display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 8px; font-size:13px; color:var(--soft)}
+html.kl-v2 .kl-cs-m{display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0}
+html.kl-v2 .kl-cs-a{position:relative; flex:0 0 44px; width:44px; height:44px; margin:0; padding:0; border:0; background:none; color:var(--ink); cursor:pointer}
+html.kl-v2 .kl-cs-a::after{content:""; position:absolute; left:50%; top:50%; width:10px; height:10px; margin:-5px 0 0 -3px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(135deg)}
+html.kl-v2 .kl-cs-nx::after{margin-left:-7px; transform:rotate(-45deg)}
+html.kl-v2 .kl-cs-a:disabled{opacity:.25; cursor:default}
+html.kl-v2 .kl-cs-a:focus-visible{outline:2px solid var(--ink); outline-offset:-4px}
+html.kl-v2 .kl-cs-l{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 html.kl-v2 .kl-cs-ds{display:flex; justify-content:center}
 html.kl-v2 .kl-cs-d{position:relative; width:44px; height:44px; margin:0; padding:0; border:0; background:none; cursor:pointer}
 html.kl-v2 .kl-cs-d::after{content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--ink); opacity:.28}
 html.kl-v2 .kl-cs-d[aria-current="true"]::after{opacity:.9}
-html.kl-v2 .kl-cs-f:has(.kl-cs-ds) .kl-cs-c{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+html.kl-v2 .kl-cs-f:has(.kl-cs-ds) .kl-cs-c{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}   /* dots (8 or fewer colours) replace the counter text */
 @media (prefers-reduced-motion:reduce){html.kl-v2 .kl-cs-w{transition:none}}

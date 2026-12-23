@@ -20,8 +20,11 @@ test('loaded once, deferred; no api, checkout, price, bag or fetch in the file',
 })
 
 test('every word is in KLM_TEXT; none of the banned words (acrylic, plastic, glass, crystal, lux)', () => {
-  const body = JS.replace(/var KLM_TEXT = \{[\s\S]*?\n  \}\n/, '')
-  assert.doesNotMatch(body, /Swipe for more|Charm bracelets by colour|'See '|' below'|'Colour '/)
+  const body = JS.replace(/var KLM_TEXT = \{[\s\S]*?\r?\n  \}\r?\n/, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+  assert.doesNotMatch(body, /Swipe for more|Charm bracelets by colour|'See '|' below'|'Colour '|Previous colour|Next colour/)
+  // N2: any other string literal in the script must be code, not a word a shopper could read (no run of letters with a space)
+  const lits = [...body.matchAll(/'([^'\n]*)'/g)].map((m) => m[1]).filter((s) => /[A-Za-z]{3,} [A-Za-z]{2,}/.test(s) && !/[<>=#.\[\]()]/.test(s) && !/^(prefers|\(prefers|use strict)/.test(s))
+  assert.deepEqual(lits, [], 'words outside KLM_TEXT: ' + lits.join(' | '))
   assert.doesNotMatch(JS, /acrylic|plastic|glass|crystal|\blux\b/i)
 })
 
@@ -59,7 +62,8 @@ test('only opacity moves (the colour wash), <= 500 ms; reduced motion = no trans
   }
   assert.match(CSS, /@media \(prefers-reduced-motion:reduce\)\{html\.kl-v2 \.kl-cs-w\{transition:none\}\}/)
   assert.match(JS, /still\(\) \? 'auto' : 'smooth'/)
-  assert.doesNotMatch(CODE, /\.animate\(|setInterval|setTimeout|autoplay/)   // no self-moving strip
+  assert.doesNotMatch(CODE, /\.animate\(|setInterval|autoplay|requestAnimationFrame\([^)]*requestAnimationFrame/)   // no self-moving strip
+  assert.equal((CODE.match(/setTimeout/g) || []).length, 1, 'the only timer is the aria-live debounce')
 })
 
 test('44 px targets (dots, slides), no sideways page scroll (the strip scrolls inside its box), page scroll stays free', () => {
@@ -72,4 +76,22 @@ test('44 px targets (dots, slides), no sideways page scroll (the strip scrolls i
 test('a tap jumps to the colour\'s own card; nothing is added to the bag from the strip', () => {
   assert.match(JS, /#klFamGrid article\[data-bc=/)
   assert.doesNotMatch(CODE, /data-kl-add|click\(\)/)
+})
+
+test('any number of colours gets a control: prev/next buttons (44 px, disabled at the ends) always; dots only up to 8 (rules: a single-pointer alternative to swiping)', () => {
+  assert.match(CSS, /\.kl-cs-a\{[^}]*width:44px; height:44px/)
+  assert.match(CSS, /\.kl-cs-a:disabled\{opacity:\.25/)
+  assert.match(JS, /class="kl-cs-a kl-cs-pv"[^\n]*disabled/)
+  assert.match(JS, /class="kl-cs-a kl-cs-nx"/)
+  assert.match(JS, /pv\.disabled = i === 0; nx\.disabled = i === n - 1/)
+  assert.match(JS, /pv\.addEventListener\('click'[\s\S]*nx\.addEventListener\('click'/)
+  // 14 colours: the model keeps all 14 (dots are skipped above DOTS_MAX, the buttons are not)
+  const M = load(), cards = Array.from({ length: 14 }, (_, i) => ({ bc: String(i), name: 'N' + i, src: '/x' + i + '.jpg', alt: 'a', swatch: '#fff', state: 'sellable' }))
+  assert.equal(M.model(cards).length, 14)
+  assert.ok(M.DOTS_MAX < 14)
+})
+
+test('the aria-live announcement waits until the swipe has settled (debounced), not on every scroll frame', () => {
+  assert.match(JS, /W\.clearTimeout\(lt\); lt = W\.setTimeout\(function \(\) \{ live\.textContent/)
+  assert.doesNotMatch(JS, /class="kl-cs-c"[^>]*aria-live/)
 })
