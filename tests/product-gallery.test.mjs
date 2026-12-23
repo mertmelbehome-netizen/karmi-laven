@@ -104,7 +104,7 @@ test('live data: only the KEEP20 cards have a 2-photo gallery (photo 1 = main ph
   assert.deepEqual(CARDS.filter((c) => c.photos && c.photos.length).map((c) => c.barcode).sort(), [...new Set([...KEEP, ...Object.keys(ONMODEL), ...Object.keys(EXTRA_CLOSE)])].sort())
   for (const c of CARDS) {
     if (EXTRA_CLOSE[c.barcode]) {
-      assert.deepEqual(c.photos.map((p) => p.src), [c.photo, c.photo.replace(/\.jpg$/, '_2.jpg')], c.barcode)
+      assert.deepEqual(c.photos.map((p) => p.src), [c.photo, c.photo.replace(/(_v3)?\.jpg$/, '_2.jpg')], c.barcode)
       assert.equal(c.photos[1].ai, true, c.barcode)
       assert.equal(c.photos[1].alt, EXTRA_CLOSE[c.barcode], c.barcode)
       assert.equal(core.sfFamCard(c, 'single', O).split('<div class="kl-slide"').length - 1, 2, c.barcode)

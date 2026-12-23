@@ -41,5 +41,5 @@ test('the checker itself: small width, equal tags, look-alike pixels and a stale
   assert.equal(f.H.length, 1)
   assert.ok(lookDistance(same, other) > LOOK_ALIKE)
   // the JPEG header reader agrees with the signature file for a real photo
-  assert.deepEqual(jpegSize(readFileSync(new URL('../img/fam/7011.jpg', import.meta.url))), [L.sig['7011'].w, L.sig['7011'].h])
+  assert.deepEqual(jpegSize(readFileSync(new URL('../img/fam/7011_v3.jpg', import.meta.url))), [L.sig['7011'].w, L.sig['7011'].h])
 })

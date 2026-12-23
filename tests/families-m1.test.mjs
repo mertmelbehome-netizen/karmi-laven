@@ -243,7 +243,7 @@ test('23 Dec close-ups 7006/7010 (main) and 7011 (extra photo): file names, clos
     assert.ok(!existsSync(`img/fam/${bc}.jpg`), 'old photo file removed')
   }
   const c = cards.find(x => x.barcode === '7011')
-  assert.equal(c.photo, '/img/fam/7011.jpg', '7011 main photo unchanged (the 1096 px close-up is an EXTRA photo, never the main one)')
+  assert.equal(c.photo, '/img/fam/7011_v3.jpg', '7011 main = 24 Dec close-up crop (7011_close_a3_45_crop; the uncropped a3 is wrong); the older 1096 px close-up stays the EXTRA photo 2')
   const g = c.photos.find(p => p.type === 'gallery')
   assert.equal(g.src, '/img/fam/7011_2.jpg'); assert.equal(g.ai, true); assert.equal(g.qc, true)
   assert.match(g.alt, /close-up of the starfish charm/)
@@ -290,4 +290,20 @@ test('23 Dec close-ups 1318 (main, K&D PASS) and 6086 (extra photo only); 1318 t
   assert.equal(g.src, '/img/fam/6086_2.jpg'); assert.equal(g.ai, true)
   assert.equal(g.alt, 'Clear Reef necklace, close-up of one of its five starfish charms')
   assert.ok(big['/img/fam/6086_2.jpg'] && existsSync('img/fam/6086_2.jpg'))
+})
+
+test('24 Dec main photos 7007 and 7011 (K&D PASS; 7011 = the cropped a3, never the uncropped one): _v3 files, 4:5, old files gone', async () => {
+  const { existsSync, readFileSync } = await import('node:fs')
+  const cards = JSON.parse(readFileSync('data/cards.json', 'utf8')).cards
+  const big = JSON.parse(readFileSync('data/photo-2x.json', 'utf8'))
+  for (const bc of ['7007', '7011']) {
+    const c = cards.find(x => x.barcode === bc)
+    assert.equal(c.photo, `/img/fam/${bc}_v3.jpg`); assert.equal(c.ai_image, true)
+    assert.ok(existsSync(`img/fam/${bc}_v3.jpg`) && big[c.photo] && existsSync(big[c.photo].src.slice(1)))
+    assert.equal(big[c.photo].w * 5, big[c.photo].h * 4)
+    assert.ok(!existsSync(`img/fam/${bc}.jpg`), 'old main file removed')
+    assert.doesNotMatch([c.name, c.mdesc, c.photo_alt, ...(c.photos || []).map(x => x.alt)].join(' '), /glass|crystal|acrylic|plastic/i)
+  }
+  assert.match(cards.find(x => x.barcode === '7007').photo_alt, /close-up of the starfish charm/)
+  assert.equal(cards.find(x => x.barcode === '7011').photos[0].src, '/img/fam/7011_v3.jpg')
 })
