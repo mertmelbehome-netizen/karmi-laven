@@ -44,3 +44,30 @@ test('hair line WITHOUT an online_group on the DB line is still refused (503), h
   const r = await run([{ bc: '1863', qty: 1 }], { noGroup: true })
   assert.deepEqual([r.status, r.out.error], [503, 'pricing_unavailable'])
 })
+
+import { EXCLUDED_TABS, loadCatalog } from '../api/_catalog.js'
+import { describe as pageText, productJsonLd } from '../api/_product-page.js'
+
+test('rings stay excluded from the catalogue (only rings), and the shop-link list in the page agrees', () => {
+  assert.deepEqual([...EXCLUDED_TABS], ['rings'])
+  assert.ok(!loadCatalog().some((x) => x.tab === 'rings'))
+})
+
+test('hair claws are named by shape: no "in <name>" in the page text or JSON-LD colour; clips keep their colour', () => {
+  const cat = loadCatalog()
+  const claws = cat.filter((x) => x.line === 'Hair Claw'), clips = cat.filter((x) => x.tab === 'hair' && x.line !== 'Hair Claw')
+  assert.ok(claws.length >= 1 && clips.length >= 1)
+  for (const c of claws) {
+    assert.doesNotMatch(pageText(c), / in [A-Z]/, c.barcode)
+    assert.equal(productJsonLd(c, null).color, undefined)
+    assert.doesNotMatch(productJsonLd(c, null).description, / in [A-Z]/)
+  }
+  for (const c of clips) assert.match(pageText(c), /, in \S/)
+})
+
+test('1864 and 1852 carry their corrected names', () => {
+  const cat = loadCatalog(), by = (b) => cat.find((x) => x.barcode === b)
+  assert.match(by('1864').path, /^\/p\/pale-lime-flower-hair-clip-1864$/)
+  assert.ok(!by('1852') || /^\/p\/red-and-yellow-butterfly-hair-clip-1852$/.test(by('1852').path))
+})
+

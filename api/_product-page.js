@@ -80,7 +80,9 @@ export function describe(item, now) {
     return body
       + `Wear it alone, or stack a few shades. Mix it with any other pieces from the shop: the 10+ price applies to every item once your bag holds 10 or more. ${ship}`;
   }
-  return `${item.name} from Karmi Laven, in ${item.colour}. ${item.mdesc ? item.mdesc + ' ' : ''}Wear it on its own or mix it with other colours and pieces from the shop; `
+  // hair claws are named by their shape (Blue Fish, Hummingbird), not a colour: no "in <name>" (K&D N3, Komuta 23 Dec 2026)
+  const inColour = item.line === 'Hair Claw' ? '' : `, in ${item.colour}`
+  return `${item.name} from Karmi Laven${inColour}. ${item.mdesc ? item.mdesc + ' ' : ''}Wear it on its own or mix it with other colours and pieces from the shop; `
     + `the 10+ price applies to every item once your bag holds 10 or more, any mix. Colours on screen are a guide. ${ship}`;
 }
 
@@ -92,7 +94,7 @@ export function productJsonLd(item, offer) {
     name: item.name, description: describe(item), sku: item.barcode, mpn: item.barcode,
     brand: { '@type': 'Brand', name: 'Karmi Laven' }, url,
   };
-  if (item.colour) ld.color = item.colour;
+  if (item.colour && item.line !== 'Hair Claw') ld.color = item.colour;
   // no JSON-LD material (Komuta 23 Dec 2026): the page's material line says "Faceted beads" only; no glass / plastic / acrylic claim until the owner answers (K-279)
   if (item.image) ld.image = [SITE + item.image];
   if (offer && offer.known && offer.pricePence) {
