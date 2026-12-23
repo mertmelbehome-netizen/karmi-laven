@@ -32,7 +32,7 @@
       [51.2, 42.5, 5.0], [52.8, 42.9, 5.0], [49.3, 44.7, 5.0], [47.7, 46.9, 5.0],
       [51.2, 46.8, 5.0], [54.0, 47.6, 5.0], [49.0, 48.5, 5.0], [51.5, 49.3, 5.0],
       [54.2, 50.1, 5.0], [61.0, 48.8, 5.0], [58.7, 51.2, 5.0], [60.8, 51.3, 5.0],
-      [62.3, 50.3, 5.0], [57.3, 55.2, 5.0], [59.3, 54.7, 5.0], [61.2, 53.9, 5.0],
+      [62.3, 50.3, 5.0], [57.3, 55.2, 5.0], [59.3, 54.7, 5.0], [61.2, 52.9, 5.0],
       [63.2, 53.9, 5.0], [57.0, 56.8, 5.0], [59.2, 56.7, 5.0], [61.2, 56.1, 5.0],
       [64.5, 57.9, 5.0]
     ]
@@ -93,6 +93,7 @@
     if (!key || played[key] || still()) return
     if (!img.complete || !img.naturalWidth || DOC.hidden || !seen(slide)) { slide.__glT = W.setTimeout(function () { slide.__glT = 0; play(slide) }, 400); return } // not ready or covered (cookie banner, header): look again while it stays in view
     played[key] = 1
+    if (io) io.unobserve(slide)
     var l = layerFor(slide, key)
     l.classList.add('on')
     W.setTimeout(function () { l.classList.remove('on') }, SWEEP_MS + 100)
