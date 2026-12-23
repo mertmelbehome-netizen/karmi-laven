@@ -33,18 +33,16 @@
     if (!slide) { void ring.offsetWidth; ring.style.transition = '' }
   }
   function placeAll() { ROWS.forEach(function (q) { var row = $(q); if (row) placeRing(row) }) }
-  ROWS.forEach(function (q) {
-    var row = $(q); if (!row) return
+  /* the rows and grids are built by storefront.js after /api/stock answers (after this file has loaded): wire each one the moment it appears */
+  function wireRow(q) {
+    var row = $(q); if (!row || row.__klRing) return
+    row.__klRing = 1
     try { new MutationObserver(function () { placeRing(row) }).observe(row, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'hidden'] }) } catch (e) {}
     placeRing(row)
-  })
-  W.addEventListener('resize', placeAll)
-  if (DOC.fonts && DOC.fonts.ready) DOC.fonts.ready.then(placeAll)
-  W.addEventListener('load', placeAll)
-
-  function visibleKids(g) { var out = [], k = g.children; for (var i = 0; i < k.length; i++) if (k[i].getBoundingClientRect().height > 0) out.push(k[i]); return out }
-  GRIDS.forEach(function (q) {
-    var g = $(q); if (!g) return
+  }
+  function wireGrid(q) {
+    var g = $(q); if (!g || g.__klRing) return
+    g.__klRing = 1
     try {
       new MutationObserver(function () {
         if (!pend || still()) return
@@ -52,7 +50,19 @@
         kids.forEach(function (e, k) { try { e.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: Math.min(k, 8) * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }) } catch (x) {} })
       }).observe(g, { childList: true })
     } catch (e) {}
-  })
+  }
+  function wireAll() { ROWS.forEach(wireRow); GRIDS.forEach(wireGrid) }
+  wireAll()
+  try {
+    var wq = 0, wo = new MutationObserver(function () { if (wq) return; wq = W.requestAnimationFrame ? W.requestAnimationFrame(function () { wq = 0; wireAll() }) : 1 })
+    wo.observe(DOC.documentElement, { childList: true, subtree: true })
+    W.setTimeout(function () { wo.disconnect() }, 20000)
+  } catch (e) {}
+  W.addEventListener('resize', placeAll)
+  if (DOC.fonts && DOC.fonts.ready) DOC.fonts.ready.then(placeAll)
+  W.addEventListener('load', placeAll)
+
+  function visibleKids(g) { var out = [], k = g.children; for (var i = 0; i < k.length; i++) if (k[i].getBoundingClientRect().height > 0) out.push(k[i]); return out }
   DOC.addEventListener('click', function (e) {
     if (passing || still() || !e.isTrusted) return
     var b = e.target && e.target.closest ? e.target.closest('.kl-sub') : null
