@@ -55,7 +55,10 @@
     keep.focus = c ? (c.classList.contains('kl-cs-pv') ? 'pv' : c.classList.contains('kl-cs-nx') ? 'nx' : c.classList.contains('kl-cs-t') ? 't' : '') : ''
   })
 
-  DOC.addEventListener('focusout', function (e) { if (!e.relatedTarget && e.target.isConnected) keep.focus = '' })   // focus left to plain page area (the control is still on the page, not removed by a redraw): forget it, so a redraw does not pull it back
+  DOC.addEventListener('focusout', function (e) {   // focus left to plain page area: forget it, so a redraw does not pull it back. A redraw removes the control too (focusout fires), then the rebuilt strip takes focus back: so look one frame later
+    if (e.relatedTarget) return
+    W.requestAnimationFrame(function () { var a = DOC.activeElement; if (!a || a === DOC.body || !a.closest || !a.closest('.kl-cs')) keep.focus = '' })
+  })
 
   function build(box, grid) {
     var items = model(readCards(grid))
