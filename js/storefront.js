@@ -760,6 +760,7 @@
     $('#klFamCount').textContent = (list.length + gi.length) + ' pieces · ' + (avail + gi.filter(function (x) { return x.ok; }).length) + ' available now';
     // a block (Stretch / Bangle & Sparkle, 27 Nov) or Necklaces > All (its groups): grouped, a small heading per group, none above the first cards on phones
     g.innerHTML = sfBlockRows(tab, sk, list).map(function (r) { return r.h ? '<h3 class="kl-gh' + (r.first ? ' kl-gh0' : '') + '">' + sfEsc(r.h) + '</h3>' : famCardHTML(r.x.c, r.x.s); }).join('');
+    if (tab === 'bracelets' && sk === 'charm') g.insertAdjacentHTML('afterbegin', '<div class="kl-cs" data-kl-cs></div>');   // motion A (js/colourswipe.js): the box, its height reserved by css
     var fi = g.querySelector('img[loading="lazy"]'); if (fi) { fi.setAttribute('loading', 'eager'); fi.setAttribute('fetchpriority', 'high'); }   // 26 Nov: first card photo is not lazy (cold load LCP)
   }
   function renderGifts(has) {
