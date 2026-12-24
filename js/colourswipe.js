@@ -14,8 +14,8 @@
     count: function (i, n) { return i + ' of ' + n },
     dot: function (i, n) { return 'Colour ' + i + ' of ' + n },
     see: function (name) { return 'See ' + name + ' below' },
-    prev: 'Previous colour',
-    next: 'Next colour'
+    prev: 'Previous bracelet',
+    next: 'Next bracelet'
   }
   var W = typeof window !== 'undefined' ? window : {}
   var DOC = typeof document !== 'undefined' ? document : null
@@ -54,6 +54,8 @@
     var t = e.target, c = t && t.closest ? t.closest('.kl-cs-a, .kl-cs-t, .kl-cs-d') : null
     keep.focus = c ? (c.classList.contains('kl-cs-pv') ? 'pv' : c.classList.contains('kl-cs-nx') ? 'nx' : c.classList.contains('kl-cs-t') ? 't' : '') : ''
   })
+
+  DOC.addEventListener('focusout', function (e) { if (!e.relatedTarget) keep.focus = '' })   // focus left to plain page area (not to another control): forget it, so a redraw does not pull it back
 
   function build(box, grid) {
     var items = model(readCards(grid))

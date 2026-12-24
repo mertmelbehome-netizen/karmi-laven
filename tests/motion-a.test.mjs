@@ -21,7 +21,7 @@ test('loaded once, deferred; no api, checkout, price, bag or fetch in the file',
 
 test('every word is in KLM_TEXT; none of the banned words (acrylic, plastic, glass, crystal, lux)', () => {
   const body = JS.replace(/var KLM_TEXT = \{[\s\S]*?\r?\n  \}\r?\n/, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
-  assert.doesNotMatch(body, /Swipe for more|Charm bracelets by colour|'See '|' below'|'Colour '|Previous colour|Next colour/)
+  assert.doesNotMatch(body, /Swipe for more|Charm bracelets by colour|'See '|' below'|'Colour '|Previous bracelet|Next bracelet/)
   // N2: any other string literal in the script must be code, not a word a shopper could read (no run of letters with a space)
   const lits = [...body.matchAll(/'([^'\n]*)'/g)].map((m) => m[1]).filter((s) => /[A-Za-z]{3,} [A-Za-z]{2,}/.test(s) && !/[<>=#.\[\]()]/.test(s) && !/^(prefers|\(prefers|use strict)/.test(s))
   assert.deepEqual(lits, [], 'words outside KLM_TEXT: ' + lits.join(' | '))
@@ -44,8 +44,8 @@ test('storefront draws the box only for Bracelets > Charm Bracelets, as the firs
 })
 
 test('the box height is reserved by css (no layout shift) and only while the script is present', () => {
-  assert.match(CSS, /html\.kl-v2\.kl-cs-on \.kl-cs\{[^}]*min-height:calc\(min\(250px,62vw\)\*1\.25 \+ 112px\)/)
-  assert.match(CSS, /\.kl-cs-in\{[^}]*height:calc\(min\(250px,62vw\)\*1\.25 \+ 112px\)/)
+  assert.match(CSS, /html\.kl-v2\.kl-cs-on \.kl-cs\{[^}]*min-height:calc\(min\(168px,43vw\)\*1\.25 \+ 96px\)/)
+  assert.match(CSS, /\.kl-cs-in\{[^}]*height:calc\(min\(168px,43vw\)\*1\.25 \+ 96px\)/)
   assert.match(JS, /classList\.add\('kl-cs-on'\)/)
 })
 
@@ -109,3 +109,15 @@ test('the aria-live debounce is exactly 600 ms', () => {
   assert.match(JS, /live\.textContent = KLM_TEXT\.count\(i \+ 1, n\) \}, 600\)/)
 })
 
+
+test('shorter strip (24 Dec): slide width min(168px,43vw), box = photo + 96 px, photo stays 4:5 (never cropped); at 390 px the box is under 320 px', () => {
+  assert.doesNotMatch(CSS, /250px,62vw/)
+  assert.match(CSS, /\.kl-cs-im\{[^}]*aspect-ratio:4\/5/)
+  assert.match(CSS, /\.kl-cs-n\{[^}]*height:32px/)
+  const W = Math.min(168, 0.43 * 390); assert.ok(W * 1.25 + 96 < 320)
+  assert.match(JS, /prev: 'Previous bracelet'/); assert.match(JS, /next: 'Next bracelet'/)
+})
+
+test('focus that leaves to plain page area is forgotten (no pull-back on the next redraw)', () => {
+  assert.match(JS, /addEventListener\('focusout', function \(e\) \{ if \(!e\.relatedTarget\) keep\.focus = '' \}\)/)
+})
