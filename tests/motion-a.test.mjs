@@ -119,5 +119,5 @@ test('shorter strip (24 Dec): slide width min(168px,43vw), box = photo + 96 px, 
 })
 
 test('focus that leaves to plain page area is forgotten (no pull-back on the next redraw)', () => {
-  assert.match(JS, /addEventListener\('focusout', function \(e\) \{ if \(!e\.relatedTarget\) keep\.focus = '' \}\)/)
+  assert.match(JS, /addEventListener\('focusout', function \(e\) \{ if \(!e\.relatedTarget && e\.target\.isConnected\) keep\.focus = '' \}\)/)
 })
