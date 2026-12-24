@@ -112,9 +112,9 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   // hair clips 1849-1865 + claws 0301xxxx withdrawn 23 Nov (owner: on-model renders do not sit right; tests/hair-no-onmodel)
   // G12-1 v2 (calibrated, 23 Nov, morning_review/36_g12_calibration): 0624 render cyan vs real navy -> measured-colour tile, still sellable
   { const c = CARDS.find((x) => x.barcode === '0624'); assert.equal(c.photo, null); assert.equal(c.tile_sellable, true); assert.ok(!c.ai_image); assert.equal(c.swatch, '#3c637a') }
-  const SHOW = '2023 2040 1468 1472 1474 1477 6159 6170 6180 2000 6008 80012 80043 7058 7056 6095 6091 81004 81006 81009 81013 81014 6002 6009 6011 6017 6042 6058'.split(' ')
+  const SHOW = '2023 2040 1468 1472 1474 1477 6159 6170 6180 2000 6008 80012 80043 7058 7056 6095 6091 81004 81006 81009 81013 81014 6002 6009 6011 6017 6058'.split(' ')
   // Bangle + Sparkle Line 13 (owner go-ahead 26 Nov 2026, morning_review/47_bangle_sparkle_final; one AI-styled image each)
-  SHOW.push(...'80030 80028 80047 80034 80011 80016 80022 80024 81026 81056 81049 81038 81025'.split(' '))
+  SHOW.push(...'80030 80028 80047 80034 80011 80016 80022 80024 81056 81049 81038 81025'.split(' '))
   // 30 Nov 2026 (Mert: no store shoot for 'photo coming'; render from the ops photo, content-studio site_renders_2026-11-30, 35 PASS): Stretch Charm, Stretch Double, Hair Clips (2025 2003 2007 2026 2030 0562 1369 held: placeholder 'Colour No. nnnn' names until Mert/Komuta names them)
   SHOW.push(...'1470 1480 0649 1848 1849 1850 1851 1852 1858 1859 1860 1863 1865 1864 1854'.split(' '))
   // 30 Nov 2026 (Komuta: names decided by Komuta, K&D-checked): the 7 former placeholder-named cards, now real names (Aqua Clover, Lilac Maple Leaf, Lilac & Pink Starfish, Ice Blue Butterfly, Mint Leaf, Marble Green, Marble Green & Amber)
@@ -123,15 +123,17 @@ test('K-045/K-056: the referee-passed renders only (Karmi 08 A + L2 + 11 Showabl
   SHOW.push(...'03010013 03010035 03010009 03010025 03010002'.split(' '))
   // 2 Dec 2026 (Mert: same rule set for every card image): 5 new Bangles + 2 Stretch Bracelets rendered from their ops photos (product-only, champagne satin, no label), ai_image true
   SHOW.push(...'80041 80029 80042 80033 80031 1372 1371'.split(' '))
-  SHOW.push(...'0999 1018 81028 81050 81048'.split(' '))
+  SHOW.push(...'0999 1018 81050 81048'.split(' '))
   SHOW.push(...'6084 1317 1361 0626 0962 1368 1366 1362 1359 1358'.split(' '))
   // 3 Dec 2026 (owner): 7 Bead Necklaces + 13 Crystal Necklaces (6081 held: K&D FIX), 4:5 centre-crops of the K&D-passed renders
-  SHOW.push(...'1328 1326 6099 1398 7052 1402 7050 7011 7006 7010 7003 7007 7009 7002 7005 7021 7000 6086 6083 1318'.split(' '))
+  SHOW.push(...'1328 1326 6099 7052 1402 7050 7011 7006 7010 7003 7007 7009 7002 7005 7021 7000 6086 6083 1318'.split(' '))
   // 3 Dec 2026 (K&D): 6081 Mint Reef, rendered by the same rule set (pixel clean-up of the earlier render, no halo at 3x)
   SHOW.push('6081')
   // 3 Dec 2026 (owner): 4 Charm + 6 Chip Bead necklaces, same plain-ground render method
   SHOW.push(...'6179 1800 6169 6175 6158 6161 6160 1410 0692 1411'.split(' '))
   assert.ok(!CARDS.some((c) => c.barcode === '6093'), '6093 failed the referees')
+  // 24 Dec 2026 (Komuta): 1398 6042 81026 81028 - real photo differs (taupe beads / enamel star / 9 petals + extender / compact motif): photo off, 'Photo coming'; 6042 81026 81028 stay sellable as colour tiles (0624 precedent), 1398 is not sellable (name + colour wrong)
+  for (const bc of ['1398', '6042', '81026', '81028']) { const c = CARDS.find((x) => x.barcode === bc); assert.equal(c.photo, null, bc); assert.equal(c.photo_qc, false, bc); assert.ok(!c.ai_image, bc); assert.equal(c.tile_sellable === true, bc !== '1398', bc) }
   assert.deepEqual(CARDS.filter((c) => c.photo_qc).map((c) => c.barcode).sort(), [...SHOW].sort())
   for (const c of CARDS.filter((x) => x.photo_qc)) {
     assert.equal(c.ai_image, true, c.barcode)

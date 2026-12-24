@@ -21,12 +21,16 @@ function call(slug) {
   return Promise.resolve(handler({ query: { slug } }, res)).then(() => res)
 }
 
+// 24 Dec 2026 (Komuta): 1398 'Photo coming', not sellable (real beads are taupe, the name and render said peach): no page until a true render passes.
+const OFF_PAGE = ['1398']
+
 test('all 75 old URLs: one 301 to the new path, and the new path answers 200', async () => {
   _setDeps({ catalog: () => CAT, live: async () => ({}) })
   const bcs = Object.keys(OLD)
   assert.equal(bcs.length, 75)
   const seenNew = new Set()
   for (const bc of bcs) {
+    if (OFF_PAGE.includes(bc)) { assert.equal(by[bc], undefined, bc + ' has no page while its photo is off (24 Dec)'); continue }
     const x = by[bc]
     assert.ok(x, bc + ' still in the catalogue')
     assert.doesNotMatch(x.path, BAD, x.path)
@@ -44,6 +48,7 @@ test('all 75 old URLs: one 301 to the new path, and the new path answers 200', a
 
 test('canonical, sitemap and feed use the new path; barcodes (feed ids) unchanged', () => {
   for (const bc of Object.keys(OLD)) {
+    if (OFF_PAGE.includes(bc)) continue
     const x = by[bc]
     assert.equal(x.barcode, bc)
     const h = renderProductPage(x, offerFor(x, null))

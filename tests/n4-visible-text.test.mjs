@@ -40,9 +40,9 @@ test('storefront.js shows the line only through sfLineLabel (bag label, product-
 })
 
 // Komuta 23 Dec 2026: the 11 pieces of line 'Bead Necklace' (9 faceted + 1328/1402) are one group, "Y-Shape Necklaces", chip and link list alike.
-test('Y-Shape Necklaces: shop chip, phone chip and the index.html link list name the same 11 pieces', () => {
-  const y = list.filter((c) => c.line === 'Bead Necklace').map((c) => String(c.barcode)).sort()
-  assert.equal(y.length, 11)
+test('Y-Shape Necklaces: shop chip, phone chip and the index.html link list name the same 10 pieces (1398 off while its photo is off)', () => {
+  const y = list.filter((c) => c.line === 'Bead Necklace' && String(c.barcode) !== '1398').map((c) => String(c.barcode)).sort()   // 1398: 'Photo coming', no page (24 Dec)
+  assert.equal(y.length, 10)
   assert.ok(y.includes('1328') && y.includes('1402'))
   assert.match(SF, /\{ k: 'drop', label: 'Y-Shape Necklaces', short: 'Y-Shape'/)
   const html = read('../index.html')
