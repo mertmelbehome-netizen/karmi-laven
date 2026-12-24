@@ -594,9 +594,9 @@
    "line": "Stretch Bracelet",
    "name": "White",
    "swatch": "#f2f0ea",
-   "photo": "/img/fam/6042.jpg",
-   "photo_qc": true,
-   "ai_image": true
+   "photo": null,
+   "photo_qc": false,
+   "tile_sellable": true
   },
   {
    "barcode": "6058",
@@ -608,7 +608,6 @@
    "photo": "/img/fam/6058.jpg",
    "photo_qc": true,
    "ai_image": true,
-   "lead": 1,
    "photos": [
     {
      "src": "/img/fam/6058.jpg",
@@ -1103,9 +1102,9 @@
    "line": "Sparkle Line",
    "name": "Gold-tone Flower",
    "swatch": "#d9c08a",
-   "photo": "/img/fam/81026.jpg",
-   "photo_qc": true,
-   "ai_image": true
+   "photo": null,
+   "photo_qc": false,
+   "tile_sellable": true
   },
   {
    "barcode": "81056",
@@ -1432,9 +1431,9 @@
    "line": "Sparkle Line",
    "name": "Gold-tone Infinity",
    "swatch": "#d8b46a",
-   "photo": "/img/fam/81028.jpg",
-   "photo_qc": true,
-   "ai_image": true
+   "photo": null,
+   "photo_qc": false,
+   "tile_sellable": true
   },
   {
    "barcode": "81050",
@@ -1526,10 +1525,9 @@
    "family": "Bead Necklace",
    "line": "Bead Necklace",
    "name": "Peach Daisy",
-   "swatch": "#e9c3a6",
-   "photo": "/img/fam/1398.jpg",
-   "photo_qc": true,
-   "ai_image": true,
+   "swatch": "#847f74",
+   "photo": null,
+   "photo_qc": false,
    "mdesc": "Beads threaded on a fine gold-tone strand, with a charm and two beaded tassels hanging in a Y shape at the front."
   },
   {

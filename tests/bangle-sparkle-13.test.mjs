@@ -15,6 +15,7 @@ const SF = read('../js/storefront.js')
 const CORE = SF.match(/\/\*KL-SF-CORE-START\*\/([\s\S]*?)\/\*KL-SF-CORE-END\*\//)[1]
 const core = new Function(`${CORE}; return { sfState, sfSubOf };`)()
 const BANGLE = ['80030', '80028', '80047', '80034', '80011', '80016', '80022', '80024']
+const OFF = ['81026', '81028']   // 24 Dec 2026: photo off ('Photo coming' colour tile, still sellable), true render pending (K-280)
 const SPARKLE = ['81026', '81056', '81049', '81038', '81025']
 const WRIST = ['80047', '81056', '81038', '81025', '81026']
 
@@ -23,6 +24,7 @@ test('13 new cards: live Bangle / Sparkle schema, one AI-styled photo each, web-
   for (const bc of [...BANGLE, ...SPARKLE]) {
     const c = by[bc], fam = BANGLE.includes(bc) ? 'Bangle' : 'Sparkle Line'
     assert.ok(c, bc)
+    if (OFF.includes(bc)) { assert.equal(c.photo, null, bc); assert.equal(c.tile_sellable, true, bc); assert.equal(c.family, 'Sparkle Line'); continue }
     assert.deepEqual(Object.keys(c), ['barcode', 'tab', 'family', 'line', 'name', 'swatch', 'photo', 'photo_qc', 'ai_image'].concat(c.photos ? ['photos'] : []), bc)   // 2 Dec: an on-model worn gallery slide (photos[], tests/product-gallery) is the only extra key allowed
     assert.equal(c.tab, 'bracelets'); assert.equal(c.family, fam); assert.equal(c.line, fam)
     assert.equal(c.photo, `/img/fam/${bc}.jpg`); assert.equal(c.photo_qc, true); assert.equal(c.ai_image, true)
