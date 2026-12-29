@@ -2114,6 +2114,7 @@ applyShipTexts(); render(DATA); updateBag(); renderCart(); firePurchaseIfSuccess
   </div>
   <button class="klpop-skip" onclick="closeEmailPopup()">No thanks</button>
   <div class="klpop-consent" style="font-size:12px;opacity:.6;margin-top:8px;line-height:1.4">Join for launches &amp; offers. We&#x2019;ll only email about new drops &amp; deals &#x2014; unsubscribe anytime. &#xB7; <a href="/privacy.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy</a></div>
+  <div class="klpop-err" id="klpopErr" role="alert" style="display:none;color:#b3402f;font-size:13px;margin-top:8px">Sorry, that did not go through. Please try again in a moment.</div>
   <div class="klpop-thanks" id="klpopThanks">Thank you &#x2014; you are on the list!</div>
 </div>
 <script>
@@ -2145,24 +2146,24 @@ applyShipTexts(); render(DATA); updateBag(); renderCart(); firePurchaseIfSuccess
     // Fire-and-forget; flTrack is fully try/catch-wrapped and can never break the popup.
     // No e-mail in the beacon (21 Nov 2026): the address goes only through the subscribe form's own server call.
     try{ if(typeof flTrack==='function'){ flTrack('email_capture'); } }catch(e){}
+    // Thank-you only when the server really stored it (HTTP 200 + ok:true). On any failure the form stays and a plain error shows (a failed sign-up used to look like success).
+    function klpopFail(){
+      console.warn('[klpop] subscribe request failed');
+      btn.disabled=false;
+      var er=document.getElementById('klpopErr'); if(er) er.style.display='block';
+    }
+    var er0=document.getElementById('klpopErr'); if(er0) er0.style.display='none';
     fetch('/api/subscribe',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({email:email})
-    }).then(function(r){ return r.json(); }).then(function(d){
-      // Success (ok:true) or duplicate (still ok) — show thanks either way
+    }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); }).then(function(x){
+      if(!x.ok || !x.d || x.d.ok!==true){ klpopFail(); return; }
       document.getElementById('klpopThanks').style.display='block';
       btn.style.display='none';
       document.getElementById('klpopEmail').style.display='none';
       setTimeout(closeEmailPopup, 2500);
-    }).catch(function(){
-      // Network failure — still show thanks so user isn't stuck; log to console
-      console.warn('[klpop] subscribe request failed');
-      document.getElementById('klpopThanks').style.display='block';
-      btn.style.display='none';
-      document.getElementById('klpopEmail').style.display='none';
-      setTimeout(closeEmailPopup, 2500);
-    });
+    }).catch(klpopFail);
   };
   var fired=false;
   // Never cover an open product modal / bag / bundle drawer (they share #ovl): wait until it is closed.
